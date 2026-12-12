@@ -6,7 +6,7 @@ Plain static site: `index.html` plus `assets/`. No build step.
 
 ## Editing
 
-- **Registration link:** set `REGISTER_URL` near the bottom of `index.html` to the Google Form URL.
+- **Registration link:** https://forms.gle/46VKJPVf8BfEftv26 (used by the three Register buttons; search `forms.gle` in `index.html` to change it).
 - **Schedule:** edit the `blocks` array in the script at the bottom of `index.html`. Times are KST.
 - **Sponsors:** put each logo in `assets/sponsors/` (SVG or PNG with a transparent background works best), then add a line to the `SPONSORS` list near the bottom of `index.html`:
   `{ name: 'Example Co', logo: 'assets/sponsors/example.svg', url: 'https://example.com', tier: 'title' }`.
