@@ -254,6 +254,16 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px;flex:none}
 .aitx span{color:var(--fog);font-size:15px}
 .aiban .btn{flex:none;min-height:46px;padding:0 22px;font-size:14px}
 @media(max-width:720px){.aiban{flex-wrap:wrap}.aiban .btn{width:100%}}
+.guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gd{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:24px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s;overflow:hidden}
+.gd::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--gold);transform:scaleX(.2);transform-origin:left;transition:transform .4s}
+.gd:hover,.js .guides.in .gd:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(242,185,59,.55),0 24px 50px -28px rgba(242,185,59,.6)}
+.gd:hover::before{transform:none}
+.gk{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.gd h3{font-size:clamp(22px,2.4vw,28px)}
+.gd p{color:var(--fog);font-size:15px}
+.gd .go{margin-top:auto;padding-top:12px;font-weight:800;color:var(--gold)}
+@media(max-width:860px){.guides{grid-template-columns:minmax(0,1fr)}}
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 .rules .t{min-height:0}
 .rules .big{font-size:clamp(40px,5vw,60px)}
@@ -490,7 +500,7 @@ footer a{color:var(--fog)}
     <a href="#awards">Awards</a>
     <a href="#sponsors">Sponsors</a>
     <a href="#faq">FAQ</a>
-    <a href="ai-policy.html">AI policy</a>
+    <a href="#guides">Guides</a>
   </div>
   <a class="btn" href="https://forms.gle/46VKJPVf8BfEftv26" target="_blank" rel="noopener">Register</a>
 </nav>
@@ -709,6 +719,35 @@ footer a{color:var(--fog)}
   </div>
 </section>
 
+<section class="band" id="guides">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Guides</h2>
+      <p>Everything you need to know before the day, in one place.</p>
+    </div>
+    <div class="guides" data-r="stagger">
+      <a class="gd" href="participant-kit.html">
+        <span class="gk">For teams</span>
+        <h3>Participant kit</h3>
+        <p>How the day works, the schedule, what to submit, how you're judged, rules and a tech checklist.</p>
+        <span class="go">Open the kit →</span>
+      </a>
+      <a class="gd" href="judge-kit.html">
+        <span class="gk">For judges</span>
+        <h3>Judge kit</h3>
+        <p>Your schedule, the scoring criteria, how to run a fair Q&amp;A and what to watch for under the AI policy.</p>
+        <span class="go">Open the kit →</span>
+      </a>
+      <a class="gd" href="ai-policy.html">
+        <span class="gk">For everyone</span>
+        <h3>AI tool policy</h3>
+        <p>What AI use is allowed during build time, the AI Use Statement slide, and the penalties.</p>
+        <span class="go">Read the policy →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="faq">
   <div class="wrap fq">
     <aside>
@@ -754,7 +793,7 @@ footer a{color:var(--fog)}
 <footer>
   <div class="wrap band" style="padding-block:0">
     <img src="assets/bera-logo.svg" alt="BERA" width="2200" height="1465">
-    <p>BIIEC 2027 · Organised and hosted online by BERA · All times KST (UTC+9) · <a href="ai-policy.html">AI tool policy</a><br>Contact: <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a></p>
+    <p>BIIEC 2027 · Organised and hosted online by BERA · All times KST (UTC+9) · <a href="participant-kit.html">Participant kit</a> · <a href="judge-kit.html">Judge kit</a> · <a href="ai-policy.html">AI tool policy</a><br>Contact: <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a></p>
   </div>
 </footer>
 
