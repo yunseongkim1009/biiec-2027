@@ -141,16 +141,36 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px;flex:none}
 .seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
 .seg button{min-height:40px;padding:0 18px;background:transparent;color:var(--fog);border:0;border-radius:999px;font:700 14px Montserrat,sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
-.strip{position:relative;display:flex;gap:3px;height:64px;margin-top:30px}
-.strip div{height:100%;border-radius:10px;display:flex;align-items:flex-end;padding:8px 10px;font-size:13px;font-weight:800;color:var(--ink);overflow:hidden;white-space:nowrap;transition:transform .2s,filter .2s}
-.strip div.on{transform:translateY(-6px);filter:brightness(1.15)}
-.strip .k-team{background:var(--gold)}
-.strip .k-room{background:repeating-linear-gradient(-45deg,#e3a92f 0 10px,#d99f26 10px 20px)}
-.strip .k-break{background:#2b3444;color:var(--fog)}
-.strip .k-staff{background:#1c2535;color:var(--mute)}
-.strip .mark{position:absolute;top:-14px;bottom:-6px;width:2px;padding:0;border-radius:0;background:#fff;overflow:visible}
-.strip .mark span{position:absolute;bottom:100%;left:-1px;padding:3px 8px;background:#fff;color:var(--ink);font-size:12px;border-radius:6px 6px 6px 0}
-.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;font-weight:600;margin:10px 0 40px;font-variant-numeric:tabular-nums}
+.tl{margin-top:0;padding-top:72px;padding-bottom:6px;overflow-x:auto;scrollbar-width:thin}
+.tl-in{position:relative;min-width:680px;margin-bottom:48px;margin-inline:2px}
+.strip{position:relative;height:92px}
+.bk{position:absolute;top:0;bottom:0;padding:0 2px;cursor:default}
+.bk>span{display:flex;flex-direction:column;justify-content:flex-end;height:100%;border-radius:12px;padding:10px 12px;overflow:hidden;container-type:inline-size;color:var(--ink);transition:transform .25s cubic-bezier(.2,.9,.2,1),filter .2s,box-shadow .2s}
+.bk small{font-size:12px;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums;line-height:1.2}
+.bk b{font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap}
+.bk em{font-style:normal;font-size:12px;font-weight:600;opacity:.7;white-space:nowrap;line-height:1.3}
+@container (max-width:120px){.bk em{display:none}}
+@container (max-width:74px){.bk small{display:none}}
+@container (max-width:56px){.bk>span>*{display:none}.bk b{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;align-self:center}}
+.k-team>span{background:linear-gradient(180deg,#f6c659,var(--gold))}
+.k-room>span{background:repeating-linear-gradient(-45deg,#e8ad31 0 10px,#dda327 10px 20px)}
+.k-break>span{background:repeating-linear-gradient(-45deg,#28303e 0 6px,#232a37 6px 12px);color:var(--fog)}
+.k-staff>span{background:#1b2333;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+.bk.on>span{filter:brightness(1.12);box-shadow:0 14px 30px -12px rgba(242,185,59,.6)}
+.bk::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 10px);transform:translate(-50%,4px);padding:6px 12px;border-radius:8px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:5}
+.bk:hover::after{opacity:1;transform:translate(-50%,0)}
+.mk{position:absolute;top:-34px;bottom:-6px;width:2px;margin-left:-1px;background:#fff;z-index:3;pointer-events:none}
+.mk span{position:absolute;bottom:100%;left:0;padding:4px 10px;border-radius:8px 8px 8px 0;background:#fff;color:var(--ink);font-size:12px;font-weight:800;white-space:nowrap}
+.mk span i{font-style:normal;opacity:.6;margin-right:6px;font-variant-numeric:tabular-nums}
+.mk.dl{background:var(--gold)}
+.mk.dl span{background:var(--gold)}
+.mk.now{background:#ff5d5d;top:-6px}
+.mk.now span{background:#ff5d5d;color:#fff;bottom:auto;top:100%;border-radius:0 8px 8px 8px}
+.axis{position:relative;height:28px;margin-top:8px;color:var(--mute);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.axis span{position:absolute;top:8px;transform:translateX(-50%);white-space:nowrap}
+.axis span::before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:5px;background:var(--mute)}
+.axis span:first-child{transform:none}.axis span:first-child::before{left:0}
+.axis span:last-child{transform:translateX(-100%)}.axis span:last-child::before{left:auto;right:0}
 .sched{list-style:none;margin:0;padding:0}
 .sched li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) minmax(0,150px);gap:6px 28px;padding:22px 20px;border-radius:18px;align-items:baseline;transition:background .2s}
 .sched li+li{margin-top:2px}
@@ -163,7 +183,7 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px;flex:none}
 .sched li.key .tm,.sched li.key h3{color:var(--gold)}
 .sched li.now{background:rgba(242,185,59,.12);box-shadow:inset 0 0 0 1px rgba(242,185,59,.5)}
 .sched .tag{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:800;vertical-align:middle}
-@media(max-width:720px){.sched li{grid-template-columns:minmax(0,1fr);padding:18px 14px}.sched .w{text-align:left}.strip div{font-size:0;padding:0}.strip .mark span{font-size:12px}}
+@media(max-width:720px){.sched li{grid-template-columns:minmax(0,1fr);padding:18px 14px}.sched .w{text-align:left}}
 .note{margin-top:28px;color:var(--fog);font-size:15px}
 
 /* bracket */
@@ -314,11 +334,12 @@ footer a{color:var(--fog)}
 .hazard{background-size:40px 40px;animation:haz 1.2s linear infinite}
 @keyframes haz{to{background-position:40px 0}}
 /* strip grows */
-.js [data-r=strip] div:not(.mark){transform-origin:0 100%;transform:scaleY(0);transition:transform .6s cubic-bezier(.2,.9,.2,1),filter .2s;transition-delay:calc(var(--n)*70ms)}
-.js [data-r=strip].in div:not(.mark){transform:none}
-.js [data-r=strip].in div.on{transform:translateY(-6px)}
-.js [data-r=strip] .mark{opacity:0;transition:opacity .4s 1s}
-.js [data-r=strip].in .mark{opacity:1}
+.js [data-r=strip] .bk>span{transform-origin:50% 100%;transform:scaleY(0);transition:transform .6s cubic-bezier(.2,.9,.2,1),filter .2s,box-shadow .2s;transition-delay:calc(var(--n)*70ms),0s,0s}
+.js [data-r=strip].in .bk>span{transform:none}
+.js [data-r=strip].in .bk.on>span{transform:translateY(-6px);transition-delay:0s}
+.js [data-r=strip] .mk{opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .5s cubic-bezier(.3,1.5,.5,1);transition-delay:1s}
+.js [data-r=strip] .mk.dl{transition-delay:1.2s}
+.js [data-r=strip].in .mk{opacity:1;transform:none}
 /* bracket */
 .js [data-r=rooms] .room{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;transition-delay:calc(var(--k)*90ms)}
 .js [data-r=rooms] .dots i{transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--k)*90ms + var(--n)*60ms + .3s)}
@@ -475,8 +496,10 @@ footer a{color:var(--fog)}
       </div>
       <span id="tzname"></span>
     </div>
-    <div class="strip" id="strip" data-r="strip" aria-hidden="true"></div>
-    <div class="axis" id="axis" aria-hidden="true"></div>
+    <div class="tl" aria-hidden="true"><div class="tl-in">
+      <div class="strip" id="strip" data-r="strip"></div>
+      <div class="axis" id="axis"></div>
+    </div></div>
     <ol class="sched" id="sched"></ol>
     <p class="note">E-certificates go to every participant the same evening.</p>
   </div>
@@ -622,17 +645,17 @@ footer a{color:var(--fog)}
 
   // Schedule
   const blocks = [
-    { a:[8,30], b:[9,0], k:'staff', s:'Tech', t:'Hosts, judges and mentors join; tech check', d:'Staff only. Teams can join early to test audio and screen sharing.', w:'Main room' },
-    { a:[9,0], b:[9,20], k:'team', s:'Open', t:'Opening, rules and how breakout rooms work', w:'Main room' },
-    { a:[9,20], b:[9,35], k:'team', s:'Case', t:'Case reveal', d:'The case folder on Google Drive opens to every team, followed by live Q&A on the case.', w:'Main room', key:1 },
-    { a:[9,35], b:[13,30], k:'room', s:'Build time', t:'Build time', d:'Work in your breakout room or your own call. Request a mentor through the form and one will drop in.', w:'Breakout rooms' },
+    { a:[8,30], b:[9,0], k:'staff', s:'Tech check', wh:'Staff', t:'Hosts, judges and mentors join; tech check', d:'Staff only. Teams can join early to test audio and screen sharing.', w:'Main room' },
+    { a:[9,0], b:[9,20], k:'team', s:'Opening', wh:'Main room', t:'Opening, rules and how breakout rooms work', w:'Main room' },
+    { a:[9,20], b:[9,35], k:'team', s:'Case reveal', wh:'Main room', t:'Case reveal', d:'The case folder on Google Drive opens to every team, followed by live Q&A on the case.', w:'Main room', key:1 },
+    { a:[9,35], b:[13,30], k:'room', s:'Build time', wh:'Breakout rooms · mentors on request', t:'Build time', d:'Work in your breakout room or your own call. Request a mentor through the form and one will drop in.', w:'Breakout rooms' },
     { a:[11,30], k:'mark', t:'Curveball', d:'New information goes to every team by Zoom broadcast and email. Your final deck must address it.', w:'All rooms', key:1 },
     { a:[13,30], k:'mark', t:'Submission deadline', d:'Deck (max 10 slides) and one-page executive summary through the Google Form. Late decks lose 10 points per minute.', w:'Google Form', key:1 },
-    { a:[13,30], b:[14,0], k:'break', s:'', t:'Break', d:'Hosts load decks and judges calibrate on a sample deck.', w:'—' },
-    { a:[14,0], b:[15,40], k:'room', s:'Prelims', t:'Preliminary pitches', d:'Five breakout rooms, five teams each, with a host and timekeeper in every room. 7-minute pitch, 5 minutes of judge Q&A.', w:'Breakout rooms' },
-    { a:[15,40], b:[16,0], k:'break', s:'', t:'Break; finalists announced', d:'Scores come in and the five finalists are announced.', w:'Main room' },
-    { a:[16,0], b:[17,15], k:'team', s:'Final', t:'Final', d:'Five teams pitch to the head judges while everyone watches. 8-minute pitch, 7 minutes of Q&A.', w:'Main room', key:1 },
-    { a:[17,15], b:[17,45], k:'team', s:'Awards', t:'Deliberation, alumni talk and awards', d:'Judges deliberate privately during a short alumni talk, then the awards are announced.', w:'Main room' }
+    { a:[13,30], b:[14,0], k:'break', s:'Break', wh:'Judges calibrate', t:'Break', d:'Hosts load decks and judges calibrate on a sample deck.', w:'—' },
+    { a:[14,0], b:[15,40], k:'room', s:'Prelims', wh:'5 rooms · 7 + 5 min', t:'Preliminary pitches', d:'Five breakout rooms, five teams each, with a host and timekeeper in every room. 7-minute pitch, 5 minutes of judge Q&A.', w:'Breakout rooms' },
+    { a:[15,40], b:[16,0], k:'break', s:'Results', wh:'Finalists named', t:'Break; finalists announced', d:'Scores come in and the five finalists are announced.', w:'Main room' },
+    { a:[16,0], b:[17,15], k:'team', s:'Final', wh:'Main room · 8 + 7 min', t:'Final', d:'Five teams pitch to the head judges while everyone watches. 8-minute pitch, 7 minutes of Q&A.', w:'Main room', key:1 },
+    { a:[17,15], b:[17,45], k:'team', s:'Awards', wh:'Main room', t:'Deliberation, alumni talk and awards', d:'Judges deliberate privately during a short alumni talk, then the awards are announced.', w:'Main room' }
   ];
   blocks.forEach((x, i) => { x.A = kst(...x.a); x.B = x.b ? kst(...x.b) : null; x.i = i; });
 
@@ -649,9 +672,13 @@ footer a{color:var(--fog)}
   function render() {
     const now = Date.now();
     const bars = blocks.filter(x => x.k !== 'mark');
-    strip.innerHTML = bars.map(x => `<div class="k-${x.k}" data-i="${x.i}" style="flex:${(x.B - x.A) / 60000} 1 0">${x.s}</div>`).join('') +
-      `<div class="mark" style="left:${(kst(11,30) - start) / span * 100}%"><span>Curveball</span></div>`;
-    axis.innerHTML = [start, kst(11,0), kst(13,30), kst(16,0), end].map(d => `<span>${fmt(d)}</span>`).join('');
+    const pct = d => (d - start) / span * 100;
+    strip.innerHTML = bars.map(x => `<div class="bk k-${x.k}" data-i="${x.i}" data-tip="${x.t} · ${fmt(x.A)}–${fmt(x.B)}" style="left:${pct(x.A)}%;width:${pct(x.B) - pct(x.A)}%"><span><small>${fmt(x.A)}</small><b>${x.s}</b>${x.wh ? `<em>${x.wh}</em>` : ''}</span></div>`).join('') +
+      `<div class="mk" style="left:${pct(kst(11,30))}%"><span><i>${fmt(kst(11,30))}</i>Curveball</span></div>` +
+      `<div class="mk dl" style="left:${pct(kst(13,30))}%"><span><i>${fmt(kst(13,30))}</i>Deadline</span></div>` +
+      (now >= start && now < end ? `<div class="mk now" style="left:${pct(now)}%"><span>Now</span></div>` : '');
+    const ticks = [start, ...[9,10,11,12,13,14,15,16,17].map(h => kst(h, 0)), end];
+    axis.innerHTML = ticks.map(d => `<span style="left:${pct(d)}%">${fmt(d)}</span>`).join('');
     list.innerHTML = blocks.map(x => {
       const live = x.B && now >= x.A && now < x.B;
       const extra = dayNote(x.A);
@@ -732,7 +759,7 @@ footer a{color:var(--fog)}
   document.querySelectorAll('[data-r=stagger]').forEach(g => [...g.children].forEach((c, k) => c.style.setProperty('--k', k)));
   document.querySelectorAll('.room').forEach((r, k) => { r.style.setProperty('--k', k); r.querySelectorAll('.dots i').forEach((d, n) => d.style.setProperty('--n', n)); });
   document.querySelectorAll('.finalbar .dots i, .slides i').forEach((d, n) => d.style.setProperty('--n', n % 11));
-  const indexStrip = () => strip.querySelectorAll('div:not(.mark)').forEach((d, n) => d.style.setProperty('--n', n));
+  const indexStrip = () => strip.querySelectorAll('.bk').forEach((d, n) => d.style.setProperty('--n', n));
   indexStrip();
   new MutationObserver(indexStrip).observe(strip, { childList: true });
 
