@@ -354,21 +354,16 @@ footer a{color:var(--fog)}
 .spon.top .slot{height:60px}
 .spon.top .slot img{max-height:38px}
 @media(max-width:520px){.spon.bot{grid-template-columns:repeat(3,minmax(0,1fr))}.spon.bot>span{grid-column:1/-1}.spon .slot.ph{font-size:12px;padding:8px}}
-.tier{margin-top:clamp(28px,4vw,44px)}
-.tier>p{font-size:14px;font-weight:700;color:var(--fog);margin-bottom:14px}
-.tgrid{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
-.tgrid.one{grid-template-columns:minmax(0,1fr)}
-.tgrid .slot{height:120px;border-radius:20px}
-.tgrid.one .slot{height:180px}
-.tgrid .slot img{max-height:56px;max-width:70%}
-.tgrid.one .slot img{max-height:84px}
-.tgrid .slot.ph{font-size:15px;flex-direction:column;gap:6px}
-.tgrid .slot.ph small{font-size:13px;font-weight:600;color:var(--mute)}
-@media(max-width:800px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pitchsp{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:20px 40px;align-items:center;padding:clamp(24px,3.4vw,40px)}
-.pitchsp h3{font-size:clamp(24px,3vw,36px)}
-.pitchsp p{color:var(--fog);margin-top:10px;max-width:56ch}
-@media(max-width:760px){.pitchsp{grid-template-columns:minmax(0,1fr)}}
+.spband{padding-block:clamp(44px,6vw,72px)}
+.spwrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px 40px;align-items:center}
+.sptxt h2{font-size:clamp(32px,4vw,48px)}
+.sptxt p{color:var(--fog);margin-top:10px;max-width:40ch}
+.sprow{display:flex;flex-wrap:wrap;gap:12px}
+.sprow .slot{height:84px;min-width:220px;border-radius:18px;padding:14px 22px}
+.sprow .slot.sp img{max-height:52px}
+.sprow .slot .sn{font-size:18px}
+.sprow .slot.ph{min-width:180px}
+@media(max-width:900px){.spwrap{grid-template-columns:minmax(0,1fr)}.sprow .slot{flex:1 1 200px}}
 /* ---------- motion ---------- */
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--deep),var(--gold));z-index:60}
 #stars{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -654,21 +649,14 @@ footer a{color:var(--fog)}
   </div>
 </section>
 
-<section class="band night" id="sponsors">
-  <div class="wrap">
-    <div class="sh">
-      <h2>Our <span class="g">sponsors</span></h2>
-      <p>BIIEC is free for every student because of the organisations behind it.</p>
+<section class="band night spband" id="sponsors">
+  <div class="wrap spwrap">
+    <div class="sptxt">
+      <h2>Sponsors</h2>
+      <p>BIIEC is free for every student thanks to the organisations behind it.</p>
     </div>
-    <div class="tier"><p>Title sponsor</p><div class="tgrid one" id="sp-title"></div></div>
-    <div class="tier"><p>Partners</p><div class="tgrid" id="sp-part"></div></div>
-    <div class="beam pitchsp" data-r>
-      <div>
-        <h3>Sponsor BIIEC 2027</h3>
-        <p>Support a free competition for high school economists from schools in Korea and abroad. Email us and we'll send the details.</p>
-      </div>
-      <a class="btn" href="mailto:yskim29@kis.ac?subject=Sponsoring%20BIIEC%202027">Email yskim29@kis.ac</a>
-    </div>
+    <div class="sprow" id="sp-all" data-r="stagger"></div>
+    <a class="btn ghost" href="mailto:yskim29@kis.ac?subject=Sponsoring%20BIIEC%202027">Become a sponsor</a>
   </div>
 </section>
 
@@ -734,13 +722,11 @@ footer a{color:var(--fog)}
     const slot = (sp, label = 'Your logo here') => sp
       ? `<a class="slot sp${sp.dark ? ' dark' : ''}" href="${esc(sp.url || '#sponsors')}"${sp.url ? ' target="_blank" rel="noopener"' : ''} title="${esc(sp.name)}"><img src="${esc(sp.logo)}" alt="${esc(sp.name)}">${sp.text ? `<span class="sn">${esc(sp.name)}</span>` : ''}</a>`
       : `<a class="slot ph" href="#sponsors">${label}</a>`;
-    const big = sp => sp ? slot(sp) : `<a class="slot ph" href="mailto:yskim29@kis.ac?subject=Sponsoring%20BIIEC%202027">Your logo here<small>Become a sponsor</small></a>`;
     const title = SPONSORS.filter(x => x.tier === 'title'), part = SPONSORS.filter(x => x.tier !== 'title');
     const fill = (list, n) => [...list, ...Array(Math.max(0, n - list.length)).fill(null)];
     document.getElementById('spon-top').innerHTML = '<span>Presented with</span>' + fill(title.slice(0, 1), 1).map(sp => slot(sp)).join('');
     document.getElementById('spon-bot').innerHTML = '<span>Supported by</span>' + fill(part.slice(0, 3), 3).map(sp => slot(sp, 'Your logo')).join('');
-    document.getElementById('sp-title').innerHTML = fill(title, 1).map(big).join('');
-    document.getElementById('sp-part').innerHTML = fill(part, 4).map(big).join('');
+    document.getElementById('sp-all').innerHTML = [...title, ...part].map(sp => slot(sp)).join('') + slot(null);
   }
 
 

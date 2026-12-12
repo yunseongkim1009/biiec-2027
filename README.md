@@ -10,7 +10,7 @@ Plain static site: `index.html` plus `assets/`. No build step.
 - **Schedule:** edit the `blocks` array in the script at the bottom of `index.html`. Times are KST.
 - **Sponsors:** put each logo in `assets/sponsors/` (SVG or PNG with a transparent background works best), then add a line to the `SPONSORS` list near the bottom of `index.html`:
   `{ name: 'Example Co', logo: 'assets/sponsors/example.svg', url: 'https://example.com', tier: 'title' }`.
-  `tier: 'title'` shows next to "Presented with" at the top of the page and as the big tile; anything else shows under "Supported by" and in the partner grid. Add `dark: true` for white logos. Empty spots show "Your logo here".
+  `tier: 'title'` shows next to "Presented with" at the top of the page; anything else shows under "Supported by". Every sponsor also appears in the Sponsors row, followed by one "Your logo here" spot. Add `dark: true` for white logos and `text: true` to write the name next to an icon-only logo.
 - **Contact:** yskim29@kis.ac
 
 ## Hosting
