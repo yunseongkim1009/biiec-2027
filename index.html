@@ -333,7 +333,7 @@ footer a{color:var(--fog)}
 .side{display:grid;gap:14px}
 .spon{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 14px}
 .spon>span{font-size:13px;font-weight:700;color:var(--fog);white-space:nowrap}
-.spon.bot{grid-template-columns:auto repeat(3,minmax(0,1fr))}
+.spon .sl{display:flex;flex-wrap:wrap;gap:10px;min-width:0}
 .spon .slot{min-width:0;white-space:nowrap;overflow:hidden}
 .slot{display:flex;align-items:center;justify-content:center;height:52px;min-width:120px;padding:10px 16px;border-radius:14px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
 .slot img{max-height:32px;max-width:150px;width:auto;object-fit:contain}
@@ -344,7 +344,7 @@ footer a{color:var(--fog)}
 .tgrid .slot.sp{padding:16px 20px}
 .spon .slot.sp img{max-height:40px}
 .tgrid .slot.sp img{max-height:64px}
-.spon .slot .sn{display:none}
+.spon .slot .sn{font-size:14px}
 .tgrid.one .slot.sp{gap:22px}
 .slot.sp:hover{box-shadow:0 14px 34px -14px rgba(242,185,59,.7)}
 .slot.sp.dark{background:rgba(14,15,18,.75);box-shadow:inset 0 0 0 1px var(--line)}
@@ -353,7 +353,7 @@ footer a{color:var(--fog)}
 .slot:hover{transform:translateY(-2px)}
 .spon.top .slot{height:60px}
 .spon.top .slot img{max-height:38px}
-@media(max-width:520px){.spon.bot{grid-template-columns:repeat(3,minmax(0,1fr))}.spon.bot>span{grid-column:1/-1}.spon .slot.ph{font-size:12px;padding:8px}}
+
 .spband{padding-block:clamp(44px,6vw,72px)}
 .spwrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:24px 40px;align-items:center}
 .sptxt h2{font-size:clamp(32px,4vw,48px)}
@@ -723,10 +723,15 @@ footer a{color:var(--fog)}
       ? `<a class="slot sp${sp.dark ? ' dark' : ''}" href="${esc(sp.url || '#sponsors')}"${sp.url ? ' target="_blank" rel="noopener"' : ''} title="${esc(sp.name)}"><img src="${esc(sp.logo)}" alt="${esc(sp.name)}">${sp.text ? `<span class="sn">${esc(sp.name)}</span>` : ''}</a>`
       : `<a class="slot ph" href="#sponsors">${label}</a>`;
     const title = SPONSORS.filter(x => x.tier === 'title'), part = SPONSORS.filter(x => x.tier !== 'title');
-    const fill = (list, n) => [...list, ...Array(Math.max(0, n - list.length)).fill(null)];
-    document.getElementById('spon-top').innerHTML = '<span>Presented with</span>' + fill(title.slice(0, 1), 1).map(sp => slot(sp)).join('');
-    document.getElementById('spon-bot').innerHTML = '<span>Supported by</span>' + fill(part.slice(0, 3), 3).map(sp => slot(sp, 'Your logo')).join('');
-    document.getElementById('sp-all').innerHTML = [...title, ...part].map(sp => slot(sp)).join('') + slot(null);
+    // Only real sponsors are shown in the hero; a row with nobody in it is hidden.
+    const row = (id, label, list) => {
+      const el = document.getElementById(id);
+      el.hidden = !list.length;
+      el.innerHTML = list.length ? `<span>${label}</span><div class="sl">${list.map(sp => slot(sp)).join('')}</div>` : '';
+    };
+    row('spon-top', 'Presented with', title.slice(0, 1));
+    row('spon-bot', 'Supported by', part.slice(0, 3));
+    document.getElementById('sp-all').innerHTML = [...title, ...part].map(sp => slot(sp)).join('');
   }
 
 
