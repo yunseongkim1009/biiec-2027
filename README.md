@@ -1,6 +1,6 @@
 # BIIEC 2027
 
-Website for the BERA International Invitational Economics Competition, a free one-day online economics case competition for high school students, solo or in teams of up to three. Saturday, January 30, 2027, on Zoom (KST).
+Website for the BERA International Invitational Economics Competition, a free one-day online economics case competition for high school students, solo or in teams of up to three. Saturday, February 27, 2027, on Zoom (KST).
 
 Plain static site: `index.html` plus `assets/`. No build step.
 
