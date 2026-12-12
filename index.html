@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIIEC 2027</title>
+<meta name="claude:search" content="Website for the BERA International Invitational Economics Competition (BIIEC) 2027, a free one-day online economics case competition for high school teams of three on Zoom. Visitors see a countdown, a bento overview of the format, the full-day schedule with a local time switch, a bracket showing how room winners reach the final, an awards podium, FAQ and contact. Dark Earth-at-night design with gold and white Montserrat lettering, a market-ticker marquee and glowing cards, like a hackathon or case competition site.">
+<meta name="description" content="BIIEC 2027: a free one-day online economics case competition for high school teams of three. Saturday, January 30, 2027, on Zoom.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{color-scheme:dark;--ink:#121212;--night:#0A1626;--gold:#F2B93B;--deep:#B8840F;--fog:#D6D2C8;--mute:#9a968d;--line:rgba(214,210,200,.14);--tile:#15171c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ink);color:#fff;font:500 16px/1.6 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+h2{font-size:clamp(36px,6.4vw,84px)}
+h3{font-size:20px;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.sh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.sh p{color:var(--fog);font-size:17px;max-width:46ch}
+@media(max-width:860px){.sh{grid-template-columns:minmax(0,1fr)}}
+.g{color:var(--gold)}
+.out{color:transparent;-webkit-text-stroke:2px var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:52px;padding:0 28px;font:800 15px Montserrat,sans-serif;text-decoration:none;border:0;color:var(--ink);background:var(--gold);cursor:pointer;border-radius:999px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(242,185,59,.6)}
+.btn.ghost{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.btn svg{width:18px;height:18px}
+
+/* nav */
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1240px,calc(100% - 24px));display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:rgba(14,15,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:900;font-size:17px;flex:none}
+.brand img{width:30px;height:30px;border-radius:6px}
+.links{display:flex;margin-left:auto}
+.links a{color:var(--fog);text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px}
+.links a:hover{color:#fff;background:rgba(255,255,255,.06)}
+nav .btn{min-height:44px;padding:0 20px;font-size:14px;flex:none}
+@media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;background:var(--night) url(assets/earth.jpg) center 35%/cover no-repeat;isolation:isolate;overflow:hidden;padding-top:120px;padding-bottom:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 80% 60% at 30% 40%,transparent,rgba(10,22,38,.4)),linear-gradient(180deg,rgba(10,22,38,.25),rgba(18,18,18,.15) 50%,var(--ink) 97%)}
+.spot{position:absolute;z-index:-1;top:-30%;left:-10%;width:90%;height:150%;background:radial-gradient(ellipse 30% 50% at 50% 50%,rgba(242,185,59,.16),transparent 70%);transform:rotate(-28deg);animation:spot 2.2s ease-out both;pointer-events:none}
+@keyframes spot{from{opacity:0;transform:rotate(-28deg) translate(-12%,-12%)}to{opacity:1;transform:rotate(-28deg)}}
+@media(max-width:700px){.hero{background-image:url(assets/earth-tall.jpg)}}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--fog);margin-bottom:28px}
+.pill b{background:var(--gold);color:var(--ink);padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.logo{width:100%;max-width:700px;margin-left:-3.2%;filter:drop-shadow(0 12px 50px rgba(0,0,0,.5))}
+.pitch{margin-top:24px;font-size:clamp(17px,1.8vw,20px);max-width:42ch;color:#fff}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* border beam card */
+.beam{position:relative;border-radius:24px;background:rgba(14,15,18,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px var(--line)}
+.beam::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 72%,rgba(242,185,59,.2) 80%,var(--gold) 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 5s linear infinite;pointer-events:none}
+@keyframes spin{to{--a:360deg}}
+.cd{padding:clamp(22px,3vw,32px)}
+.cd-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:14px;color:var(--fog)}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(242,185,59,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(242,185,59,0)}100%{box-shadow:0 0 0 0 rgba(242,185,59,0)}}
+.flap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 8px}
+.flap div{position:relative;text-align:center}
+.flap b{display:block;position:relative;padding:16px 0 14px;border-radius:12px;background:linear-gradient(180deg,#22252c 50%,#1a1c22 50%);font-size:clamp(30px,4.2vw,46px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 8px 20px -10px #000}
+.flap b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}
+.flap span{display:block;margin-top:8px;font-size:13px;color:var(--mute);font-weight:600}
+.cd-rows{margin-top:18px;border-top:1px solid var(--line)}
+.cd-rows div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cd-rows span{color:var(--mute)}
+.cd-rows b{font-weight:800}
+
+/* marquee */
+.tick{position:relative;margin-top:clamp(56px,8vw,96px);margin-inline:calc(-1*max(5vw,16px) - 30px);background:var(--gold);color:var(--ink);overflow:hidden;transform:rotate(-1.2deg);border-block:2px solid var(--ink)}
+.tick .row{display:flex;width:max-content;animation:mq 38s linear infinite}
+.tick:hover .row{animation-play-state:paused}
+.tick ul{display:flex;margin:0;padding:0;list-style:none}
+.tick li{display:flex;align-items:center;gap:12px;padding:16px 28px;font-weight:900;font-size:clamp(15px,1.6vw,19px);white-space:nowrap;text-transform:uppercase}
+.tick li em{font-style:normal;font-weight:700;opacity:.65}
+.tick li::after{content:"";width:8px;height:8px;background:var(--ink);transform:rotate(45deg);margin-left:28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:14px}
+.t{position:relative;overflow:hidden;border-radius:24px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line);padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;isolation:isolate}
+.t::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(242,185,59,.14),transparent 45%)}
+.t:hover::before{opacity:1}
+.t .k{font-size:14px;font-weight:700;color:var(--gold)}
+.t h3{margin:10px 0 10px;font-size:clamp(22px,2.4vw,30px)}
+.t p{color:var(--fog);font-size:15px;max-width:44ch}
+.t .foot{margin-top:auto;padding-top:20px}
+.b1{grid-column:span 4;grid-row:span 2}
+.b2{grid-column:span 2;grid-row:span 2}
+.b3,.b4,.b5{grid-column:span 2}
+@media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b1,.b2,.b3,.b4,.b5{grid-column:span 2;grid-row:auto}}
+@media(min-width:620px) and (max-width:1000px){.b3,.b4{grid-column:span 1}}
+.b1{background:radial-gradient(ellipse at 100% 100%,rgba(242,185,59,.12),transparent 55%),var(--tile)}
+.ringwrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center;margin-top:auto;padding-top:24px}
+@media(max-width:620px){.ringwrap{grid-template-columns:minmax(0,1fr)}}
+.ring{position:relative;width:100%;max-width:260px;aspect-ratio:1}
+@media(max-width:620px){.ring{max-width:200px;margin-inline:auto}}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font-size:clamp(54px,7vw,76px);font-weight:900;line-height:.9}
+.ring .c span{font-size:14px;color:var(--fog);font-weight:700}
+.legend{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.legend li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:baseline;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:15px;color:var(--fog)}
+.legend b{color:#fff;font-weight:900;font-variant-numeric:tabular-nums}
+.legend li.hot b{color:var(--gold)}
+.b2{background:var(--gold);color:var(--ink);box-shadow:none}
+.b2 .k{color:var(--ink);opacity:.7}
+.b2 p{color:var(--ink);opacity:.85}
+.b2::before{background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.35),transparent 45%)}
+.alert{margin-top:auto;padding-top:20px}
+.alert div{border-radius:16px;background:var(--ink);color:#fff;padding:16px 18px;transform:rotate(-3deg);box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.alert div+div{transform:rotate(2deg);margin-top:-6px;background:#1d2027}
+.alert small{display:block;font-size:13px;color:var(--gold);font-weight:800}
+.alert strong{font-size:17px;font-weight:800}
+.hazard{height:12px;--p:clamp(22px,2.6vw,32px);margin:22px calc(-1*var(--p)) calc(-1*var(--p));background:repeating-linear-gradient(-45deg,var(--ink) 0 14px,var(--gold) 14px 28px)}
+.slides{position:relative;height:96px;margin-top:auto}
+.slides i{position:absolute;bottom:0;width:62px;height:44px;border-radius:6px;background:#262a33;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 6px 14px -6px #000}
+.slides i::before{content:"";position:absolute;left:8px;top:8px;width:26px;height:4px;border-radius:2px;background:var(--gold)}
+.slides i::after{content:"";position:absolute;left:8px;top:18px;width:40px;height:14px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.18) 0 30%,transparent 30% 36%,rgba(255,255,255,.12) 36% 64%,transparent 64% 70%,rgba(255,255,255,.24) 70%)}
+.slides .doc{width:46px;height:62px;right:0;background:#f4f1ea}
+.slides .doc::before{background:var(--ink);width:24px}
+.slides .doc::after{top:18px;width:30px;height:34px;background:repeating-linear-gradient(180deg,#bbb 0 2px,transparent 2px 6px)}
+.big{font-size:clamp(56px,7vw,88px);font-weight:900;line-height:.9;letter-spacing:-.03em}
+
+/* schedule */
+.night{background:var(--night)}
+.tz{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px;color:var(--fog);font-size:15px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{min-height:40px;padding:0 18px;background:transparent;color:var(--fog);border:0;border-radius:999px;font:700 14px Montserrat,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.strip{position:relative;display:flex;gap:3px;height:64px;margin-top:30px}
+.strip div{height:100%;border-radius:10px;display:flex;align-items:flex-end;padding:8px 10px;font-size:13px;font-weight:800;color:var(--ink);overflow:hidden;white-space:nowrap;transition:transform .2s,filter .2s}
+.strip div.on{transform:translateY(-6px);filter:brightness(1.15)}
+.strip .k-team{background:var(--gold)}
+.strip .k-room{background:repeating-linear-gradient(-45deg,#e3a92f 0 10px,#d99f26 10px 20px)}
+.strip .k-break{background:#2b3444;color:var(--fog)}
+.strip .k-staff{background:#1c2535;color:var(--mute)}
+.strip .mark{position:absolute;top:-14px;bottom:-6px;width:2px;padding:0;border-radius:0;background:#fff;overflow:visible}
+.strip .mark span{position:absolute;bottom:100%;left:-1px;padding:3px 8px;background:#fff;color:var(--ink);font-size:12px;border-radius:6px 6px 6px 0}
+.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;font-weight:600;margin:10px 0 40px;font-variant-numeric:tabular-nums}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) minmax(0,150px);gap:6px 28px;padding:22px 20px;border-radius:18px;align-items:baseline;transition:background .2s}
+.sched li+li{margin-top:2px}
+.sched li:hover,.sched li.on{background:rgba(255,255,255,.04)}
+.sched .tm{font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
+.sched .tm small{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-top:4px}
+.sched h3{text-transform:none;font-size:18px;letter-spacing:0}
+.sched p{color:var(--fog);font-size:15px;margin-top:4px;max-width:66ch}
+.sched .w{color:var(--mute);font-size:14px;font-weight:700;text-align:right}
+.sched li.key .tm,.sched li.key h3{color:var(--gold)}
+.sched li.now{background:rgba(242,185,59,.12);box-shadow:inset 0 0 0 1px rgba(242,185,59,.5)}
+.sched .tag{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:800;vertical-align:middle}
+@media(max-width:720px){.sched li{grid-template-columns:minmax(0,1fr);padding:18px 14px}.sched .w{text-align:left}.strip div{font-size:0;padding:0}.strip .mark span{font-size:12px}}
+.note{margin-top:28px;color:var(--fog);font-size:15px}
+
+/* bracket */
+.rooms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.room{border-radius:20px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line);padding:18px 16px 16px;text-align:center}
+.room h3{font-size:15px;color:var(--fog)}
+.room .dots{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.room .dots i{width:16px;height:16px;border-radius:50%;background:#3a3f4a}
+.room .dots i:first-child{background:var(--gold);box-shadow:0 0 18px rgba(242,185,59,.7)}
+.room small{font-size:13px;color:var(--mute);font-weight:600}
+.flow{height:56px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.flow i{position:relative}
+.flow i::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(var(--gold),rgba(242,185,59,.2))}
+.finalbar{border-radius:24px;padding:clamp(22px,3vw,34px);background:linear-gradient(120deg,rgba(242,185,59,.18),rgba(242,185,59,.04)),var(--tile);box-shadow:inset 0 0 0 1px rgba(242,185,59,.5);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.finalbar .dots{display:flex;gap:10px}
+.finalbar .dots i{width:22px;height:22px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px rgba(242,185,59,.6)}
+.finalbar h3{font-size:clamp(24px,3vw,34px)}
+.finalbar p{color:var(--fog);margin-top:6px;font-size:15px}
+@media(max-width:720px){.rooms,.flow{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.room{padding:12px 4px}.room h3{font-size:13px}.room small{display:none}.room .dots{gap:5px}.room .dots i{width:10px;height:10px}.finalbar{grid-template-columns:minmax(0,1fr)}}
+.pitch2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:760px){.pitch2{grid-template-columns:minmax(0,1fr)}}
+.pt{border-radius:20px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line);padding:22px 24px}
+.pt h3{font-size:16px}
+.pt .bar{display:flex;gap:4px;height:48px;margin-top:16px}
+.pt .bar div{display:flex;align-items:center;padding-left:14px;border-radius:10px;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden}
+.pt .bar .p{background:var(--gold);color:var(--ink)}
+.pt .bar .q{background:#2b3444}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.rules .t{min-height:0}
+.rules .big{font-size:clamp(40px,5vw,60px)}
+@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+
+/* awards */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;max-width:900px;margin-inline:auto}
+.pod{text-align:center}
+.pod img{width:min(78%,220px);margin:0 auto 18px;transition:transform .35s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.pod:hover img{transform:translateY(-8px) rotate(-3deg)}
+.pod .step{border-radius:20px 20px 0 0;background:linear-gradient(180deg,#22252c,#15171c);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);display:grid;place-items:center;font-size:clamp(48px,8vw,104px);font-weight:900}
+.pod.p1 .step{height:clamp(150px,20vw,230px);background:linear-gradient(180deg,var(--gold),var(--deep));color:var(--ink)}
+.pod.p2 .step{height:clamp(110px,14vw,165px)}
+.pod.p3 .step{height:clamp(80px,10vw,115px)}
+.pod.p1 img{width:min(92%,260px)}
+.floor{height:10px;background:var(--gold);max-width:900px;margin:0 auto;border-radius:0 0 6px 6px}
+.special{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(40px,6vw,72px)}
+.special .t{flex-direction:row;align-items:center;gap:18px}
+.special img{width:96px;flex:none;transition:transform .35s}
+.special .t:hover img{transform:rotate(-6deg) scale(1.05)}
+.special h3{font-size:17px;margin:0 0 4px}
+.special p{font-size:14px}
+@media(max-width:900px){.special{grid-template-columns:minmax(0,1fr)}}
+.cert{margin-top:14px;border-radius:20px;padding:20px 24px;border:1px dashed rgba(242,185,59,.45);color:var(--fog)}
+.cert b{color:#fff}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.who .t{min-height:180px}
+.who .big{font-size:clamp(44px,5vw,64px)}
+.who .free{background:var(--gold);color:var(--ink);box-shadow:none}
+.who .free p{color:var(--ink);opacity:.8}
+@media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.who{grid-template-columns:minmax(0,1fr)}}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.kit div{border-radius:20px;padding:20px 22px;box-shadow:inset 0 0 0 1px var(--line)}
+.kit b{display:block;font-weight:800;margin-bottom:4px}
+.kit span{font-size:14px;color:var(--fog)}
+@media(max-width:900px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.kit{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,6vw,96px);align-items:start}
+@media(max-width:900px){.fq{grid-template-columns:minmax(0,1fr)}}
+.fq aside{position:sticky;top:100px}
+.fq h2{font-size:clamp(36px,5vw,64px)}
+@media(max-width:900px){.fq aside{position:static}}
+.mail{margin-top:28px;border-radius:24px;padding:24px}
+.mail p{color:var(--fog);font-size:15px}
+.mail a{display:block;margin:6px 0 16px;font-size:clamp(18px,2.2vw,24px);font-weight:800;color:#fff;text-decoration:none;overflow-wrap:anywhere}
+.mail a:hover{color:var(--gold)}
+.copy{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(255,255,255,.08);color:#fff;font:700 14px Montserrat,sans-serif;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.14)}
+.faq details{border-radius:18px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:10px;transition:box-shadow .2s}
+.faq details[open]{box-shadow:inset 0 0 0 1px rgba(242,185,59,.45)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;padding:16px 22px;font-weight:700;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:rgba(242,185,59,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2B93B' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 22px 22px;color:var(--fog);max-width:68ch}
+
+/* register */
+.reg{position:relative;overflow:hidden;isolation:isolate;text-align:center;background:var(--night) url(assets/earth.jpg) center 70%/cover}
+.reg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--ink),rgba(18,18,18,.55) 40%,rgba(18,18,18,.85))}
+.ghosttxt{position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(120px,26vw,380px);font-weight:900;line-height:.8;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(242,185,59,.22);pointer-events:none}
+.reg h2{font-size:clamp(44px,8vw,110px)}
+.reg .lede{color:var(--fog);font-size:18px;max-width:52ch;margin:22px auto 0}
+.reg .ctas{justify-content:center}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(48px,6vw,72px);text-align:left}
+.steps div{border-radius:20px;padding:20px 22px;background:rgba(14,15,18,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px var(--line)}
+.steps small{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:900;font-size:15px}
+.steps b{display:block;margin:12px 0 4px;font-weight:800}
+.steps span{font-size:14px;color:var(--fog)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:#0b0b0c;border-top:1px solid var(--line);padding-block:48px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+footer img{width:140px}
+footer p{color:var(--mute);font-size:14px}
+footer a{color:var(--fog)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="brand" href="#top"><img src="assets/icon.svg" alt="">BIIEC <span class="g">2027</span></a>
+  <div class="links">
+    <a href="#format">Format</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#judging">Judging</a>
+    <a href="#awards">Awards</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a class="btn" href="#register">Register</a>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><b>Free entry</b>Sat, Jan 30, 2027 · Online · KST</span>
+      <h1><img class="logo" src="assets/biiec-logo.svg" alt="BERA International Invitational Economics Competition" width="2200" height="1586"></h1>
+      <p class="pitch">One real economic problem. Three students. Four hours to crack it, then you pitch it to the judges.</p>
+      <div class="ctas">
+        <a class="btn" href="#register">Register your team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#schedule">See the day</a>
+      </div>
+    </div>
+    <aside class="beam cd" aria-labelledby="cd-title">
+      <div class="cd-top"><span id="cd-title">Case reveal in</span><span class="live"><i></i>09:20 KST</span></div>
+      <div class="flap">
+        <div><b id="cd-d">--</b><span>days</span></div>
+        <div><b id="cd-h">--</b><span>hrs</span></div>
+        <div><b id="cd-m">--</b><span>min</span></div>
+        <div><b id="cd-s">--</b><span>sec</span></div>
+      </div>
+      <div class="cd-rows">
+        <div><span>Theme drops</span><b>Sat, Jan 23</b></div>
+        <div><span>Competition day</span><b>Sat, Jan 30</b></div>
+        <div><span>Where</span><b>Zoom</b></div>
+      </div>
+    </aside>
+  </div>
+  <div class="tick" aria-label="Key times">
+    <div class="row" id="tick"></div>
+  </div>
+</header>
+
+<section class="band" id="format">
+  <div class="wrap">
+    <div class="sh">
+      <h2>A case comp on a <span class="g">hackathon</span> clock</h2>
+      <p>You get the theme a week early so you can read up. The real case, with a client, a question and a data pack, stays sealed until the morning of the competition.</p>
+    </div>
+    <div class="bento">
+      <article class="t b1">
+        <span class="k">9:35 – 13:30 KST</span>
+        <h3>Build time</h3>
+        <p>Four hours to turn a data pack into a recommendation, in your own breakout room or your own call. Mentors drop in when you ask through a form.</p>
+        <div class="ringwrap">
+          <div class="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#2b2f38" stroke-width="10"/>
+              <circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#F2B93B" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"/>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12" pathLength="100" stroke-dasharray="0.8 99.2" stroke-dashoffset="-48.9"/>
+            </svg>
+            <div class="c"><b id="ringnum">4h</b><span id="ringlbl">to build</span></div>
+          </div>
+          <ul class="legend">
+            <li><b>09:20</b>Case revealed, live Q&amp;A</li>
+            <li class="hot"><b>11:30</b>Curveball lands (white tick)</li>
+            <li class="hot"><b>13:30</b>Hard deadline, Google Form</li>
+          </ul>
+        </div>
+      </article>
+      <article class="t b2">
+        <span class="k">11:30 KST</span>
+        <h3>The curveball</h3>
+        <p>Halfway through, new information drops for every team. Your final deck has to deal with it.</p>
+        <div class="alert" aria-hidden="true">
+          <div><small>Example only</small><strong>Central bank raises rates 50bp</strong></div>
+          <div><small>Example only</small><strong>Ministry cuts your budget by 20%</strong></div>
+        </div>
+        <div class="hazard" aria-hidden="true"></div>
+      </article>
+      <article class="t b3">
+        <span class="k">Sat, Jan 23</span>
+        <h3>Theme drop</h3>
+        <p>A one-paragraph theme, for example "Korea's ageing workforce". Enough to prepare, not the case itself.</p>
+      </article>
+      <article class="t b4">
+        <span class="k">The deliverable</span>
+        <h3>10 slides + 1 page</h3>
+        <p>A deck of up to 10 slides and a one-page executive summary.</p>
+        <div class="slides" id="slides" aria-hidden="true"></div>
+      </article>
+      <article class="t b5">
+        <span class="k">The client</span>
+        <h3>A real brief</h3>
+        <p>A ministry, a city or a company, with one specific question and a data pack to answer it with.</p>
+        <div class="foot big g">?</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band night" id="schedule">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Saturday,<br><span class="out">Jan 30</span></h2>
+      <p>Everything runs on Zoom from 8:30 to 17:45 KST, in one main room and five breakout rooms. Sit together or call in from three different cities.</p>
+    </div>
+    <div class="tz" id="tzbar" hidden>
+      <span>Show times in</span>
+      <div class="seg" role="group" aria-label="Time zone">
+        <button type="button" id="tz-kst" aria-pressed="true">KST</button>
+        <button type="button" id="tz-local" aria-pressed="false">My time</button>
+      </div>
+      <span id="tzname"></span>
+    </div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="axis" id="axis" aria-hidden="true"></div>
+    <ol class="sched" id="sched"></ol>
+    <p class="note">E-certificates go to every participant the same evening.</p>
+  </div>
+</section>
+
+<section class="band" id="judging">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Win your room. <span class="g">Then win it all.</span></h2>
+      <p>Five breakout rooms, five teams each, three judges per room. The highest room average goes through, so a tough panel next door can't knock you out.</p>
+    </div>
+    <div class="rooms" id="rooms"></div>
+    <div class="flow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="finalbar">
+      <div>
+        <h3>The final · 16:00 KST</h3>
+        <p>Five room winners pitch in the main room to the head judges while everyone watches. Scores start from zero; preliminary scores only break ties.</p>
+      </div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="pitch2">
+      <div class="pt"><h3>Preliminary pitch · 14:00–15:40</h3><div class="bar"><div class="p" style="width:58.3%">7 min pitch</div><div class="q" style="width:41.7%">5 min Q&amp;A</div></div></div>
+      <div class="pt"><h3>Final pitch · 16:00–17:15</h3><div class="bar"><div class="p" style="width:53.3%">8 min pitch</div><div class="q" style="width:46.7%">7 min Q&amp;A</div></div></div>
+    </div>
+    <div class="rules">
+      <article class="t"><span class="big g">13:30</span><h3>Hard deadline</h3><p>Submit through the Google Form. Late decks lose 10 points for every minute.</p></article>
+      <article class="t"><span class="big g">−10</span><h3>Points per minute late</h3><p>No exceptions. Submit early, then polish your pitch.</p></article>
+      <article class="t"><span class="big g">Web</span><h3>Internet allowed</h3><p>Research online during build time. The AI tool policy is published before the theme drops.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band night" id="awards">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Six awards up for grabs</h2>
+      <p>Winners take home online gift cards. Best Speaker goes to one individual; the other five go to teams.</p>
+    </div>
+    <div class="podium">
+      <div class="pod p2"><img src="assets/badges/badge-2nd-place.svg" alt="2nd place badge" width="1000" height="1000"><div class="step">2</div></div>
+      <div class="pod p1"><img src="assets/badges/badge-1st-place.svg" alt="1st place badge" width="1000" height="1000"><div class="step">1</div></div>
+      <div class="pod p3"><img src="assets/badges/badge-3rd-place.svg" alt="3rd place badge" width="1000" height="1000"><div class="step">3</div></div>
+    </div>
+    <div class="floor"></div>
+    <div class="special">
+      <article class="t"><img src="assets/badges/badge-best-economic-analysis.svg" alt="" width="1000" height="1000"><div><h3>Best Economic Analysis</h3><p>Team award for the sharpest use of evidence and theory.</p></div></article>
+      <article class="t"><img src="assets/badges/badge-most-creative-solution.svg" alt="" width="1000" height="1000"><div><h3>Most Creative Solution</h3><p>Team award for the idea nobody else thought of.</p></div></article>
+      <article class="t"><img src="assets/badges/badge-best-speaker.svg" alt="" width="1000" height="1000"><div><h3>Best Speaker</h3><p>Individual award for the strongest presenter of the day.</p></div></article>
+    </div>
+    <p class="cert"><b>Everyone leaves with something.</b> Every participant receives an e-certificate the evening of the competition.</p>
+  </div>
+</section>
+
+<section class="band" id="eligibility">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Who can <span class="g">enter</span></h2>
+      <p>BIIEC is an invitational for high school students from schools in Korea and abroad.</p>
+    </div>
+    <div class="who">
+      <article class="t"><span class="big">9–12</span><h3>Grades</h3><p>High school students only.</p></article>
+      <article class="t"><span class="big">3</span><h3>Per team</h3><p>Exactly three students from the same school.</p></article>
+      <article class="t"><span class="big">EN</span><h3>Language</h3><p>Case, pitches and Q&amp;A are all in English.</p></article>
+      <article class="t free"><span class="big">₩0</span><h3>Entry fee</h3><p>Completely free. No fee for teams or schools.</p></article>
+    </div>
+    <div class="kit">
+      <div><b>Zoom</b><span>Desktop app, with a camera and microphone for the pitch</span></div>
+      <div><b>Google account</b><span>To open the case folder on Drive and submit by Google Form</span></div>
+      <div><b>Slides + spreadsheet</b><span>Google Slides, PowerPoint or Keynote, plus something for the data</span></div>
+      <div><b>Stable internet</b><span>From 8:30 to 17:45 KST, with a backup if one teammate drops</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band night" id="faq">
+  <div class="wrap fq">
+    <aside>
+      <h2>Questions?</h2>
+      <div class="beam mail">
+        <p>Email the organising team</p>
+        <a href="mailto:yskim29@kis.ac" id="mail">yskim29@kis.ac</a>
+        <button class="copy" type="button" id="copy">Copy email</button>
+      </div>
+    </aside>
+    <div class="faq">
+      <details><summary>Do we need to know the case in advance?</summary><p>No. The case is revealed at 9:20 KST on the day. You get a one-paragraph theme on Saturday, January 23 so you can read around the topic.</p></details>
+      <details><summary>Do all three teammates need to be in the same place?</summary><p>No. Teams can work from one room or call in separately. During build time you work in your own breakout room or on your own call.</p></details>
+      <details><summary>How do we get help during build time?</summary><p>Request a mentor through the form shared at the opening, and a mentor will drop into your breakout room.</p></details>
+      <details><summary>What happens if we submit late?</summary><p>The deadline is 13:30 KST. Late decks lose 10 points for every minute past the deadline.</p></details>
+      <details><summary>How are finalists chosen?</summary><p>Each preliminary room has three judges. The team with the highest average in each of the five rooms goes to the final. Finalists are announced in the main room at about 15:40.</p></details>
+      <details><summary>Can we use AI tools?</summary><p>The internet is allowed during build time. The AI tool policy will be published before the theme release on January 23.</p></details>
+      <details><summary>Does it cost anything?</summary><p>No. BIIEC is completely free for every team and school.</p></details>
+      <details><summary>Our school wasn't invited. Can we still enter?</summary><p>BIIEC is invitational, but we'd love to hear from you. Ask a teacher to email yskim29@kis.ac.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band reg" id="register">
+  <div class="ghosttxt" aria-hidden="true">JAN 30</div>
+  <div class="wrap">
+    <h2>Bring a team <span class="g">of three</span></h2>
+    <p class="lede">Registration is through your invited school. It's free, it's online, and it's one day you'll talk about in every interview.</p>
+    <div class="ctas">
+      <a class="btn" id="regbtn" href="mailto:yskim29@kis.ac?subject=BIIEC%202027%20registration">Registration form opens soon</a>
+    </div>
+    <div class="steps">
+      <div><small>1</small><b>Form your team</b><span>Three students in grades 9–12 from the same school.</span></div>
+      <div><small>2</small><b>Register</b><span>Submit the team form with each member's name, grade and email.</span></div>
+      <div><small>3</small><b>Get the theme</b><span>It arrives by email on Saturday, January 23.</span></div>
+      <div><small>4</small><b>Join on Zoom</b><span>Log in by 9:00 KST on January 30 for the opening.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap band" style="padding-block:0">
+    <img src="assets/bera-logo.svg" alt="BERA" width="2200" height="1465">
+    <p>BIIEC 2027 · Organised and hosted online by BERA · All times KST (UTC+9)<br>Contact: <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  // Paste the Google Form link here when registration opens.
+  const REGISTER_URL = "";
+  const reg = document.getElementById('regbtn');
+  if (REGISTER_URL) { reg.href = REGISTER_URL; reg.textContent = 'Register your team'; reg.target = '_blank'; reg.rel = 'noopener'; }
+
+  const kst = (h, m) => new Date(Date.UTC(2027, 0, 30, h - 9, m));
+  const start = kst(8, 30), end = kst(17, 45), span = end - start;
+
+  // Marquee
+  const items = [['Theme drop','Jan 23'],['Case reveal','09:20 KST'],['Build time','4 hours'],['Curveball','11:30'],['Deadline','13:30 sharp'],['Prelims','14:00'],['Final','16:00'],['Teams of','3'],['Entry','Free']];
+  const ul = '<ul>' + items.map(([a, b]) => `<li>${a} <em>${b}</em></li>`).join('') + '</ul>';
+  document.getElementById('tick').innerHTML = ul + ul.replace('<ul>', '<ul aria-hidden="true">');
+
+  // Slide stack
+  document.getElementById('slides').innerHTML = Array.from({ length: 10 }, (_, i) => `<i style="left:${i * 7}%;bottom:${(i % 2) * 8 + i * 3}px;transform:rotate(${(i - 5) * 2}deg)"></i>`).join('') + '<i class="doc"></i>';
+
+  // Rooms
+  document.getElementById('rooms').innerHTML = 'ABCDE'.split('').map(r => `<div class="room"><h3>Room ${r}</h3><div class="dots">${'<i></i>'.repeat(5)}</div><small>3 judges</small></div>`).join('');
+
+  // Schedule
+  const blocks = [
+    { a:[8,30], b:[9,0], k:'staff', s:'Tech', t:'Hosts, judges and mentors join; tech check', d:'Staff only. Teams can join early to test audio and screen sharing.', w:'Main room' },
+    { a:[9,0], b:[9,20], k:'team', s:'Open', t:'Opening, rules and how breakout rooms work', w:'Main room' },
+    { a:[9,20], b:[9,35], k:'team', s:'Case', t:'Case reveal', d:'The case folder on Google Drive opens to every team, followed by live Q&A on the case.', w:'Main room', key:1 },
+    { a:[9,35], b:[13,30], k:'room', s:'Build time', t:'Build time', d:'Work in your breakout room or your own call. Request a mentor through the form and one will drop in.', w:'Breakout rooms' },
+    { a:[11,30], k:'mark', t:'Curveball', d:'New information goes to every team by Zoom broadcast and email. Your final deck must address it.', w:'All rooms', key:1 },
+    { a:[13,30], k:'mark', t:'Submission deadline', d:'Deck (max 10 slides) and one-page executive summary through the Google Form. Late decks lose 10 points per minute.', w:'Google Form', key:1 },
+    { a:[13,30], b:[14,0], k:'break', s:'', t:'Break', d:'Hosts load decks and judges calibrate on a sample deck.', w:'—' },
+    { a:[14,0], b:[15,40], k:'room', s:'Prelims', t:'Preliminary pitches', d:'Five breakout rooms, five teams each, with a host and timekeeper in every room. 7-minute pitch, 5 minutes of judge Q&A.', w:'Breakout rooms' },
+    { a:[15,40], b:[16,0], k:'break', s:'', t:'Break; finalists announced', d:'Scores come in and the five finalists are announced.', w:'Main room' },
+    { a:[16,0], b:[17,15], k:'team', s:'Final', t:'Final', d:'Five teams pitch to the head judges while everyone watches. 8-minute pitch, 7 minutes of Q&A.', w:'Main room', key:1 },
+    { a:[17,15], b:[17,45], k:'team', s:'Awards', t:'Deliberation, alumni talk and awards', d:'Judges deliberate privately during a short alumni talk, then the awards are announced.', w:'Main room' }
+  ];
+  blocks.forEach((x, i) => { x.A = kst(...x.a); x.B = x.b ? kst(...x.b) : null; x.i = i; });
+
+  let useLocal = false;
+  const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const fmt = d => new Intl.DateTimeFormat('en-GB', { hour:'2-digit', minute:'2-digit', hour12:false, timeZone: useLocal ? localTz : 'Asia/Seoul' }).format(d);
+  const dayNote = d => {
+    if (!useLocal) return '';
+    const day = new Intl.DateTimeFormat('en-GB', { weekday:'short', day:'numeric', month:'short', timeZone: localTz }).format(d);
+    return day === 'Sat 30 Jan' ? '' : day;
+  };
+  const strip = document.getElementById('strip'), axis = document.getElementById('axis'), list = document.getElementById('sched');
+
+  function render() {
+    const now = Date.now();
+    const bars = blocks.filter(x => x.k !== 'mark');
+    strip.innerHTML = bars.map(x => `<div class="k-${x.k}" data-i="${x.i}" style="flex:${(x.B - x.A) / 60000} 1 0">${x.s}</div>`).join('') +
+      `<div class="mark" style="left:${(kst(11,30) - start) / span * 100}%"><span>Curveball</span></div>`;
+    axis.innerHTML = [start, kst(11,0), kst(13,30), kst(16,0), end].map(d => `<span>${fmt(d)}</span>`).join('');
+    list.innerHTML = blocks.map(x => {
+      const live = x.B && now >= x.A && now < x.B;
+      const extra = dayNote(x.A);
+      return `<li data-i="${x.i}" class="${x.key ? 'key' : ''}${live ? ' now' : ''}">
+        <div class="tm">${fmt(x.A)}${x.B ? '–' + fmt(x.B) : ''}${extra ? `<small>${extra}</small>` : ''}</div>
+        <div><h3>${x.t}${live ? '<span class="tag">Now</span>' : ''}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div>
+        <div class="w">${x.w}</div></li>`;
+    }).join('');
+  }
+  const hl = i => {
+    strip.querySelectorAll('[data-i]').forEach(e => e.classList.toggle('on', e.dataset.i === i));
+    list.querySelectorAll('li').forEach(e => e.classList.toggle('on', e.dataset.i === i));
+  };
+  list.addEventListener('pointerover', e => { const li = e.target.closest('li'); if (li) hl(li.dataset.i); });
+  strip.addEventListener('pointerover', e => { const d = e.target.closest('[data-i]'); if (d) hl(d.dataset.i); });
+  list.addEventListener('pointerleave', () => hl(null));
+  strip.addEventListener('pointerleave', () => hl(null));
+
+  const hourIn = tz => new Intl.DateTimeFormat('en-GB', { hour:'2-digit', minute:'2-digit', timeZone: tz }).format(start);
+  if (hourIn(localTz) !== hourIn('Asia/Seoul')) {
+    document.getElementById('tzbar').hidden = false;
+    document.getElementById('tzname').textContent = localTz.replace(/_/g, ' ');
+    const bK = document.getElementById('tz-kst'), bL = document.getElementById('tz-local');
+    const set = v => { useLocal = v; bK.setAttribute('aria-pressed', !v); bL.setAttribute('aria-pressed', v); try { localStorage.setItem('biiec-tz', v ? 'local' : 'kst'); } catch (e) {} render(); };
+    bK.addEventListener('click', () => set(false));
+    bL.addEventListener('click', () => set(true));
+    try { if (localStorage.getItem('biiec-tz') === 'local') { useLocal = true; bL.setAttribute('aria-pressed', true); bK.setAttribute('aria-pressed', false); } } catch (e) {}
+  }
+  render();
+  setInterval(render, 60000);
+
+  // Countdown + build ring
+  const reveal = kst(9, 20), bStart = kst(9, 35), bEnd = kst(13, 30);
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const now = Date.now();
+    const ms = reveal - now;
+    if (ms <= 0) {
+      $('cd-title').textContent = now < end ? 'The competition is live' : 'BIIEC 2027 has finished';
+      ['cd-d','cd-h','cd-m','cd-s'].forEach(id => $(id).textContent = '00');
+    } else {
+      const s = Math.floor(ms / 1000);
+      $('cd-d').textContent = Math.floor(s / 86400);
+      $('cd-h').textContent = pad(Math.floor(s / 3600) % 24);
+      $('cd-m').textContent = pad(Math.floor(s / 60) % 60);
+      $('cd-s').textContent = pad(s % 60);
+    }
+    if (now >= bStart && now < bEnd) {
+      const left = bEnd - now;
+      $('arc').setAttribute('stroke-dasharray', `${left / (bEnd - bStart) * 100} 100`);
+      $('ringnum').textContent = `${Math.floor(left / 3600000)}:${pad(Math.floor(left / 60000) % 60)}`;
+      $('ringlbl').textContent = 'left to build';
+    }
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Cursor glow on tiles
+  document.addEventListener('pointermove', e => {
+    const t = e.target.closest('.t'); if (!t) return;
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--x', e.clientX - r.left + 'px');
+    t.style.setProperty('--y', e.clientY - r.top + 'px');
+  });
+
+  // Copy email
+  const cp = $('copy');
+  cp.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('yskim29@kis.ac'); cp.textContent = 'Copied'; }
+    catch (e) { cp.textContent = 'Select the address above'; }
+    setTimeout(() => cp.textContent = 'Copy email', 2000);
+  });
+}
+</script>
+</body>
+</html>
