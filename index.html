@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BIIEC 2027</title>
-<meta name="claude:search" content="Website for the BERA International Invitational Economics Competition (BIIEC) 2027, a free one-day online economics case competition on Zoom for high school students, solo or in teams of up to three. Visitors see a countdown, a bento overview of the format, the full-day schedule with a local time switch, a bracket showing how room winners reach the final, an awards podium, FAQ and contact. Dark Earth-at-night design with gold and white Montserrat lettering, a market-ticker marquee and glowing cards, like a hackathon or case competition site.">
+<meta name="claude:search" content="Website for the BERA International Invitational Economics Competition (BIIEC) 2027, a free one-day online economics case competition on Zoom for high school students, solo or in teams of up to three. Visitors see a countdown, a bento overview of the format, the full-day schedule with a local time switch, a bracket showing how room winners reach the final, an awards podium, sponsor logos, FAQ and contact. Dark Earth-at-night design with gold and white Montserrat lettering, a market-ticker marquee and glowing cards, like a hackathon or case competition site.">
 <meta name="description" content="BIIEC 2027: a free one-day online economics case competition for high school students, solo or in teams of up to three. Saturday, January 30, 2027, on Zoom.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -172,19 +172,51 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px;flex:none}
 .axis span::before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:5px;background:var(--mute)}
 .axis span:first-child{transform:none}.axis span:first-child::before{left:0}
 .axis span:last-child{transform:translateX(-100%)}.axis span:last-child::before{left:auto;right:0}
-.sched{list-style:none;margin:0;padding:0}
-.sched li{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) minmax(0,150px);gap:6px 28px;padding:22px 20px;border-radius:18px;align-items:baseline;transition:background .2s}
-.sched li+li{margin-top:2px}
-.sched li:hover,.sched li.on{background:rgba(255,255,255,.04)}
-.sched .tm{font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
-.sched .tm small{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-top:4px}
-.sched h3{text-transform:none;font-size:18px;letter-spacing:0}
-.sched p{color:var(--fog);font-size:15px;margin-top:4px;max-width:66ch}
-.sched .w{color:var(--mute);font-size:14px;font-weight:700;text-align:right}
-.sched li.key .tm,.sched li.key h3{color:var(--gold)}
-.sched li.now{background:rgba(242,185,59,.12);box-shadow:inset 0 0 0 1px rgba(242,185,59,.5)}
-.sched .tag{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:800;vertical-align:middle}
-@media(max-width:720px){.sched li{grid-template-columns:minmax(0,1fr);padding:18px 14px}.sched .w{text-align:left}}
+.sched{list-style:none;margin:0;padding:0;--tc:120px;--nc:36px}
+.sched li{display:grid;grid-template-columns:var(--tc) var(--nc) minmax(0,1fr);column-gap:18px;align-items:start}
+.sched .tm{padding-top:16px;text-align:right;font-variant-numeric:tabular-nums;line-height:1.15}
+.sched .tm b{display:block;font-size:22px;font-weight:900}
+.sched .tm span{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-top:3px}
+.sched .tm small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-top:2px}
+.sched .nd{position:relative;align-self:stretch}
+.sched .nd::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(214,210,200,.16)}
+.sched .nd::after{content:"";position:absolute;left:50%;top:22px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--night);box-shadow:inset 0 0 0 3px var(--gold)}
+.sched li:last-child .nd::before{bottom:auto;height:30px}
+.sched .cd2{margin:6px 0;padding:16px 20px 18px;border-radius:18px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,box-shadow .2s,transform .25s cubic-bezier(.2,.9,.2,1)}
+.sched .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.sched h3{text-transform:none;font-size:18px;letter-spacing:0;margin-right:4px}
+.sched .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--fog);background:rgba(255,255,255,.07);white-space:nowrap}
+.sched .chip svg{width:13px;height:13px;flex:none}
+.sched p{color:var(--fog);font-size:15px;margin-top:8px;max-width:68ch}
+.sched li.on .cd2,.sched li:hover .cd2{background:rgba(255,255,255,.06);transform:translateX(4px)}
+.sched li.key .cd2{background:linear-gradient(120deg,rgba(242,185,59,.16),rgba(242,185,59,.03) 60%);box-shadow:inset 0 0 0 1px rgba(242,185,59,.45)}
+.sched li.key .tm b{color:var(--gold)}
+.sched li.key .nd::after{background:var(--gold);box-shadow:0 0 0 5px rgba(242,185,59,.18)}
+.sched li.ms .cd2{background:var(--gold);color:var(--ink);box-shadow:0 14px 34px -18px rgba(242,185,59,.8)}
+.sched li.ms p{color:var(--ink);opacity:.85}
+.sched li.ms .chip{background:rgba(18,18,18,.12);color:var(--ink)}
+.sched li.ms .tm b{color:var(--gold)}
+.sched li.ms .nd::after{border-radius:3px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 0 5px rgba(242,185,59,.18)}
+.sched li.brk .cd2{background:none;box-shadow:none;padding-block:12px;border:1px dashed rgba(214,210,200,.18)}
+.sched li.brk h3{font-size:15px;color:var(--fog)}
+.sched li.brk p{font-size:14px;margin-top:4px;color:var(--mute)}
+.sched li.brk .tm b{font-size:16px;color:var(--fog)}
+.sched li.brk .nd::after{width:10px;height:10px;margin-left:-5px;top:20px;box-shadow:inset 0 0 0 2px var(--mute)}
+.sched li.staff .cd2{opacity:.8}
+.sched li.past{opacity:.45}
+.sched li.now .cd2{box-shadow:inset 0 0 0 2px var(--gold),0 0 40px -10px rgba(242,185,59,.6)}
+.sched li.now .nd::after{animation:ping 1.6s infinite}
+.sched .tag{padding:3px 10px;border-radius:999px;background:#ff5d5d;color:#fff;font-size:12px;font-weight:800}
+.sched li.ph{margin-top:26px}
+.sched li.ph:first-child{margin-top:0}
+.sched li.ph .nd::after{display:none}
+.sched li.ph .nd::before{top:28px}
+.sched li.ph:first-child .nd::before{top:28px}
+.sched .phd{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;padding:10px 0 8px}
+.sched .phd b{font-size:clamp(22px,2.6vw,30px);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.sched .phd span{color:var(--mute);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.sched li.ph .tm b{font-size:13px;color:var(--gold);font-weight:800;padding-top:16px}
+@media(max-width:720px){.sched{--tc:58px;--nc:18px}.sched li{column-gap:10px}.sched .tm b{font-size:16px}.sched .tm span{font-size:12px}.sched .cd2{padding:14px 16px}.sched h3{font-size:16px}.sched li.brk .tm b{font-size:14px}}
 .note{margin-top:28px;color:var(--fog);font-size:15px}
 
 /* bracket */
@@ -296,6 +328,38 @@ footer a{color:var(--fog)}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 
+
+/* sponsors */
+.side{display:grid;gap:14px}
+.spon{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 14px}
+.spon>span{font-size:13px;font-weight:700;color:var(--fog);white-space:nowrap}
+.spon.bot{grid-template-columns:auto repeat(3,minmax(0,1fr))}
+.spon .slot{min-width:0;white-space:nowrap;overflow:hidden}
+.slot{display:flex;align-items:center;justify-content:center;height:52px;min-width:120px;padding:10px 16px;border-radius:14px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.slot img{max-height:32px;max-width:150px;width:auto;object-fit:contain}
+.slot.logo{background:rgba(255,255,255,.94)}
+.slot.logo.dark{background:rgba(14,15,18,.75);box-shadow:inset 0 0 0 1px var(--line)}
+.slot.ph{border:1.5px dashed rgba(214,210,200,.3);color:var(--mute);font-size:13px;font-weight:700;background:rgba(14,15,18,.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.slot.ph:hover{border-color:var(--gold);color:var(--gold)}
+.slot:hover{transform:translateY(-2px)}
+.spon.top .slot{height:60px}
+.spon.top .slot img{max-height:38px}
+@media(max-width:520px){.spon.bot{grid-template-columns:repeat(3,minmax(0,1fr))}.spon.bot>span{grid-column:1/-1}.spon .slot.ph{font-size:12px;padding:8px}}
+.tier{margin-top:clamp(28px,4vw,44px)}
+.tier>p{font-size:14px;font-weight:700;color:var(--fog);margin-bottom:14px}
+.tgrid{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tgrid.one{grid-template-columns:minmax(0,1fr)}
+.tgrid .slot{height:120px;border-radius:20px}
+.tgrid.one .slot{height:180px}
+.tgrid .slot img{max-height:56px;max-width:70%}
+.tgrid.one .slot img{max-height:84px}
+.tgrid .slot.ph{font-size:15px;flex-direction:column;gap:6px}
+.tgrid .slot.ph small{font-size:13px;font-weight:600;color:var(--mute)}
+@media(max-width:800px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pitchsp{margin-top:clamp(36px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:20px 40px;align-items:center;padding:clamp(24px,3.4vw,40px)}
+.pitchsp h3{font-size:clamp(24px,3vw,36px)}
+.pitchsp p{color:var(--fog);margin-top:10px;max-width:56ch}
+@media(max-width:760px){.pitchsp{grid-template-columns:minmax(0,1fr)}}
 /* ---------- motion ---------- */
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--deep),var(--gold));z-index:60}
 #stars{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -388,6 +452,7 @@ footer a{color:var(--fog)}
     <a href="#schedule">Schedule</a>
     <a href="#judging">Judging</a>
     <a href="#awards">Awards</a>
+    <a href="#sponsors">Sponsors</a>
     <a href="#faq">FAQ</a>
   </div>
   <a class="btn" href="#register">Register</a>
@@ -406,6 +471,8 @@ footer a{color:var(--fog)}
         <a class="btn ghost" href="#schedule">See the day</a>
       </div>
     </div>
+    <div class="side">
+    <div class="spon top" id="spon-top"></div>
     <aside class="beam cd" aria-labelledby="cd-title">
       <div class="cd-top"><span id="cd-title">Case reveal in</span><span class="live"><i></i>09:20 KST</span></div>
       <div class="flap">
@@ -420,6 +487,8 @@ footer a{color:var(--fog)}
         <div><span>Where</span><b>Zoom</b></div>
       </div>
     </aside>
+    <div class="spon bot" id="spon-bot"></div>
+    </div>
   </div>
   <div class="tick" aria-label="Key times">
     <div class="row" id="tick"></div>
@@ -576,7 +645,25 @@ footer a{color:var(--fog)}
   </div>
 </section>
 
-<section class="band night" id="faq">
+<section class="band night" id="sponsors">
+  <div class="wrap">
+    <div class="sh">
+      <h2>Our <span class="g">sponsors</span></h2>
+      <p>BIIEC is free for every student because of the organisations behind it.</p>
+    </div>
+    <div class="tier"><p>Title sponsor</p><div class="tgrid one" id="sp-title"></div></div>
+    <div class="tier"><p>Partners</p><div class="tgrid" id="sp-part"></div></div>
+    <div class="beam pitchsp" data-r>
+      <div>
+        <h3>Sponsor BIIEC 2027</h3>
+        <p>Support a free competition for high school economists from schools in Korea and abroad. Email us and we'll send the details.</p>
+      </div>
+      <a class="btn" href="mailto:yskim29@kis.ac?subject=Sponsoring%20BIIEC%202027">Email yskim29@kis.ac</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
   <div class="wrap fq">
     <aside>
       <h2>Questions?</h2>
@@ -626,6 +713,26 @@ footer a{color:var(--fog)}
 
 <script>
 {
+  // Sponsors: add one line per sponsor and put the logo file in assets/sponsors/.
+  // tier: 'title' shows above the countdown and as the big tile; 'partner' shows below the countdown and in the grid.
+  // dark: true puts the logo on a dark plate (for white logos).
+  const SPONSORS = [
+    // { name: 'Example Co', logo: 'assets/sponsors/example.svg', url: 'https://example.com', tier: 'title' },
+  ];
+  {
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    const slot = (sp, label = 'Your logo here') => sp
+      ? `<a class="slot logo${sp.dark ? ' dark' : ''}" href="${esc(sp.url || '#sponsors')}"${sp.url ? ' target="_blank" rel="noopener"' : ''}><img src="${esc(sp.logo)}" alt="${esc(sp.name)}"></a>`
+      : `<a class="slot ph" href="#sponsors">${label}</a>`;
+    const big = sp => sp ? slot(sp) : `<a class="slot ph" href="mailto:yskim29@kis.ac?subject=Sponsoring%20BIIEC%202027">Your logo here<small>Become a sponsor</small></a>`;
+    const title = SPONSORS.filter(x => x.tier === 'title'), part = SPONSORS.filter(x => x.tier !== 'title');
+    const fill = (list, n) => [...list, ...Array(Math.max(0, n - list.length)).fill(null)];
+    document.getElementById('spon-top').innerHTML = '<span>Presented with</span>' + fill(title.slice(0, 1), 1).map(sp => slot(sp)).join('');
+    document.getElementById('spon-bot').innerHTML = '<span>Supported by</span>' + fill(part.slice(0, 3), 3).map(sp => slot(sp, 'Your logo')).join('');
+    document.getElementById('sp-title').innerHTML = fill(title, 1).map(big).join('');
+    document.getElementById('sp-part').innerHTML = fill(part, 4).map(big).join('');
+  }
+
   // Paste the Google Form link here when registration opens.
   const REGISTER_URL = "";
   const reg = document.getElementById('regbtn');
@@ -659,6 +766,9 @@ footer a{color:var(--fog)}
     { a:[16,0], b:[17,15], k:'team', s:'Final', wh:'Main room · 8 + 7 min', t:'Final', d:'Five teams pitch to the head judges while everyone watches. 8-minute pitch, 7 minutes of Q&A.', w:'Main room', key:1 },
     { a:[17,15], b:[17,45], k:'team', s:'Awards', wh:'Main room', t:'Deliberation, alumni talk and awards', d:'Judges deliberate privately during a short alumni talk, then the awards are announced.', w:'Main room' }
   ];
+  const phases = { Kickoff: 'Part 1', Build: 'Part 2', Pitch: 'Part 3', Finale: 'Part 4' };
+  const phaseOf = ['Kickoff','Kickoff','Kickoff','Build','Build','Build','Pitch','Pitch','Pitch','Finale','Finale'];
+  blocks.forEach((x, i) => { x.ph = phaseOf[i]; });
   blocks.forEach((x, i) => { x.A = kst(...x.a); x.B = x.b ? kst(...x.b) : null; x.i = i; });
 
   let useLocal = false;
@@ -681,20 +791,34 @@ footer a{color:var(--fog)}
       (now >= start && now < end ? `<div class="mk now" style="left:${pct(now)}%"><span>Now</span></div>` : '');
     const ticks = [start, ...[9,10,11,12,13,14,15,16,17].map(h => kst(h, 0)), end];
     axis.innerHTML = ticks.map(d => `<span style="left:${pct(d)}%">${fmt(d)}</span>`).join('');
-    list.innerHTML = blocks.map(x => {
+    const dur = x => { const m = Math.round((x.B - x.A) / 60000); return m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? ' ' + (m % 60) + 'm' : ''}` : m + ' min'; };
+    const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+    const clock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+    let html = '', phase = '';
+    for (const x of blocks) {
+      if (x.ph !== phase) {
+        phase = x.ph;
+        const grp = blocks.filter(y => y.ph === phase);
+        const a = grp[0].A, z = Math.max(...grp.map(y => +(y.B || y.A)));
+        html += `<li class="ph" aria-hidden="true"><div class="tm"><b>${phases[phase]}</b></div><div class="nd"></div><div class="phd"><b>${phase}</b><span>${fmt(a)}–${fmt(new Date(z))}</span></div></li>`;
+      }
       const live = x.B && now >= x.A && now < x.B;
+      const past = (x.B || x.A) <= now && now < end + 3600000;
       const extra = dayNote(x.A);
-      return `<li data-i="${x.i}" class="${x.key ? 'key' : ''}${live ? ' now' : ''}">
-        <div class="tm">${fmt(x.A)}${x.B ? '–' + fmt(x.B) : ''}${extra ? `<small>${extra}</small>` : ''}</div>
-        <div><h3>${x.t}${live ? '<span class="tag">Now</span>' : ''}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div>
-        <div class="w">${x.w}</div></li>`;
-    }).join('');
+      const cls = [x.key && 'key', x.k === 'mark' && 'ms', x.k === 'break' && 'brk', x.k === 'staff' && 'staff', live && 'now', past && !live && 'past'].filter(Boolean).join(' ');
+      html += `<li data-i="${x.i}" class="${cls}">
+        <div class="tm"><b>${fmt(x.A)}</b>${x.B ? `<span>${fmt(x.B)}</span>` : ''}${extra ? `<small>${extra}</small>` : ''}</div>
+        <div class="nd"></div>
+        <div class="cd2"><div class="top"><h3>${x.t}</h3>${live ? '<span class="tag">Now</span>' : ''}${x.w && x.w !== '—' ? `<span class="chip">${pin}${x.w}</span>` : ''}${x.B ? `<span class="chip">${clock}${dur(x)}</span>` : ''}</div>${x.d ? `<p>${x.d}</p>` : ''}</div>
+      </li>`;
+    }
+    list.innerHTML = html;
   }
   const hl = i => {
     strip.querySelectorAll('[data-i]').forEach(e => e.classList.toggle('on', e.dataset.i === i));
-    list.querySelectorAll('li').forEach(e => e.classList.toggle('on', e.dataset.i === i));
+    list.querySelectorAll('li[data-i]').forEach(e => e.classList.toggle('on', e.dataset.i === i));
   };
-  list.addEventListener('pointerover', e => { const li = e.target.closest('li'); if (li) hl(li.dataset.i); });
+  list.addEventListener('pointerover', e => { const li = e.target.closest('li[data-i]'); if (li) hl(li.dataset.i); });
   strip.addEventListener('pointerover', e => { const d = e.target.closest('[data-i]'); if (d) hl(d.dataset.i); });
   list.addEventListener('pointerleave', () => hl(null));
   strip.addEventListener('pointerleave', () => hl(null));
