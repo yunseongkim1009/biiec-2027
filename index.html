@@ -606,14 +606,14 @@ footer a{color:var(--fog)}
   <div class="wrap">
     <div class="sh">
       <h2>Win your room. <span class="g">Then win it all.</span></h2>
-      <p>Five breakout rooms, five teams each, three judges per room. The highest room average goes through, so a tough panel next door can't knock you out.</p>
+      <p>Teams are split across five breakout rooms, each with its own judge. You only compete against the teams in your room, so the top score in each room goes through.</p>
     </div>
     <div class="rooms" id="rooms" data-r="rooms"></div>
     <div class="flow" data-r="flow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="finalbar" data-r>
       <div>
         <h3>The final · 16:00 KST</h3>
-        <p>Five room winners pitch in the main room to the head judges while everyone watches. Scores start from zero; preliminary scores only break ties.</p>
+        <p>Five room winners pitch in the main room to the final judges while everyone watches. Scores start from zero; preliminary scores only break ties.</p>
       </div>
       <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
@@ -709,7 +709,7 @@ footer a{color:var(--fog)}
       <details><summary>Do teammates need to be in the same place?</summary><p>No. Teams can work from one room or call in separately. During build time you work in your own breakout room or on your own call.</p></details>
       <details><summary>How do we get help during build time?</summary><p>Request a mentor through the form shared at the opening, and a mentor will drop into your breakout room.</p></details>
       <details><summary>What happens if we submit late?</summary><p>The deadline is 13:30 KST. Late decks lose 10 points for every minute past the deadline.</p></details>
-      <details><summary>How are finalists chosen?</summary><p>Each preliminary room has three judges. The team with the highest average in each of the five rooms goes to the final. Finalists are announced in the main room at about 15:40.</p></details>
+      <details><summary>How are finalists chosen?</summary><p>Each preliminary room has one judge, who scores every team in that room on the same rubric. The top team in each of the five rooms goes to the final. Finalists are announced in the main room at about 15:40.</p></details>
       <details><summary>Can we use AI tools?</summary><p>The internet is allowed during build time. The AI tool policy will be published before the theme release on February 20.</p></details>
       <details><summary>Does it cost anything?</summary><p>No. BIIEC is completely free for every team and school.</p></details>
       <details><summary>Our school wasn't invited. Can we still enter?</summary><p>BIIEC is invitational, but we'd love to hear from you. Ask a teacher to email yskim29@kis.ac.</p></details>
@@ -783,7 +783,7 @@ footer a{color:var(--fog)}
   document.getElementById('slides').innerHTML = Array.from({ length: 10 }, (_, i) => `<i style="left:${i * 7}%;bottom:${(i % 2) * 8 + i * 3}px;transform:rotate(${(i - 5) * 2}deg)"></i>`).join('') + '<i class="doc"></i>';
 
   // Rooms
-  document.getElementById('rooms').innerHTML = 'ABCDE'.split('').map(r => `<div class="room"><h3>Room ${r}</h3><div class="dots">${'<i></i>'.repeat(5)}</div><small>3 judges</small></div>`).join('');
+  document.getElementById('rooms').innerHTML = 'ABCDE'.split('').map(r => `<div class="room"><h3>Room ${r}</h3><div class="dots">${'<i></i>'.repeat(5)}</div><small>1 judge</small></div>`).join('');
 
   // Schedule
   const blocks = [
@@ -794,9 +794,9 @@ footer a{color:var(--fog)}
     { a:[11,30], k:'mark', t:'Curveball', d:'New information goes to every team by Zoom broadcast and email. Your final deck must address it.', w:'All rooms', key:1 },
     { a:[13,30], k:'mark', t:'Submission deadline', d:'Deck (max 10 slides) and one-page executive summary through the Google Form. Late decks lose 10 points per minute.', w:'Google Form', key:1 },
     { a:[13,30], b:[14,0], k:'break', s:'Break', wh:'Judges calibrate', t:'Break', d:'Hosts load decks and judges calibrate on a sample deck.', w:'—' },
-    { a:[14,0], b:[15,40], k:'room', s:'Prelims', wh:'5 rooms · 7 + 5 min', t:'Preliminary pitches', d:'Five breakout rooms, five teams each, with a host and timekeeper in every room. 7-minute pitch, 5 minutes of judge Q&A.', w:'Breakout rooms' },
+    { a:[14,0], b:[15,40], k:'room', s:'Prelims', wh:'5 rooms · 7 + 5 min', t:'Preliminary pitches', d:'Five breakout rooms, each with a judge, a host and a timekeeper. 7-minute pitch, 5 minutes of judge Q&A.', w:'Breakout rooms' },
     { a:[15,40], b:[16,0], k:'break', s:'Results', wh:'Finalists named', t:'Break; finalists announced', d:'Scores come in and the five finalists are announced.', w:'Main room' },
-    { a:[16,0], b:[17,15], k:'team', s:'Final', wh:'Main room · 8 + 7 min', t:'Final', d:'Five teams pitch to the head judges while everyone watches. 8-minute pitch, 7 minutes of Q&A.', w:'Main room', key:1 },
+    { a:[16,0], b:[17,15], k:'team', s:'Final', wh:'Main room · 8 + 7 min', t:'Final', d:'Five teams pitch to the final judges while everyone watches. 8-minute pitch, 7 minutes of Q&A.', w:'Main room', key:1 },
     { a:[17,15], b:[17,45], k:'team', s:'Awards', wh:'Main room', t:'Deliberation, alumni talk and awards', d:'Judges deliberate privately during a short alumni talk, then the awards are announced.', w:'Main room' }
   ];
   const phases = { Kickoff: 'Part 1', Build: 'Part 2', Pitch: 'Part 3', Finale: 'Part 4' };
