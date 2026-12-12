@@ -543,6 +543,7 @@ footer a{color:var(--fog)}
         <div><b id="cd-s">--</b><span>sec</span></div>
       </div>
       <div class="cd-rows">
+        <div><span>Registration closes</span><b>Sat, Feb 20</b></div>
         <div><span>Theme drops</span><b>Sat, Feb 20</b></div>
         <div><span>Competition day</span><b>Sat, Feb 27</b></div>
         <div><span>Where</span><b>Zoom</b></div>
@@ -777,6 +778,7 @@ footer a{color:var(--fog)}
       </div>
     </aside>
     <div class="faq" data-r="stagger">
+      <details><summary>When does registration close?</summary><p>Saturday, February 20, right before the theme goes out. The theme is emailed only to registered teams, so register before then.</p></details>
       <details><summary>When do we find out our room and pitch time?</summary><p>We email every team its preliminary room and pitch slot on Friday, February 26, the day before the competition.</p></details>
       <details><summary>Do we need to know the case in advance?</summary><p>No. The case is revealed at 9:20 KST on the day. You get a one-paragraph theme on Saturday, February 20 so you can read around the topic.</p></details>
       <details><summary>Can I enter on my own?</summary><p>Yes. Teams can have one, two or three students. Everyone gets the same case, the same four hours and the same judging.</p></details>
@@ -802,8 +804,8 @@ footer a{color:var(--fog)}
     </div>
     <div class="steps" data-r="stagger">
       <div><small>1</small><b>Form your team</b><span>One to three students in grades 9–12 from the same school.</span></div>
-      <div><small>2</small><b>Register</b><span>Submit the team form with each member's name, grade and email.</span></div>
-      <div><small>3</small><b>Get the theme</b><span>It arrives by email on Saturday, February 20.</span></div>
+      <div><small>2</small><b>Register</b><span>Submit the team form by Saturday, February 20, with each member's name, grade and email.</span></div>
+      <div><small>3</small><b>Get the theme</b><span>It arrives by email on Saturday, February 20, right after registration closes.</span></div>
       <div><small>4</small><b>Join on Zoom</b><span>Log in by 9:00 KST on February 27 for the opening.</span></div>
     </div>
   </div>
@@ -850,7 +852,7 @@ footer a{color:var(--fog)}
   const start = kst(8, 30), end = kst(17, 45), span = end - start;
 
   // Marquee
-  const items = [['Theme drop','Feb 20'],['Case reveal','09:20 KST'],['Build time','3h 55m'],['Curveball','11:30'],['Deadline','13:30 sharp'],['Prelims','14:00'],['Final','16:00'],['Teams','1–3 students'],['Entry','Free']];
+  const items = [['Registration closes','Feb 20'],['Theme drop','Feb 20'],['Case reveal','09:20 KST'],['Build time','3h 55m'],['Curveball','11:30'],['Deadline','13:30 sharp'],['Prelims','14:00'],['Final','16:00'],['Teams','1–3 students'],['Entry','Free']];
   const ul = '<ul>' + items.map(([a, b]) => `<li>${a} <em>${b}</em></li>`).join('') + '</ul>';
   document.getElementById('tick').innerHTML = ul + ul.replace('<ul>', '<ul aria-hidden="true">');
 
