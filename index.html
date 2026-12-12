@@ -337,8 +337,17 @@ footer a{color:var(--fog)}
 .spon .slot{min-width:0;white-space:nowrap;overflow:hidden}
 .slot{display:flex;align-items:center;justify-content:center;height:52px;min-width:120px;padding:10px 16px;border-radius:14px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
 .slot img{max-height:32px;max-width:150px;width:auto;object-fit:contain}
-.slot.logo{background:rgba(255,255,255,.94)}
-.slot.logo.dark{background:rgba(14,15,18,.75);box-shadow:inset 0 0 0 1px var(--line)}
+.slot.sp{background:rgba(255,255,255,.94);gap:12px}
+.slot .sn{font-weight:900;color:var(--ink);font-size:16px;letter-spacing:-.01em;white-space:nowrap}
+.slot.sp.dark .sn{color:#fff}
+.tgrid .slot .sn{font-size:clamp(16px,1.6vw,20px);white-space:normal;line-height:1.15}
+.tgrid .slot.sp{padding:16px 20px}
+.spon .slot.sp img{max-height:40px}
+.tgrid .slot.sp img{max-height:64px}
+.spon .slot .sn{display:none}
+.tgrid.one .slot.sp{gap:22px}
+.slot.sp:hover{box-shadow:0 14px 34px -14px rgba(242,185,59,.7)}
+.slot.sp.dark{background:rgba(14,15,18,.75);box-shadow:inset 0 0 0 1px var(--line)}
 .slot.ph{border:1.5px dashed rgba(214,210,200,.3);color:var(--mute);font-size:13px;font-weight:700;background:rgba(14,15,18,.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .slot.ph:hover{border-color:var(--gold);color:var(--gold)}
 .slot:hover{transform:translateY(-2px)}
@@ -715,14 +724,15 @@ footer a{color:var(--fog)}
 {
   // Sponsors: add one line per sponsor and put the logo file in assets/sponsors/.
   // tier: 'title' shows above the countdown and as the big tile; 'partner' shows below the countdown and in the grid.
-  // dark: true puts the logo on a dark plate (for white logos).
+  // dark: true puts the logo on a dark plate (for white logos). text: true writes the name next to an icon-only logo.
   const SPONSORS = [
     // { name: 'Example Co', logo: 'assets/sponsors/example.svg', url: 'https://example.com', tier: 'title' },
+    { name: 'ThinkFirst: Noodle', logo: 'assets/sponsors/thinkfirst-noodle.png', url: 'https://trythinkfirst.com', tier: 'partner', text: true },
   ];
   {
     const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
     const slot = (sp, label = 'Your logo here') => sp
-      ? `<a class="slot logo${sp.dark ? ' dark' : ''}" href="${esc(sp.url || '#sponsors')}"${sp.url ? ' target="_blank" rel="noopener"' : ''}><img src="${esc(sp.logo)}" alt="${esc(sp.name)}"></a>`
+      ? `<a class="slot sp${sp.dark ? ' dark' : ''}" href="${esc(sp.url || '#sponsors')}"${sp.url ? ' target="_blank" rel="noopener"' : ''} title="${esc(sp.name)}"><img src="${esc(sp.logo)}" alt="${esc(sp.name)}">${sp.text ? `<span class="sn">${esc(sp.name)}</span>` : ''}</a>`
       : `<a class="slot ph" href="#sponsors">${label}</a>`;
     const big = sp => sp ? slot(sp) : `<a class="slot ph" href="mailto:yskim29@kis.ac?subject=Sponsoring%20BIIEC%202027">Your logo here<small>Become a sponsor</small></a>`;
     const title = SPONSORS.filter(x => x.tier === 'title'), part = SPONSORS.filter(x => x.tier !== 'title');
