@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Tool Policy · BIIEC 2027</title>
+<meta name="description" content="BIIEC 2027 AI tool policy: AI is allowed during build time if you disclose it and can defend your work. No AI during the pitch or Q&A.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#121212;--night:#0A1626;--gold:#F2B93B;--deep:#B8840F;--fog:#D6D2C8;--mute:#9a968d;--line:rgba(214,210,200,.14);--tile:#15171c;--ok:#7fd99a;--no:#ff7a6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--ink);color:#fff;font:500 16px/1.65 Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1;font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,44px)}
+h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+.g{color:var(--gold)}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:52px;padding:0 28px;font:800 15px Montserrat,sans-serif;text-decoration:none;border:0;color:var(--ink);background:var(--gold);cursor:pointer;border-radius:999px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -14px rgba(242,185,59,.8)}
+.btn.ghost{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1240px,calc(100% - 24px));display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:rgba(14,15,18,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:900;font-size:17px;flex:none}
+.brand img{width:30px;height:30px;border-radius:6px}
+.back{margin-left:auto;color:var(--fog);text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px}
+.back:hover{color:#fff;background:rgba(255,255,255,.06)}
+nav .btn{min-height:44px;padding:0 20px;font-size:14px;flex:none}
+.back{white-space:nowrap}.back .short{display:none}
+@media(max-width:560px){.back .full{display:none}.back .short{display:inline}}
+
+/* hero */
+.hero{position:relative;padding:150px 0 72px;background:radial-gradient(1200px 500px at 70% -10%,rgba(242,185,59,.16),transparent 60%),linear-gradient(180deg,var(--night),var(--ink))}
+.hero::before{content:"";position:absolute;inset:0;background:url("assets/earth.jpg") center 30%/cover;opacity:.18;mask-image:linear-gradient(180deg,#000 30%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.hero .wrap{position:relative}
+.kicker{display:inline-flex;gap:10px;align-items:center;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:14px;color:var(--fog)}
+.kicker b{background:var(--gold);color:var(--ink);padding:3px 12px;border-radius:999px;font-weight:800;white-space:nowrap}
+@media(max-width:480px){.kicker{font-size:12px}}
+.hero h1{font-size:clamp(48px,9vw,128px);margin:22px 0 22px;line-height:.9}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2px var(--gold)}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--fog);max-width:60ch}
+.lead strong{color:#fff}
+
+/* at a glance */
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
+.gc{position:relative;padding:24px;border-radius:22px;background:rgba(21,23,28,.8);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.gc::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c)}
+.gc .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);margin-bottom:16px}
+.gc .ic svg{width:22px;height:22px}
+.gc h3{margin-bottom:8px}
+.gc p{color:var(--fog);font-size:15px}
+@media(max-width:860px){.glance{grid-template-columns:minmax(0,1fr)}}
+
+/* day strip */
+.day{margin-top:14px;padding:22px 24px;border-radius:22px;background:rgba(21,23,28,.8);box-shadow:inset 0 0 0 1px var(--line)}
+.day h3{font-size:13px;letter-spacing:.12em;color:var(--mute);margin-bottom:14px}
+.bar{position:relative;display:flex;height:46px;border-radius:12px;overflow:hidden;font-weight:800;font-size:13px}
+.bar>div{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
+.bar .on{background:repeating-linear-gradient(-45deg,rgba(127,217,154,.22) 0 10px,rgba(127,217,154,.14) 10px 20px);color:var(--ok)}
+.bar .off{background:repeating-linear-gradient(-45deg,rgba(255,122,107,.22) 0 10px,rgba(255,122,107,.14) 10px 20px);color:var(--no)}
+.bar .mid{background:rgba(255,255,255,.05);color:var(--mute)}
+.ticks{position:relative;height:20px;margin-top:8px;color:var(--mute);font-size:12px;font-weight:700}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+@media(max-width:700px){.bar .mid{font-size:0;padding:0}.ticks .t14{display:none}}
+
+/* body layout */
+.body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-block:72px 96px}
+.toc{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line)}
+.toc a{color:var(--mute);text-decoration:none;font-weight:700;font-size:14px;padding:8px 16px;margin-left:-1px;border-left:2px solid transparent;transition:color .2s,border-color .2s}
+.toc a:hover{color:#fff}
+.toc a.on{color:var(--gold);border-color:var(--gold)}
+@media(max-width:900px){.body{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+
+section{padding-bottom:64px}
+section+section{padding-top:64px;border-top:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:20px}
+.num{font-weight:900;color:var(--gold);font-size:14px;letter-spacing:.1em}
+section>p{color:var(--fog);max-width:70ch;margin-bottom:16px}
+section>p strong{color:#fff}
+
+.list{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.list li{position:relative;padding:16px 18px 16px 56px;border-radius:16px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line);color:var(--fog);font-size:15px;line-height:1.5}
+.list li::before{content:"";position:absolute;left:18px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--b) center/14px no-repeat,var(--bg)}
+.list.yes li{--bg:rgba(127,217,154,.16);--b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237fd99a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.list.no li{--bg:rgba(255,122,107,.16);--b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7a6b' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}
+.list.dot li{--bg:rgba(242,185,59,.16);--b:radial-gradient(circle,var(--gold) 0 3.5px,transparent 4px)}
+@media(max-width:700px){.list{grid-template-columns:minmax(0,1fr)}}
+
+.note{margin-top:20px;padding:18px 22px;border-radius:16px;background:linear-gradient(90deg,rgba(242,185,59,.12),rgba(242,185,59,.03));box-shadow:inset 3px 0 0 var(--gold);color:#fff;font-weight:600;max-width:70ch}
+
+/* slide mock */
+.slide{margin-top:24px;max-width:640px;border-radius:20px;background:#f5f2ea;color:var(--ink);padding:28px 30px 26px;box-shadow:0 30px 70px -30px rgba(0,0,0,.9);position:relative}
+.slide .tag{position:absolute;top:-12px;left:24px;background:var(--gold);color:var(--ink);font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+.slide h3{font-size:24px;color:var(--ink);margin-bottom:18px}
+.slide dl{margin:0;display:grid;gap:12px}
+.slide dt{font-weight:800;font-size:14px}
+.slide dd{margin:2px 0 0;color:#5b5850;font-size:14px}
+.slide .row{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px;flex-wrap:wrap}
+.slide small{color:#7a766c;font-weight:600}
+.copy{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 13px Montserrat,sans-serif;cursor:pointer}
+
+/* penalties */
+.pen{margin-top:20px;display:grid;gap:8px}
+.pen .r{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:center;padding:16px 20px;border-radius:16px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line)}
+.pen .r span{color:var(--fog);font-size:15px}
+.pen .r b{justify-self:end;text-align:right;font-size:14px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.s1 b{background:rgba(242,185,59,.14);color:var(--gold)}
+.s2 b{background:rgba(255,160,90,.16);color:#ffb070}
+.s3 b{background:rgba(255,122,107,.18);color:var(--no)}
+.s4{box-shadow:inset 0 0 0 1px rgba(255,122,107,.5)!important}
+.s4 b{background:var(--no);color:var(--ink)}
+@media(max-width:640px){.pen .r{grid-template-columns:minmax(0,1fr)}.pen .r b{justify-self:start}}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+footer{background:#0b0b0c;border-top:1px solid var(--line);padding-block:40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer img{width:120px}
+footer p{color:var(--mute);font-size:14px}
+footer a{color:var(--fog)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="">BIIEC <span class="g">2027</span></a>
+  <a class="back" href="index.html">← <span class="full">Back to competition</span><span class="short">Back</span></a>
+  <a class="btn" href="https://forms.gle/46VKJPVf8BfEftv26" target="_blank" rel="noopener">Register</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker"><b>Official rules</b>Applies on Sat, Feb 27, 2027</span>
+    <h1>AI tool <span class="out">policy</span></h1>
+    <p class="lead">Teams may use AI tools during build time, as long as they <strong>say how they used them</strong> and can <strong>defend every part of their work themselves</strong>. AI may not be used during the pitch or the judges' Q&amp;A.</p>
+
+    <div class="glance">
+      <article class="gc rv" style="--c:var(--ok)">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3>Build time: allowed</h3>
+        <p>Any AI tool, 9:35 to 13:30 KST, for research, brainstorming, data and polish.</p>
+      </article>
+      <article class="gc rv" style="--c:var(--gold)">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+        <h3>Disclose it</h3>
+        <p>Add one AI Use Statement slide at the end. Honest use is never marked down.</p>
+      </article>
+      <article class="gc rv" style="--c:var(--no)">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+        <h3>Pitch &amp; Q&amp;A: none</h3>
+        <p>No AI from the moment your pitch starts until your Q&amp;A ends. Cameras on.</p>
+      </article>
+    </div>
+
+    <div class="day rv" aria-label="When AI is allowed on competition day">
+      <h3>Competition day, KST</h3>
+      <div class="bar">
+        <div class="mid" style="flex:65">Opening &amp; reveal</div>
+        <div class="on" style="flex:235">AI allowed · build time</div>
+        <div class="mid" style="flex:30">Break</div>
+        <div class="off" style="flex:195">No AI · pitches, Q&amp;A, final</div>
+      </div>
+      <div class="ticks"><span style="left:0">8:30</span><span style="left:12.4%">9:35</span><span style="left:57.1%">13:30</span><span class="t14" style="left:62.9%">14:00</span><span style="left:100%">17:15</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap body">
+  <aside class="toc" aria-label="On this page">
+    <a href="#allowed">Allowed uses</a>
+    <a href="#not-allowed">Not allowed</a>
+    <a href="#statement">AI Use Statement</a>
+    <a href="#pitch">Pitch and Q&amp;A</a>
+    <a href="#accuracy">Accuracy</a>
+    <a href="#penalties">Penalties</a>
+    <a href="#questions">Questions</a>
+  </aside>
+
+  <main>
+    <section id="allowed" class="rv">
+      <div class="sh"><span class="num">01</span><h2>Allowed uses</h2></div>
+      <p>During build time (<strong>9:35 to 13:30 KST</strong>), teams may use any AI tool, including ChatGPT, Claude, Gemini and Copilot, for these tasks:</p>
+      <ul class="list yes">
+        <li>Researching background on the case topic and summarising articles or reports</li>
+        <li>Explaining an economic concept a team member does not know yet</li>
+        <li>Brainstorming possible recommendations, risks and counterarguments</li>
+        <li>Helping clean, sort or chart data from the case pack or other sources</li>
+        <li>Writing formulas or simple code to build charts</li>
+        <li>Checking grammar and wording on slides and the one-page summary</li>
+        <li>Making images or icons for slides, if they are labelled as AI-generated</li>
+      </ul>
+      <p class="note">The team decides the recommendation. AI can help a team think, but the final argument has to be one the team understands and can defend without help.</p>
+    </section>
+
+    <section id="not-allowed" class="rv">
+      <div class="sh"><span class="num">02</span><h2>Not allowed</h2></div>
+      <ul class="list no">
+        <li>Submitting a deck or summary that an AI tool wrote from start to finish, with the team only copying it into slides</li>
+        <li>Presenting statistics, quotes or sources that the team did not check and cannot find again</li>
+        <li>Using AI in any way during the pitch or the judges' Q&amp;A (see <a href="#pitch">Pitch and Q&amp;A</a>)</li>
+        <li>Using an AI voice, avatar or pre-recorded video in place of a live team member</li>
+        <li>Asking anyone outside the team, other than official BIIEC mentors, to work on the case, whether through AI or not</li>
+        <li>Sharing the case or curveball with people outside the competition before 17:45 KST on February 27</li>
+      </ul>
+    </section>
+
+    <section id="statement" class="rv">
+      <div class="sh"><span class="num">03</span><h2>AI Use Statement</h2></div>
+      <p>Every team adds one final slide titled <strong>"AI Use Statement"</strong> after its last content slide. It does not count toward the 10-slide limit. Teams that used no AI write "No AI tools were used."</p>
+      <p><strong>Honest use is not marked down.</strong> Judges score the analysis, not whether AI was involved. A missing or misleading statement is penalised (see <a href="#penalties">Penalties</a>).</p>
+      <div class="slide">
+        <span class="tag">Template · last slide</span>
+        <h3>AI Use Statement</h3>
+        <dl>
+          <div><dt>Tools used</dt><dd>For example: ChatGPT, Claude</dd></div>
+          <div><dt>What we used them for</dt><dd>For example: summarising two reports on youth unemployment; building the chart on slide 4</dd></div>
+          <div><dt>What we did ourselves</dt><dd>For example: chose the recommendation, checked every number against the data pack</dd></div>
+        </dl>
+        <div class="row"><small>Does not count toward the 10-slide limit</small><button class="copy" type="button" id="copyT">Copy template</button></div>
+      </div>
+    </section>
+
+    <section id="pitch" class="rv">
+      <div class="sh"><span class="num">04</span><h2>Pitch and Q&amp;A</h2></div>
+      <p><strong>From the moment a team's pitch starts until its Q&amp;A ends, no AI tools may be used.</strong></p>
+      <ul class="list dot">
+        <li>Every presenting member keeps their camera on.</li>
+        <li>Speakers may use their own notes, but may not read answers produced by AI during the session.</li>
+        <li>During Q&amp;A, members answer judges directly. They may not type questions into an AI tool or get messages from anyone outside the team.</li>
+        <li>Judges may ask any team member to explain any slide, number or source. Being unable to explain your own work counts against the Economic analysis and Delivery and Q&amp;A scores.</li>
+      </ul>
+    </section>
+
+    <section id="accuracy" class="rv">
+      <div class="sh"><span class="num">05</span><h2>Accuracy</h2></div>
+      <p>Teams are responsible for every number, quote and source in their work, wherever it came from. AI tools sometimes invent statistics and citations, so check each one against the data pack or the original source before using it.</p>
+      <ul class="list dot">
+        <li>Any figure not taken from the data pack needs a source on the slide. The organisation and year are enough, for example "Statistics Korea, 2025".</li>
+        <li>If judges find a figure that does not exist or a source that says something different, the team is penalised even if an AI tool produced the error.</li>
+      </ul>
+    </section>
+
+    <section id="penalties" class="rv">
+      <div class="sh"><span class="num">06</span><h2>Penalties</h2></div>
+      <p>Deductions come off the team's room score out of 100. The organisers decide each case, with the room judge, after hearing from the team. Their decision is final.</p>
+      <div class="pen" role="table" aria-label="Penalties">
+        <div class="r s1" role="row"><span role="cell">No AI Use Statement slide</span><b role="cell">−5 points</b></div>
+        <div class="r s2" role="row"><span role="cell">Statement leaves out major AI use</span><b role="cell">−15 points</b></div>
+        <div class="r s2" role="row"><span role="cell">A figure or source that does not exist or is misrepresented</span><b role="cell">−10 each, up to −20</b></div>
+        <div class="r s3" role="row"><span role="cell">Deck or summary written entirely by AI</span><b role="cell">Not eligible for awards</b></div>
+        <div class="r s3" role="row"><span role="cell">AI used during the pitch or Q&amp;A, or an AI voice or avatar</span><b role="cell">Not eligible for awards</b></div>
+        <div class="r s3 s4" role="row"><span role="cell">Help from outside the team (other than official mentors), or sharing the case early</span><b role="cell">Disqualified</b></div>
+      </div>
+    </section>
+
+    <section id="questions" class="rv">
+      <div class="sh"><span class="num">07</span><h2>Questions</h2></div>
+      <p>If you are not sure whether a use is allowed, email <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a> before February 27, or ask during the case Q&amp;A at 9:20 KST on competition day.</p>
+      <p class="note">When in doubt, use it and disclose it on the AI Use Statement slide.</p>
+      <div class="cta">
+        <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yskim29@kis.ac&amp;su=BIIEC%202027%20AI%20policy%20question" target="_blank" rel="noopener">Ask a question</a>
+        <a class="btn ghost" href="index.html#faq">Back to the FAQ</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/bera-logo.svg" alt="BERA" width="2200" height="1465">
+    <p>BIIEC 2027 · Organised and hosted online by BERA · All times KST (UTC+9)<br>Contact: <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a></p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  const links = [...document.querySelectorAll('.toc a')];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('main section').forEach(s => spy.observe(s));
+
+  const ct = document.getElementById('copyT');
+  ct.addEventListener('click', async () => {
+    const t = 'AI Use Statement\n\nTools used: \nWhat we used them for: \nWhat we did ourselves: ';
+    try { await navigator.clipboard.writeText(t); ct.textContent = 'Copied'; } catch { ct.textContent = 'Copy failed'; }
+    setTimeout(() => ct.textContent = 'Copy template', 1800);
+  });
+</script>
+</body>
+</html>
