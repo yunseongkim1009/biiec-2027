@@ -351,6 +351,10 @@ footer a{color:var(--fog)}
 
 /* sponsors */
 .side{display:grid;gap:14px}
+.kitbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kitbtns .btn{width:100%;margin:0;padding:0 16px;white-space:nowrap;backdrop-filter:blur(8px)}
+@media(max-width:480px){.kitbtns{gap:10px}.kitbtns .btn{padding:0 10px;gap:6px;font-size:14px}}
+.hero .kitbtns{animation:up .9s cubic-bezier(.2,.9,.2,1) both;animation-delay:1.1s}
 .spon{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 14px}
 .spon>span{font-size:13px;font-weight:700;color:var(--fog);white-space:nowrap}
 .spon .sl{display:flex;flex-wrap:wrap;gap:10px;min-width:0}
@@ -534,6 +538,10 @@ footer a{color:var(--fog)}
         <div><span>Where</span><b>Zoom</b></div>
       </div>
     </aside>
+    <div class="kitbtns">
+      <a class="btn ghost" href="participant.html">Participant kit <span aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="judge.html">Judge kit <span aria-hidden="true">→</span></a>
+    </div>
     <div class="spon bot" id="spon-bot"></div>
     </div>
   </div>
@@ -726,13 +734,13 @@ footer a{color:var(--fog)}
       <p>Everything you need to know before the day, in one place.</p>
     </div>
     <div class="guides" data-r="stagger">
-      <a class="gd" href="participant-kit.html">
+      <a class="gd" href="participant.html">
         <span class="gk">For teams</span>
         <h3>Participant kit</h3>
         <p>How the day works, the schedule, what to submit, how you're judged, rules and a tech checklist.</p>
         <span class="go">Open the kit →</span>
       </a>
-      <a class="gd" href="judge-kit.html">
+      <a class="gd" href="judge.html">
         <span class="gk">For judges</span>
         <h3>Judge kit</h3>
         <p>Your schedule, the scoring criteria, how to run a fair Q&amp;A and what to watch for under the AI policy.</p>
@@ -793,7 +801,7 @@ footer a{color:var(--fog)}
 <footer>
   <div class="wrap band" style="padding-block:0">
     <img src="assets/bera-logo.svg" alt="BERA" width="2200" height="1465">
-    <p>BIIEC 2027 · Organised and hosted online by BERA · All times KST (UTC+9) · <a href="participant-kit.html">Participant kit</a> · <a href="judge-kit.html">Judge kit</a> · <a href="ai-policy.html">AI tool policy</a><br>Contact: <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a></p>
+    <p>BIIEC 2027 · Organised and hosted online by BERA · All times KST (UTC+9) · <a href="participant.html">Participant kit</a> · <a href="judge.html">Judge kit</a> · <a href="ai-policy.html">AI tool policy</a><br>Contact: <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a></p>
   </div>
 </footer>
 

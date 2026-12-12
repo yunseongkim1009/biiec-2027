@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/participant-kit", "destination": "/participant", "permanent": true },
+    { "source": "/judge-kit", "destination": "/judge", "permanent": true }
+  ]
+}
