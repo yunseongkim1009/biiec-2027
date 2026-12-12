@@ -284,10 +284,10 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px;flex:none}
 .pod{text-align:center}
 .pod img{width:min(78%,220px);margin:0 auto 18px;transition:transform .35s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
 .pod:hover img{transform:translateY(-8px) rotate(-3deg)}
-.pod .step{border-radius:20px 20px 0 0;background:linear-gradient(180deg,#22252c,#15171c);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);display:grid;place-items:center;font-size:clamp(48px,8vw,104px);font-weight:900}
+.pod .step{border-radius:20px 20px 0 0;background:linear-gradient(180deg,#22252c,#15171c);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);display:grid;place-items:center;font-size:clamp(44px,7vw,92px);font-weight:900;line-height:1}
 .pod.p1 .step{height:clamp(150px,20vw,230px);background:linear-gradient(180deg,var(--gold),var(--deep));color:var(--ink)}
 .pod.p2 .step{height:clamp(110px,14vw,165px)}
-.pod.p3 .step{height:clamp(80px,10vw,115px)}
+.pod.p3 .step{height:clamp(80px,10vw,115px);font-size:clamp(40px,6vw,76px)}
 .pod.p1 img{width:min(92%,260px)}
 .floor{height:10px;background:var(--gold);max-width:900px;margin:0 auto;border-radius:0 0 6px 6px}
 .special{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(40px,6vw,72px)}
@@ -478,13 +478,14 @@ footer a{color:var(--fog)}
 .finalbar .dots i{animation:pulse 2.4s ease-in-out infinite;animation-delay:calc(var(--n)*.18s)}
 @keyframes pulse{50%{transform:scale(1.2);box-shadow:0 0 28px rgba(242,185,59,.9)}}
 /* podium */
-.js [data-r=podium] .step{transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.9,.2,1)}
-.js [data-r=podium] img{opacity:0;transform:translateY(-80px) rotate(-12deg);transition:opacity .4s,transform .9s cubic-bezier(.3,1.5,.5,1)}
-.js [data-r=podium] .p2 .step{transition-delay:.15s}.js [data-r=podium] .p3 .step{transition-delay:.3s}
-.js [data-r=podium] .p1 img{transition-delay:.9s}.js [data-r=podium] .p2 img{transition-delay:1.05s}.js [data-r=podium] .p3 img{transition-delay:1.2s}
-.js [data-r=podium].in .step{transform:none}
-.js [data-r=podium].in img{opacity:1;transform:none}
-.js [data-r=podium].in .pod:hover img{transform:translateY(-8px) rotate(-3deg)}
+.js [data-r=podium] .step{clip-path:inset(100% 0 0 0)}
+.js [data-r=podium] img{opacity:0}
+.js [data-r=podium].in .step{clip-path:inset(0);animation:rise .9s cubic-bezier(.2,.9,.2,1) backwards}
+.js [data-r=podium].in img{opacity:1;animation:drop .8s cubic-bezier(.3,1.25,.5,1) backwards}
+.js [data-r=podium].in .p2 .step{animation-delay:.15s}.js [data-r=podium].in .p3 .step{animation-delay:.3s}
+.js [data-r=podium].in .p1 img{animation-delay:.8s}.js [data-r=podium].in .p2 img{animation-delay:.95s}.js [data-r=podium].in .p3 img{animation-delay:1.1s}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-10deg)}to{opacity:1;transform:none}}
 .pod.p1 .step{position:relative;overflow:hidden}
 .pod.p1 .step::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-100%);animation:shine 3.5s 2.2s ease-in-out infinite}
 @keyframes shine{40%,100%{transform:translateX(100%)}}
@@ -499,7 +500,7 @@ footer a{color:var(--fog)}
 /* outline text shimmer */
 .out{background:linear-gradient(90deg,transparent 0 40%,rgba(242,185,59,.9) 50%,transparent 60% 100%) 0 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;animation:sweep 4s ease-in-out infinite}
 @keyframes sweep{from{background-position:150% 0}to{background-position:-50% 0}}
-@media(prefers-reduced-motion:reduce){.js [data-r] *,.js [data-r]{opacity:1!important;transform:none!important}.w>span{transform:none}#stars{display:none}.js #arc{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.js [data-r] *,.js [data-r]{opacity:1!important;transform:none!important}.js [data-r=podium] *{animation:none!important;clip-path:none!important}.w>span{transform:none}#stars{display:none}.js #arc{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
