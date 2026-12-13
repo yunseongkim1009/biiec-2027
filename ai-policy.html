@@ -80,7 +80,7 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px;flex:none}
 .ticks{position:relative;height:20px;margin-top:8px;color:var(--mute);font-size:12px;font-weight:700}
 .ticks span{position:absolute;transform:translateX(-50%)}
 .ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
-@media(max-width:700px){.bar .mid{font-size:0;padding:0}.ticks .t14{display:none}}
+@media(max-width:700px){.bar .mid{font-size:0;padding:0}.ticks .t14{display:none}.bar .lg{display:none}.ticks span:first-child{display:none}}
 
 /* body layout */
 .body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;padding-block:72px 96px}
@@ -179,11 +179,11 @@ footer a{color:var(--fog)}
       <h3>Competition day, KST</h3>
       <div class="bar">
         <div class="mid" style="flex:65">Opening &amp; reveal</div>
-        <div class="on" style="flex:235">AI allowed · build time</div>
+        <div class="on" style="flex:235">AI allowed<span class="lg">&nbsp;· build time</span></div>
         <div class="mid" style="flex:30">Break</div>
-        <div class="off" style="flex:200">No AI · pitches, Q&amp;A, final</div>
+        <div class="off" style="flex:200">No AI<span class="lg">&nbsp;· pitches, Q&amp;A, final</span></div>
       </div>
-      <div class="ticks"><span style="left:0">8:30</span><span style="left:12.3%">9:35</span><span style="left:56.6%">13:30</span><span class="t14" style="left:62.3%">14:00</span><span style="left:100%">17:20</span></div>
+      <div class="ticks"><span style="left:0">8:30</span><span class="t935" style="left:12.3%">9:35</span><span style="left:56.6%">13:30</span><span class="t14" style="left:62.3%">14:00</span><span style="left:100%">17:20</span></div>
     </div>
   </div>
 </header>
