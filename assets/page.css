@@ -1,3 +1,4 @@
+@view-transition{navigation:auto}
 
 :root{color-scheme:dark;--ink:#121212;--night:#0A1626;--gold:#F2B93B;--deep:#B8840F;--fog:#D6D2C8;--mute:#9a968d;--line:rgba(214,210,200,.14);--tile:#15171c;--ok:#7fd99a;--no:#ff7a6b}
 *{box-sizing:border-box;min-width:0}
