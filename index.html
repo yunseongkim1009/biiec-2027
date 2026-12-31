@@ -189,36 +189,6 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px;flex:none}
 .seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
 .seg button{min-height:40px;padding:0 18px;background:transparent;color:var(--fog);border:0;border-radius:999px;font:700 14px Montserrat,sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
-.tl{margin-top:0;padding-top:72px;padding-bottom:6px;overflow-x:auto;scrollbar-width:thin}
-.tl-in{position:relative;min-width:680px;margin-bottom:48px;margin-inline:2px}
-.strip{position:relative;height:92px}
-.bk{position:absolute;top:0;bottom:0;padding:0 2px;cursor:default}
-.bk>span{display:flex;flex-direction:column;justify-content:flex-end;height:100%;border-radius:12px;padding:10px 12px;overflow:hidden;container-type:inline-size;color:var(--ink);transition:transform .25s cubic-bezier(.2,.9,.2,1),filter .2s,box-shadow .2s}
-.bk small{font-size:12px;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums;line-height:1.2}
-.bk b{font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap}
-.bk em{font-style:normal;font-size:12px;font-weight:600;opacity:.7;white-space:nowrap;line-height:1.3}
-@container (max-width:120px){.bk em{display:none}}
-@container (max-width:74px){.bk small{display:none}}
-@container (max-width:56px){.bk>span>*{display:none}.bk b{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;align-self:center}}
-.k-team>span{background:linear-gradient(180deg,#f6c659,var(--gold))}
-.k-room>span{background:repeating-linear-gradient(-45deg,#e8ad31 0 10px,#dda327 10px 20px)}
-.k-break>span{background:repeating-linear-gradient(-45deg,#28303e 0 6px,#232a37 6px 12px);color:var(--fog)}
-.k-staff>span{background:#1b2333;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
-.bk.on>span{filter:brightness(1.12);box-shadow:0 14px 30px -12px rgba(242,185,59,.6)}
-.bk::after{content:attr(data-tip);position:absolute;left:50%;top:calc(100% + 10px);transform:translate(-50%,4px);padding:6px 12px;border-radius:8px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:5}
-.bk:hover::after{opacity:1;transform:translate(-50%,0)}
-.mk{position:absolute;top:-34px;bottom:-6px;width:2px;margin-left:-1px;background:#fff;z-index:3;pointer-events:none}
-.mk span{position:absolute;bottom:100%;left:0;padding:4px 10px;border-radius:8px 8px 8px 0;background:#fff;color:var(--ink);font-size:12px;font-weight:800;white-space:nowrap}
-.mk span i{font-style:normal;opacity:.6;margin-right:6px;font-variant-numeric:tabular-nums}
-.mk.dl{background:var(--gold)}
-.mk.dl span{background:var(--gold)}
-.mk.now{background:#ff5d5d;top:-6px}
-.mk.now span{background:#ff5d5d;color:#fff;bottom:auto;top:100%;border-radius:0 8px 8px 8px}
-.axis{position:relative;height:28px;margin-top:8px;color:var(--mute);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
-.axis span{position:absolute;top:8px;transform:translateX(-50%);white-space:nowrap}
-.axis span::before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:5px;background:var(--mute)}
-.axis span:first-child{transform:none}.axis span:first-child::before{left:0}
-.axis span:last-child{transform:translateX(-100%)}.axis span:last-child::before{left:auto;right:0}
 .sched{list-style:none;margin:0;padding:0;--tc:120px;--nc:36px}
 .sched li{display:grid;grid-template-columns:var(--tc) var(--nc) minmax(0,1fr);column-gap:18px;align-items:start}
 .sched .tm{padding-top:16px;text-align:right;font-variant-numeric:tabular-nums;line-height:1.15}
@@ -480,7 +450,7 @@ footer a{color:var(--fog)}
 .in .w>span,.w.in>span{transform:none}
 
 /* reveal */
-.js [data-r]:not([data-r=stagger]):not([data-r=rooms]):not([data-r=podium]):not([data-r=strip]):not([data-r=flow]):not([data-r=words]){opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s cubic-bezier(.2,.9,.2,1)}
+.js [data-r]:not([data-r=stagger]):not([data-r=rooms]):not([data-r=podium]):not([data-r=flow]):not([data-r=words]){opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s cubic-bezier(.2,.9,.2,1)}
 .js [data-r].in{opacity:1!important;transform:none!important}
 .js [data-r=stagger]>*{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .7s,transform .8s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--k,0)*80ms)}
 .js [data-r=stagger].in>*{opacity:1;transform:none}
@@ -498,14 +468,6 @@ footer a{color:var(--fog)}
 .js .alert div:nth-child(1){transition-delay:.6s}.js .alert div:nth-child(2){transition-delay:.85s}
 .hazard{background-size:40px 40px;animation:haz 1.2s linear infinite}
 @keyframes haz{to{background-position:40px 0}}
-/* strip grows */
-.js [data-r=strip] .bk>span{transform-origin:50% 100%;transform:scaleY(0);transition:transform .6s cubic-bezier(.2,.9,.2,1),filter .2s,box-shadow .2s;transition-delay:calc(var(--n)*70ms),0s,0s}
-.js [data-r=strip].in .bk>span{transform:none}
-.js [data-r=strip].in .bk.on>span{transform:translateY(-6px);transition-delay:0s}
-.js [data-r=strip] .mk{opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .5s cubic-bezier(.3,1.5,.5,1);transition-delay:1s}
-.js [data-r=strip] .mk.dl{transition-delay:1.2s}
-.js [data-r=strip].in .mk{opacity:1;transform:none}
-/* bracket */
 .js [data-r=rooms] .room{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;transition-delay:calc(var(--k)*90ms)}
 .js [data-r=rooms] .dots i{transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--k)*90ms + var(--n)*60ms + .3s)}
 .js [data-r=rooms] .dots i:first-child{box-shadow:none;background:#3a3f4a;transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .3s,box-shadow .3s;transition-delay:calc(var(--k)*90ms + .3s),1.4s,1.4s}
@@ -611,7 +573,56 @@ background:radial-gradient(420px circle at var(--mx) var(--my),rgba(242,185,59,.
 @media(max-width:700px){.hero::after{background-image:url(assets/earth-tall.jpg)}.side::before{inset:-6% -5%}}
 @media(max-width:420px){.hero .tk-head{letter-spacing:.02em}.hero .tk-route span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.hero::after,.side::before,.hero .tk-main::after,.hero .tk-line svg{animation:none}}
+
+@media(min-width:900px){.judges.two{grid-template-columns:repeat(2,minmax(0,1fr))}.judges.two .jh{grid-column:1/-1}}
+.jc b span{font-size:15px!important;font-weight:600;color:var(--fog)}
+/* From the control room: live Earth, day arc and room planets */
+.hero>.globe,.reg>.globe{z-index:-2}.hero::after{z-index:-3}
+.hero.has-globe #stars{display:none}
+.horizon{position:relative;isolation:isolate;height:440px;margin:-20px calc(-1*max(5vw,16px)) 34px;padding:118px max(9vw,calc(50% - 540px)) 0}
+.horizon>.globe{z-index:-1;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 70%,transparent)}
+.arc{position:relative;height:140px}
+.arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.arc path{fill:none;stroke:rgba(255,255,255,.38);stroke-width:2;vector-effect:non-scaling-stroke}
+.arc path.gone{stroke:var(--gold);stroke-width:5;stroke-linecap:round}
+.arc ol{list-style:none;margin:0;padding:0}
+.arc li{position:absolute;width:56px;margin:-28px;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.arc li .planet{filter:saturate(.35) brightness(.55);transition:filter .5s}
+.arc li.lit .planet{filter:none}
+.arc li.on,.arc li.lit:hover{transform:scale(1.15)}
+.arc p{position:absolute;top:66px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;width:max-content;font-size:15px;font-weight:600;line-height:1.25;white-space:nowrap;text-shadow:0 0 10px #000,0 0 4px #000}
+.arc li:nth-child(even) p{top:auto;bottom:66px}
+.arc time{font-size:24px;font-weight:900;letter-spacing:-.03em;color:var(--room)}
+.sun{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:#fff3d2;box-shadow:0 0 14px 5px var(--gold),0 0 60px 20px rgba(242,185,59,.5)}
+@media(max-width:720px){.horizon{height:360px;padding:104px 38px 0;margin-top:-8px}.arc{height:96px}.arc li{width:34px;margin:-17px}.arc p{top:40px;font-size:13px}.arc li:nth-child(even) p{bottom:40px}.arc time{font-size:17px}.sun{width:18px;height:18px;margin:-9px}}
+.sched .nd .planet{position:absolute;z-index:1;left:50%;top:14px;width:30px;margin-left:-15px}
+.sched .nd .planet::before{display:none}
+.sched li:not(.ph) .nd::after{display:none}
+.sched li.key .tm b,.sched li.ms .tm b{color:var(--room)}
+.sched li.key .cd2{background:linear-gradient(120deg,color-mix(in srgb,var(--room) 20%,transparent),color-mix(in srgb,var(--room) 5%,transparent) 60%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--room) 50%,transparent)}
+.sched li.ms .cd2{background:var(--room);box-shadow:none}
+.sched li.brk .nd .planet{width:20px;margin-left:-10px;top:17px}
+.sched li.on .planet,.sched li:hover .planet{transform:scale(1.18)}
+.sched .planet{transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.room{display:grid;justify-items:center;padding-top:26px;background:radial-gradient(circle at 50% 74px,color-mix(in srgb,var(--room) 52%,#0b111d),color-mix(in srgb,var(--room) 18%,#0b111d) 200px);box-shadow:none;overflow:hidden}
+.room .planet{width:min(108px,72%);margin-bottom:18px}
+.room h3{font-size:18px;color:#fff}.room small{color:#e6ebf5}
+.room .dots i,.js [data-r=rooms] .dots i:first-child{background:rgba(255,255,255,.18)}
+.room .dots i:first-child,.js [data-r=rooms].in .dots i:first-child{background:radial-gradient(circle at 35% 30%,#fff,var(--room) 62%);box-shadow:0 0 14px color-mix(in srgb,var(--room) 70%,transparent)}
+.flow i::before{background:linear-gradient(var(--room),color-mix(in srgb,var(--room) 25%,transparent))}
+.finalbar{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3vw,36px);background:radial-gradient(circle at 90px 50%,#5b6a86,#1b2538 420px);box-shadow:none}
+.finalbar .planet{width:clamp(76px,9vw,116px)}
+.finalbar p{color:#e6ebf5}
+.finalbar .dots i{background:radial-gradient(circle at 35% 30%,#fff,var(--room) 62%);box-shadow:0 0 14px color-mix(in srgb,var(--room) 60%,transparent)}
+@media(max-width:720px){.room{padding:14px 4px 12px}.room h3{font-size:13px}.room .planet{width:76%;margin-bottom:10px}.finalbar{grid-template-columns:auto minmax(0,1fr)}.finalbar .dots{grid-column:1/-1;justify-content:center}}
+.gd{background:radial-gradient(circle at 70px 70px,color-mix(in srgb,var(--room) 42%,#0b111d),color-mix(in srgb,var(--room) 14%,#0b111d) 300px);box-shadow:none}
+.gd::before{background:var(--room)}
+.gd .planet{width:84px;margin-bottom:10px;transition:transform .4s cubic-bezier(.16,1,.3,1)}.gd:hover .planet{transform:scale(1.1)}
+.gd .go,.gd .gk{color:var(--room)}
+.reg.has-globe::before{background:linear-gradient(180deg,var(--ink),transparent 18%,rgba(10,16,28,.35) 45%,rgba(12,16,24,.8))}
+@media(prefers-reduced-motion:reduce){.arc li,.sched .planet,.gd .planet{transition:none}}
 </style>
+<link rel="stylesheet" href="assets/space.css">
 </head>
 <body>
 
@@ -631,6 +642,7 @@ background:radial-gradient(420px circle at var(--mx) var(--my),rgba(242,185,59,.
 </nav>
 
 <header class="hero band" id="top">
+  <canvas class="globe" aria-hidden="true" data-top="178" data-top-small="455" data-view='{"r":95,"lon":127,"lat":-30,"sun":70,"day":-62,"flare":0.62,"drift":-0.35}'></canvas>
   <canvas id="stars" aria-hidden="true"></canvas>
   <div class="spot" id="spot" aria-hidden="true"></div>
   <div class="ghosttxt hg" aria-hidden="true">FEB 27</div>
@@ -758,10 +770,12 @@ background:radial-gradient(420px circle at var(--mx) var(--my),rgba(242,185,59,.
       </div>
       <span id="tzname"></span>
     </div>
-    <div class="tl" aria-hidden="true"><div class="tl-in">
-      <div class="strip" id="strip" data-r="strip"></div>
-      <div class="axis" id="axis"></div>
-    </div></div>
+  </div>
+  <div class="horizon" id="horizon" aria-hidden="true">
+    <canvas class="globe" data-top="250" data-top-small="225" data-view='{"r":200,"lon":127,"lat":-47,"sun":90,"day":-70,"flare":0.5,"drift":-0.25}'></canvas>
+    <div class="arc"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="arc-all"/><path id="arc-done" class="gone"/></svg><i class="sun" id="sun"></i><ol id="arc-stops"></ol></div>
+  </div>
+  <div class="wrap">
     <ol class="sched" id="sched"></ol>
     <p class="note">E-certificates go to every participant the same evening.</p>
   </div>
@@ -774,13 +788,14 @@ background:radial-gradient(420px circle at var(--mx) var(--my),rgba(242,185,59,.
       <p>Teams are split across five breakout rooms, each with its own judge. You only compete against the teams in your room, so the top score in each room goes through.</p>
     </div>
     <div class="rooms" id="rooms" data-r="rooms"></div>
-    <div class="flow" data-r="flow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="finalbar" data-r>
+    <div class="flow" data-r="flow" aria-hidden="true"><i data-room="A"></i><i data-room="B"></i><i data-room="C"></i><i data-room="D"></i><i data-room="E"></i></div>
+    <div class="finalbar" data-r data-room="final">
+      <span class="planet" data-room="final"><img src="assets/planets/moon.webp" alt="" width="480" height="480"><canvas data-planet="moon" width="1" height="1" aria-hidden="true"></canvas></span>
       <div>
         <h3>The final · 16:00 KST</h3>
         <p>Five room winners pitch in the main room to the final judges while everyone watches. Scores start from zero; preliminary scores only break ties.</p>
       </div>
-      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="dots" aria-hidden="true"><i data-room="A"></i><i data-room="B"></i><i data-room="C"></i><i data-room="D"></i><i data-room="E"></i></div>
     </div>
     <div class="judges" data-r="stagger">
       <div class="jh"><span class="kicker">Final judges</span><h3>Who you'll pitch to</h3></div>
@@ -788,9 +803,11 @@ background:radial-gradient(420px circle at var(--mx) var(--my),rgba(242,185,59,.
       <article class="jc"><span class="ja" aria-hidden="true">CC</span><div><b>CCIR representative</b><span>Final judge</span><span class="g">Cambridge Centre for International Research</span></div></article>
       <article class="jc tba"><span class="ja" aria-hidden="true">+</span><div><b>More judges</b><span>To be announced</span></div></article>
     </div>
-    <div class="judges" data-r="stagger">
+    <div class="judges two" data-r="stagger">
       <div class="jh"><span class="kicker">Preliminary judges</span><h3>Who'll judge your room</h3></div>
       <article class="jc"><span class="ja"><img src="assets/judge-ian-lee.jpg" alt="Prof. Eun-Seok (Ian) Lee" width="56" height="56" loading="lazy"></span><div><b>Prof. Eun-Seok (Ian) Lee</b><span>Assistant Professor of Economics</span><span class="g">George Mason University Korea</span></div></article>
+      <article class="jc"><span class="ja" aria-hidden="true">NZ</span><div><b>Prof. Ning Zhang <span lang="ko">(장녕)</span></b><span>Preliminary judge</span><span class="g">Yonsei University</span></div></article>
+      <article class="jc"><span class="ja" aria-hidden="true">SP</span><div><b>Prof. Sung Y. Park <span lang="ko">(박성용)</span></b><span>Preliminary judge</span><span class="g">Chung-Ang University</span></div></article>
       <article class="jc tba"><span class="ja" aria-hidden="true">+</span><div><b>More judges</b><span>To be announced</span></div></article>
     </div>
     <div class="pitch2" data-r="stagger">
@@ -881,19 +898,22 @@ background:radial-gradient(420px circle at var(--mx) var(--my),rgba(242,185,59,.
       <p>Everything you need to know before the day, in one place.</p>
     </div>
     <div class="guides" data-r="stagger">
-      <a class="gd" href="participant.html">
+      <a class="gd" data-room="A" href="participant.html">
+        <span class="planet" data-room="A"><img src="assets/planets/a.webp" alt="" width="480" height="480"><canvas data-planet="a" width="1" height="1" aria-hidden="true"></canvas></span>
         <span class="gk">For teams</span>
         <h3>Participant kit</h3>
         <p>How the day works, the schedule, what to submit, how you're judged, rules and a tech checklist.</p>
         <span class="go">Open the kit →</span>
       </a>
-      <a class="gd" href="judge.html">
+      <a class="gd" data-room="C" href="judge.html">
+        <span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1" aria-hidden="true"></canvas></span>
         <span class="gk">For judges</span>
         <h3>Judge kit</h3>
         <p>Your schedule, the scoring criteria, how to run a fair Q&amp;A and what to watch for under the AI policy.</p>
         <span class="go">Open the kit →</span>
       </a>
-      <a class="gd" href="ai-policy.html">
+      <a class="gd" data-room="E" href="ai-policy.html">
+        <span class="planet" data-room="E"><img src="assets/planets/e.webp" alt="" width="480" height="480"><canvas data-planet="e" width="1" height="1" aria-hidden="true"></canvas></span>
         <span class="gk">For everyone</span>
         <h3>AI tool policy</h3>
         <p>What AI use is allowed during build time, the AI Use Statement slide, and the penalties.</p>
@@ -932,6 +952,7 @@ background:radial-gradient(420px circle at var(--mx) var(--my),rgba(242,185,59,.
 </section>
 
 <section class="band reg" id="register">
+  <canvas class="globe" aria-hidden="true" data-top="118" data-top-small="104" data-view='{"r":95,"lon":100,"lat":-30,"sun":90,"day":-76,"flare":0.4,"drift":-0.35}'></canvas>
   <div class="ghosttxt" aria-hidden="true">FEB 27</div>
   <div class="wrap">
     <h2>Go solo or <span class="g">bring a team</span></h2>
@@ -997,7 +1018,7 @@ background:radial-gradient(420px circle at var(--mx) var(--my),rgba(242,185,59,.
   document.getElementById('slides').innerHTML = Array.from({ length: 10 }, (_, i) => `<i style="left:${i * 7}%;bottom:${(i % 2) * 8 + i * 3}px;transform:rotate(${(i - 5) * 2}deg)"></i>`).join('') + '<i class="doc"></i>';
 
   // Rooms
-  document.getElementById('rooms').innerHTML = 'ABCDE'.split('').map(r => `<div class="room"><h3>Room <b>${r}</b></h3><div class="dots">${'<i></i>'.repeat(5)}</div><small>1 judge</small></div>`).join('');
+  document.getElementById('rooms').innerHTML = 'ABCDE'.split('').map(r => `<div class="room" data-room="${r}"><span class="planet"><img src="assets/planets/${r.toLowerCase()}.webp" alt="" width="480" height="480"><canvas data-planet="${r.toLowerCase()}" width="1" height="1" aria-hidden="true"></canvas></span><h3>Room <b>${r}</b></h3><div class="dots">${'<i></i>'.repeat(5)}</div><small>1 judge</small></div>`).join('');
 
   // Schedule
   const blocks = [
@@ -1026,34 +1047,33 @@ background:radial-gradient(420px circle at var(--mx) var(--my),rgba(242,185,59,.
     const day = new Intl.DateTimeFormat('en-GB', { weekday:'short', day:'numeric', month:'short', timeZone: localTz }).format(d);
     return day === 'Sat 27 Feb' ? '' : day;
   };
-  const strip = document.getElementById('strip'), axis = document.getElementById('axis'), list = document.getElementById('sched');
+  const list = document.getElementById('sched');
 
-  function fitAxis() {
-    const sp = [...axis.children]; sp.forEach(el => { el.style.display = ''; });
-    let prev = null;
-    sp.forEach((el, k) => {
-      if (prev && el.getBoundingClientRect().left < prev.getBoundingClientRect().right + 6) {
-        if (k === sp.length - 1) prev.style.display = 'none'; else { el.style.display = 'none'; return; }
-      }
-      prev = el;
-    });
-  }
-  addEventListener('resize', fitAxis);
-  if (document.fonts) document.fonts.ready.then(fitAxis);
+  // The day as an arc over the horizon, to scale. The sun crosses it as you scroll, or in real time on the day.
+  const stops = [[2, 'Case', 'A'], [4, 'Curveball', 'B'], [5, 'Decks due', 'D'], [7, 'Pitches', 'C'], [9, 'Final', 'final'], [10, 'Awards', 'A']].map(([i, what, room]) => ({ i, what, room, at: blocks[i].A }));
+  const dawn = +stops[0].at, dusk = +stops[stops.length - 1].at, part = t => Math.min(1, Math.max(0, (t - dawn) / (dusk - dawn)));
+  const high = t => 92 * (1 - t) ** 2 + 24 * t * (1 - t) + 92 * t ** 2;
+  const curve = end => Array.from({ length: 49 }, (_, i) => { const t = end * i / 48; return `${i ? 'L' : 'M'}${(t * 100).toFixed(2)} ${high(t).toFixed(2)}`; }).join('');
+  const arc = document.getElementById('arc-stops'), horizon = document.getElementById('horizon'), sun = document.getElementById('sun');
+  arc.innerHTML = stops.map(s => { const t = part(s.at), n = s.room === 'final' ? 'moon' : s.room.toLowerCase(); return `<li data-room="${s.room}" data-i="${s.i}" style="left:${t * 100}%;top:${high(t)}%"><span class="planet"><img src="assets/planets/${n}.webp" alt="" width="480" height="480"><canvas data-planet="${n}" width="1" height="1"></canvas></span><p><time></time>${s.what}</p></li>`; }).join('');
+  document.getElementById('arc-all').setAttribute('d', curve(1));
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const sweep = () => {
+    const now = Date.now(), r = horizon.getBoundingClientRect();
+    const t = now >= start && now < end ? part(now) : calm ? 1 : Math.min(1, Math.max(0, (innerHeight * .8 - r.top - r.height * .3) / (innerHeight * .55)));
+    document.getElementById('arc-done').setAttribute('d', curve(t));
+    sun.style.left = t * 100 + '%'; sun.style.top = high(t) + '%';
+    [...arc.children].forEach((li, k) => li.classList.toggle('lit', t >= part(stops[k].at) - .001));
+  };
+  let asked = 0; const ask = () => { if (!asked) asked = requestAnimationFrame(() => { asked = 0; sweep(); }); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); sweep();
   function render() {
     const now = Date.now();
-    const bars = blocks.filter(x => x.k !== 'mark');
-    const pct = d => (d - start) / span * 100;
-    strip.innerHTML = bars.map(x => `<div class="bk k-${x.k}" data-i="${x.i}" data-tip="${x.t} · ${fmt(x.A)}–${fmt(x.B)}" style="left:${pct(x.A)}%;width:${pct(x.B) - pct(x.A)}%"><span><small>${fmt(x.A)}</small><b>${x.s}</b>${x.wh ? `<em>${x.wh}</em>` : ''}</span></div>`).join('') +
-      `<div class="mk" style="left:${pct(kst(11,30))}%"><span><i>${fmt(kst(11,30))}</i>Curveball</span></div>` +
-      `<div class="mk dl" style="left:${pct(kst(13,30))}%"><span><i>${fmt(kst(13,30))}</i>Deadline</span></div>` +
-      (now >= start && now < end ? `<div class="mk now" style="left:${pct(now)}%"><span>Now</span></div>` : '');
-    const ticks = [start, ...[9,10,11,12,13,14,15,16,17].map(h => kst(h, 0)), end];
-    axis.innerHTML = ticks.map(d => `<span style="left:${pct(d)}%">${fmt(d)}</span>`).join('');
-    fitAxis();
+    stops.forEach((x, k) => { arc.children[k].querySelector('time').textContent = fmt(x.at); });
     const dur = x => { const m = Math.round((x.B - x.A) / 60000); return m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? ' ' + (m % 60) + 'm' : ''}` : m + ' min'; };
     const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
     const clock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+    const tint = ['D', 'E', 'A', 'C', 'B', 'D', 'D', 'C', 'E', 'final', 'A'];
     let html = '', phase = '';
     for (const x of blocks) {
       if (x.ph !== phase) {
@@ -1066,22 +1086,20 @@ background:radial-gradient(420px circle at var(--mx) var(--my),rgba(242,185,59,.
       const past = (x.B || x.A) <= now && now < end + 3600000;
       const extra = dayNote(x.A);
       const cls = [x.key && 'key', x.k === 'mark' && 'ms', x.k === 'break' && 'brk', x.k === 'staff' && 'staff', live && 'now', past && !live && 'past'].filter(Boolean).join(' ');
-      html += `<li data-i="${x.i}" class="${cls}">
+      html += `<li data-i="${x.i}" data-room="${tint[x.i]}" class="${cls}">
         <div class="tm"><b>${fmt(x.A)}</b>${x.B ? `<span>${fmt(x.B)}</span>` : ''}${extra ? `<small>${extra}</small>` : ''}</div>
-        <div class="nd"></div>
+        <div class="nd"><span class="planet" data-room="${tint[x.i]}"><img src="assets/planets/${tint[x.i] === 'final' ? 'moon' : tint[x.i].toLowerCase()}.webp" alt=""></span></div>
         <div class="cd2"><div class="top"><h3>${x.t}</h3>${live ? '<span class="tag">Now</span>' : ''}${x.w && x.w !== '—' ? `<span class="chip">${pin}${x.w}</span>` : ''}${x.B ? `<span class="chip">${clock}${dur(x)}</span>` : ''}</div>${x.d ? `<p>${x.d}</p>` : ''}</div>
       </li>`;
     }
     list.innerHTML = html;
   }
   const hl = i => {
-    strip.querySelectorAll('[data-i]').forEach(e => e.classList.toggle('on', e.dataset.i === i));
+    arc.querySelectorAll('[data-i]').forEach(e => e.classList.toggle('on', e.dataset.i === i));
     list.querySelectorAll('li[data-i]').forEach(e => e.classList.toggle('on', e.dataset.i === i));
   };
   list.addEventListener('pointerover', e => { const li = e.target.closest('li[data-i]'); if (li) hl(li.dataset.i); });
-  strip.addEventListener('pointerover', e => { const d = e.target.closest('[data-i]'); if (d) hl(d.dataset.i); });
   list.addEventListener('pointerleave', () => hl(null));
-  strip.addEventListener('pointerleave', () => hl(null));
 
   const hourIn = tz => new Intl.DateTimeFormat('en-GB', { hour:'2-digit', minute:'2-digit', timeZone: tz }).format(start);
   if (hourIn(localTz) !== hourIn('Asia/Seoul')) {
@@ -1184,9 +1202,6 @@ background:radial-gradient(420px circle at var(--mx) var(--my),rgba(242,185,59,.
   document.querySelectorAll('[data-r=stagger]').forEach(g => [...g.children].forEach((c, k) => c.style.setProperty('--k', k)));
   document.querySelectorAll('.room').forEach((r, k) => { r.style.setProperty('--k', k); r.querySelectorAll('.dots i').forEach((d, n) => d.style.setProperty('--n', n)); });
   document.querySelectorAll('.finalbar .dots i, .slides i').forEach((d, n) => d.style.setProperty('--n', n % 11));
-  const indexStrip = () => strip.querySelectorAll('.bk').forEach((d, n) => d.style.setProperty('--n', n));
-  indexStrip();
-  new MutationObserver(indexStrip).observe(strip, { childList: true });
 
   // split section headings into masked words
   document.querySelectorAll('section h2').forEach(h => {
@@ -1320,5 +1335,6 @@ if (matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-
   hero.addEventListener('pointerleave', () => { tk.style.rotate = ''; });
 }
 </script>
+<script src="assets/space.js" defer></script>
 </body>
 </html>

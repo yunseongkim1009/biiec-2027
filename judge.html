@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/page.css">
+<link rel="stylesheet" href="assets/space.css">
 </head>
 <body>
 
@@ -31,6 +32,7 @@
 </nav>
 
 <header class="hero">
+  <span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1" aria-hidden="true"></canvas></span>
   <div class="wrap">
     <span class="kicker"><b>Judge kit</b>Sat, Feb 27, 2027 · Zoom</span>
     <h1>Judge <span class="out">kit</span></h1>
@@ -170,5 +172,6 @@
   }), { rootMargin: '-30% 0px -60% 0px' });
   document.querySelectorAll('main section').forEach(s => spy.observe(s));
 </script>
+<script src="assets/space.js" defer></script>
 </body>
 </html>

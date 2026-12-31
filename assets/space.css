@@ -1,0 +1,12 @@
+/* Room colours, planets and the live Earth, shared with the BIIEC control room */
+[data-room=A]{--room:#f2b93b}[data-room=B]{--room:#ff8a6b}[data-room=C]{--room:#52d3b4}[data-room=D]{--room:#7fb6ff}[data-room=E]{--room:#cba4ff}[data-room=final]{--room:#dfe8f8}
+.planet{position:relative;display:grid;place-items:center;flex:none;aspect-ratio:1;border-radius:50%;container-type:inline-size;color:#0b111d}
+.planet::before{content:"";position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--room) 42%,transparent) 56%,color-mix(in srgb,var(--room) 12%,transparent) 76%,transparent)}
+.planet :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.planet b{position:relative;font-size:56cqw;font-weight:900;line-height:1;letter-spacing:-.05em}
+.globe{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.globe.ready{opacity:1}
+/* Guide pages: each has its own planet at the top */
+header.hero>.planet{position:absolute;right:max(3vw,calc(50% - 600px));top:118px;width:clamp(140px,16vw,220px)}
+header.hero:has(>.planet){overflow:clip}
+@media(max-width:1100px){header.hero>.planet{right:max(5vw,16px);top:84px;width:58px}}

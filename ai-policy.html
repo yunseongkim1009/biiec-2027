@@ -144,6 +144,7 @@ footer a{color:var(--fog)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
 </style>
+<link rel="stylesheet" href="assets/space.css">
 </head>
 <body>
 
@@ -154,6 +155,7 @@ footer a{color:var(--fog)}
 </nav>
 
 <header class="hero">
+  <span class="planet" data-room="E"><img src="assets/planets/e.webp" alt="" width="480" height="480"><canvas data-planet="e" width="1" height="1" aria-hidden="true"></canvas></span>
   <div class="wrap">
     <span class="kicker"><b>Official rules</b>Applies on Sat, Feb 27, 2027</span>
     <h1>AI tool <span class="out">policy</span></h1>
@@ -314,5 +316,6 @@ footer a{color:var(--fog)}
     setTimeout(() => ct.textContent = 'Copy template', 1800);
   });
 </script>
+<script src="assets/space.js" defer></script>
 </body>
 </html>
