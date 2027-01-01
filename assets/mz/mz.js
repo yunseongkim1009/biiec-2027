@@ -240,13 +240,11 @@
     pl.addEventListener('click', () => { if (pl.busy) return; pl.busy = true; const all = pl.querySelectorAll('img,canvas,b');
       gsap.to(cn, { spin: '+=6.283', duration: 1.6, ease: 'power2.out' }); gsap.timeline({ onComplete: () => { pl.busy = false; } }).to(all, { scaleX: 1.14, scaleY: .84, duration: .1 }).to(all, { scaleX: .94, scaleY: 1.1, y: '-22%', duration: .24, ease: 'power2.out' }).to(all, { scaleX: 1, scaleY: 1, y: 0, duration: .75, ease: 'bounce.out', clearProps: 'transform' }); });
   });
-  const suns = $$('.sun img'), sys = $('.sys'), sp = $$('.sys .planet'), fo = $$('.bye .planet'), wm = $('.wm'), who = $('.who'); let mo = 0, sees = new Set();
-  const io = new IntersectionObserver(en => en.forEach(e => sees[e.isIntersecting ? 'add' : 'delete'](e.target))); [sc, sys, who, $('.bye')].forEach(e => io.observe(e));
-  const wt = { p: 0 }; gsap.to(wt, { p: 1, ease: 'none', scrollTrigger: { trigger: who, start: 'top bottom', end: 'bottom top', scrub: .6 } });
+  const suns = $$('.sun img'), sys = $('.sys'), sp = $$('.sys .planet'), fo = $$('.bye .planet'); let mo = 0, sees = new Set();
+  const io = new IntersectionObserver(en => en.forEach(e => sees[e.isIntersecting ? 'add' : 'delete'](e.target))); [sc, sys, $('.bye')].forEach(e => io.observe(e));
   gsap.ticker.add(time => {
     if (sees.has(sc)) suns.forEach((e, i) => { const a = time * (i ? 1.5 : 2.3) + i * 2, r = i ? 31 : 23; e.style.transform = `translate(${Math.cos(a) * r * (small() ? .62 : 1)}px,${Math.sin(a) * r}px)`; });
     if (sees.has(sys)) { const w = sys.clientWidth, h = sys.clientHeight; sp.forEach((e, i) => { const a = time * (.95 - i * .15) + i * 1.9, r = .17 + i * .067, z = Math.sin(a), s = e.offsetWidth / 2; e.style.transform = `translate(${w / 2 + Math.cos(a) * w * r - s}px,${h / 2 + z * h * r * .8 - s}px) scale(${.8 + z * .25 + i * .06})`; e.style.zIndex = z > 0 ? 2 : 0; }); }
-    if (sees.has(who)) { const W = who.clientWidth, sm = small(), x = sm ? lerp(-.2, 1.05, wt.p) : lerp(.28, .7, wt.p), y = sm ? innerHeight * (.3 - Math.sin(wt.p * Math.PI) * .2) : innerHeight * (.5 - Math.sin(wt.p * Math.PI) * .38); wm.style.transform = `translate(${x * W}px,${y}px)`; }
     if (sees.has(fo[0].closest('.bye'))) fo.forEach((e, i) => { e.style.translate = `0 ${Math.sin(time * 1.3 - i * .7) * 12}px`; });
   });
 

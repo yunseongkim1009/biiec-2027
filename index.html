@@ -81,17 +81,16 @@
 
 <!-- 3. Who can enter -->
 <section class="who wrap" id="eligibility">
-  <canvas class="globe" data-top="330" data-top-small="120" data-view='{"r":95,"lon":127,"lat":-30,"sun":70,"day":-62,"flare":0.62,"drift":-0.35}' aria-hidden="true"></canvas>
   <div>
     <h2>Any school.<br>Any country.</h2>
     <dl class="facts"><div><dt>Grades</dt><dd>7–12</dd></div><div><dt>Per team</dt><dd>1–3</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
     <p>You don’t need an invitation. Enter alone or with up to two people from your school, even if you live in different cities.</p>
     <p>You’ll need the Zoom desktop app with a camera and mic, a Google account, something to make slides and work with data, and internet that lasts until 17:45 KST.</p>
   </div>
-  <img class="wm" src="assets/planets/moon.webp" alt="" aria-hidden="true">
   <div class="zones">
-    <h3>When we start</h3>
-    <ul><li data-tz="Asia/Seoul"><span>Korea</span><b>09:00</b><small>Sat</small></li><li data-tz="Asia/Singapore"><span>Singapore</span><b>08:00</b><small>Sat</small></li><li data-tz="Asia/Dubai"><span>Dubai</span><b>04:00</b><small>Sat</small></li><li data-tz="Europe/London"><span>London</span><b>00:00</b><small>Sat</small></li><li data-tz="America/New_York"><span>New York</span><b>19:00</b><small>Fri</small></li><li data-tz="" class="you" hidden><span>Where you are</span><b>09:00</b><small>Sat</small></li></ul>
+    <h3>When we start, in your city</h3>
+    <div class="world" aria-hidden="true"><canvas class="earth" width="1" height="1"></canvas><canvas class="links" width="1" height="1"></canvas><img class="wm" src="assets/planets/moon.webp" alt="" width="480" height="480"><div class="tag"><b>09:00</b><span>Korea, Saturday</span></div></div>
+    <ul><li data-tz="Asia/Seoul"><button type="button"><span>Korea</span><b>09:00</b><small>Sat</small></button></li><li data-tz="Asia/Singapore"><button type="button"><span>Singapore</span><b>08:00</b><small>Sat</small></button></li><li data-tz="Asia/Dubai"><button type="button"><span>Dubai</span><b>04:00</b><small>Sat</small></button></li><li data-tz="Europe/London"><button type="button"><span>London</span><b>00:00</b><small>Sat</small></button></li><li data-tz="America/New_York"><button type="button"><span>New York</span><b>19:00</b><small>Fri</small></button></li><li data-tz="" class="you" hidden><button type="button"><span>You</span><b>09:00</b><small>Sat</small></button></li></ul>
   </div>
 </section>
 
@@ -252,6 +251,7 @@
 <script src="assets/mz/gsap.min.js"></script>
 <script src="assets/mz/ScrollTrigger.min.js"></script>
 <script src="assets/mz/mz.js"></script>
+<script src="assets/mz/world.js"></script>
 <script src="assets/space.js" defer></script>
 </body>
 </html>
