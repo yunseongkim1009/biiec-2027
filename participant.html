@@ -17,48 +17,33 @@
 <meta property="og:image:alt" content="BIIEC 2027, a free one-day online economics case competition on Saturday, February 27, 2027">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/page.css">
+<link rel="preload" href="assets/mz/mont.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/space.css">
+<link rel="stylesheet" href="assets/mz/mz.css">
+<link rel="stylesheet" href="assets/mz/guide.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-
-<nav aria-label="Main">
-  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="">BIIEC <span class="g">2027</span></a>
-  <a class="back" href="index.html">← <span class="full">Back to competition</span><span class="short">Back</span></a>
-  <a class="btn" href="https://forms.gle/46VKJPVf8BfEftv26" target="_blank" rel="noopener">Register</a>
-</nav>
-
-<header class="hero">
-  <span class="planet" data-room="A"><img src="assets/planets/a.webp" alt="" width="480" height="480"><canvas data-planet="a" width="1" height="1" aria-hidden="true"></canvas></span>
-  <div class="wrap">
-    <span class="kicker"><b>Participant kit</b>Sat, Feb 27, 2027 · Zoom</span>
-    <h1>Participant <span class="out">kit</span></h1>
-    <p class="lead">Everything you need for competition day: <strong>how it works</strong>, what to <strong>submit</strong>, how you're <strong>judged</strong>, and the rules.</p>
-    <div class="glance">
-      <article class="gc rv" style="--c:var(--gold)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>
-        <h3>Sat, Feb 27</h3>
-        <p>9:00 to 17:45 KST on Zoom, optional tech check from 8:30. Theme released Feb 20.</p>
-      </article>
-      <article class="gc rv" style="--c:var(--ok)">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 19c0-2 1.5-3.5 4-3.5"/></svg></div>
-        <h3>1 to 3 students</h3>
-        <p>Grades 7–12 from the same school. Solo entries welcome.</p>
-      </article>
-      <article class="gc rv" style="--c:#8ab4ff">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-        <h3>Free entry</h3>
-        <p>No fee for teams or schools. Everything is in English.</p>
-      </article>
-    </div>
-  </div>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd">
+  <a class="hd-brand" href="/" aria-label="BIIEC 2027, home page"><img src="assets/biiec-logo.svg" alt="" width="62" height="45"></a>
+  <nav id="nav" class="hd-nav" aria-label="Main"><a href="/#format"><img src="assets/planets/a.webp" alt="" width="22" height="22">Format</a><a href="/#schedule"><img src="assets/planets/d.webp" alt="" width="22" height="22">Schedule</a><a href="/#judging"><img src="assets/planets/b.webp" alt="" width="22" height="22">Scoring</a><a href="/#judges"><img src="assets/planets/c.webp" alt="" width="22" height="22">Judges</a><a href="/#awards"><img src="assets/planets/e.webp" alt="" width="22" height="22">Awards</a><a href="/#guides" aria-current="true"><img src="assets/planets/moon.webp" alt="" width="22" height="22">Guides</a><a href="/#faq"><img src="assets/planets/moon.webp" alt="" width="22" height="22">FAQ</a></nav>
+  <a class="btn btn-gold" href="https://forms.gle/46VKJPVf8BfEftv26" target="_blank" rel="noopener">Register</a>
+  <button class="hd-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
+<main id="main">
+<header class="g-top" data-room="A">
+  <span class="planet" data-room="A"><img src="assets/planets/a.webp" alt="" width="480" height="480"><canvas data-planet="a" width="1" height="1" aria-hidden="true"></canvas></span><img class="g-moon" src="assets/planets/moon.webp" alt="" aria-hidden="true">
+  <div><p class="g-when">Sat, Feb 27, 2027 · Zoom</p><h1>Participant kit</h1><p class="lead">Everything you need for competition day: <strong>how it works</strong>, what to <strong>submit</strong>, how you're <strong>judged</strong>, and the rules.</p></div>
+</header>
+<div class="g-cards">
+  <article class="rv" data-room="B"><span class="planet" data-room="B"><img src="assets/planets/b.webp" alt="" width="480" height="480"><canvas data-planet="b" width="1" height="1" aria-hidden="true"></canvas></span><h3>Sat, Feb 27</h3><p>9:00 to 17:45 KST on Zoom, optional tech check from 8:30. Theme released Feb 20.</p></article>
+  <article class="rv" data-room="C"><span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1" aria-hidden="true"></canvas></span><h3>1 to 3 students</h3><p>Grades 7–12 from the same school. Solo entries welcome.</p></article>
+  <article class="rv" data-room="D"><span class="planet" data-room="D"><img src="assets/planets/d.webp" alt="" width="480" height="480"><canvas data-planet="d" width="1" height="1" aria-hidden="true"></canvas></span><h3>Free entry</h3><p>No fee for teams or schools. Everything is in English.</p></article>
+</div>
 
-<div class="wrap body">
-  <aside class="toc" aria-label="On this page">
+<div class="g-body">
+  <nav class="g-toc" aria-label="On this page"><i class="g-sun" aria-hidden="true"></i>
     <a href="#how">How it works</a>
     <a href="#before">Before the day</a>
     <a href="#schedule">Schedule</a>
@@ -67,24 +52,23 @@
     <a href="#rules">Rules &amp; AI</a>
     <a href="#awards">Awards</a>
     <a href="#tech">Tech checklist</a>
-  </aside>
-  <main>
+  </nav>
+  <div class="g-main">
     <section id="how" class="rv">
-      <div class="sh"><span class="num">01</span><h2>How it works</h2></div>
-      <div class="flow" style="--n:7">
-        <div class="st"><b>Theme release</b><span>Sat, Feb 20</span></div>
-        <div class="st"><b>Case reveal</b><span>9:20 KST</span></div>
-        <div class="st"><b>Build time</b><span>9:35–13:30</span><i class="tag">Curveball 11:30</i></div>
-        <div class="st"><b>Submit deck</b><span>13:30 sharp</span></div>
-        <div class="st"><b>Room pitches</b><span>14:00</span></div>
-        <div class="st hot"><b>Final</b><span>16:00</span></div>
-        <div class="st"><b>Awards</b><span>17:20</span></div>
-      </div>
-      <p class="note" style="margin-top:28px">Everyone gets the same case and the same four hours. Each room's top team goes to the final, so you only need to beat the teams in your room.</p>
+      <h2><img src="assets/planets/a.webp" alt="" width="96" height="96" loading="lazy">How it works</h2>
+      <ol class="g-flow"><i class="g-probe" aria-hidden="true"></i><li><img src="assets/planets/d.webp" alt="" width="96" height="96">
+<b>Theme release</b><span>Sat, Feb 20</span></li><li><img src="assets/planets/b.webp" alt="" width="96" height="96">
+<b>Case reveal</b><span>9:20 KST</span></li><li><img src="assets/planets/c.webp" alt="" width="96" height="96">
+<b>Build time</b><span>9:35–13:30</span><em>Curveball 11:30</em></li><li><img src="assets/planets/d.webp" alt="" width="96" height="96">
+<b>Submit deck</b><span>13:30 sharp</span></li><li><img src="assets/planets/e.webp" alt="" width="96" height="96">
+<b>Room pitches</b><span>14:00</span></li><li><img src="assets/planets/moon.webp" alt="" width="96" height="96">
+<b>Final</b><span>16:00</span></li><li><img src="assets/planets/a.webp" alt="" width="96" height="96">
+<b>Awards</b><span>17:20</span></li></ol>
+      <p class="g-note">Everyone gets the same case and the same four hours. Each room's top team goes to the final, so you only need to beat the teams in your room.</p>
     </section>
     <section id="before" class="rv">
-      <div class="sh"><span class="num">02</span><h2>Before the day</h2></div>
-      <ol class="steps">
+      <h2><img src="assets/planets/b.webp" alt="" width="96" height="96" loading="lazy">Before the day</h2>
+      <ol class="g-steps">
         <li><b>Register your team by 23:59 KST on Friday, February 19</b>, the night before the theme goes out, through the <a href="https://forms.gle/46VKJPVf8BfEftv26" target="_blank" rel="noopener">registration form</a> with each member's name, grade and email.</li>
         <li><b>Read the theme</b> when it arrives by email on Saturday, February 20. It's one paragraph, for example "Korea's ageing workforce". Read around the topic; the case stays sealed until the morning.</li>
         <li><b>Read the <a href="ai-policy.html">AI tool policy</a>.</b> It explains what AI use is allowed and the AI Use Statement slide you'll need.</li>
@@ -94,29 +78,29 @@
       </ol>
     </section>
     <section id="schedule" class="rv">
-      <div class="sh"><span class="num">03</span><h2>Schedule</h2></div>
+      <h2><img src="assets/planets/c.webp" alt="" width="96" height="96" loading="lazy">Schedule</h2>
       <p>All times KST (UTC+9). Join Zoom by 9:00; the link is emailed beforehand.</p>
-      <div class="tscroll"><table class="tbl"><thead><tr><th>Time</th><th>What happens</th><th>Where</th></tr></thead><tbody><tr><td>8:30–9:00</td><td>Optional tech check: test audio and screen sharing</td><td>Main room</td></tr><tr><td>9:00–9:20</td><td>Opening, rules and how breakout rooms work</td><td>Main room</td></tr><tr class="hl"><td>9:20–9:35</td><td>Case reveal: the Google Drive case folder opens, then live Q&amp;A</td><td>Main room</td></tr><tr><td>9:35–13:30</td><td>Build time, with mentors on request</td><td>Your breakout room</td></tr><tr class="hl"><td>11:30</td><td>Curveball: new information by Zoom broadcast and email</td><td>Everywhere</td></tr><tr class="hl"><td>13:30</td><td>Submission deadline: deck and one-page summary</td><td>Google Form</td></tr><tr><td>13:30–14:00</td><td>Break</td><td>—</td></tr><tr><td>14:00–15:40</td><td>Preliminary pitches: 7 min + 5 min Q&amp;A</td><td>Breakout rooms</td></tr><tr><td>15:40–16:00</td><td>Break; finalists announced at about 15:50</td><td>Main room</td></tr><tr class="hl"><td>16:00–17:20</td><td>Final: five teams, 8 min + 6 min Q&amp;A</td><td>Main room</td></tr><tr><td>17:20–17:45</td><td>Sponsor chat, then awards</td><td>Main room</td></tr></tbody></table></div>
+      <table class="g-tbl"><thead><tr><th>Time</th><th>What happens</th><th>Where</th></tr></thead><tbody><tr><td data-h="Time">8:30–9:00</td><td data-h="What happens">Optional tech check: test audio and screen sharing</td><td data-h="Where">Main room</td></tr><tr><td data-h="Time">9:00–9:20</td><td data-h="What happens">Opening, rules and how breakout rooms work</td><td data-h="Where">Main room</td></tr><tr class="hl"><td data-h="Time">9:20–9:35</td><td data-h="What happens">Case reveal: the Google Drive case folder opens, then live Q&amp;A</td><td data-h="Where">Main room</td></tr><tr><td data-h="Time">9:35–13:30</td><td data-h="What happens">Build time, with mentors on request</td><td data-h="Where">Your breakout room</td></tr><tr class="hl"><td data-h="Time">11:30</td><td data-h="What happens">Curveball: new information by Zoom broadcast and email</td><td data-h="Where">Everywhere</td></tr><tr class="hl"><td data-h="Time">13:30</td><td data-h="What happens">Submission deadline: deck and one-page summary</td><td data-h="Where">Google Form</td></tr><tr><td data-h="Time">13:30–14:00</td><td data-h="What happens">Break</td><td data-h="Where">—</td></tr><tr><td data-h="Time">14:00–15:40</td><td data-h="What happens">Preliminary pitches: 7 min + 5 min Q&amp;A</td><td data-h="Where">Breakout rooms</td></tr><tr><td data-h="Time">15:40–16:00</td><td data-h="What happens">Break; finalists announced at about 15:50</td><td data-h="Where">Main room</td></tr><tr class="hl"><td data-h="Time">16:00–17:20</td><td data-h="What happens">Final: five teams, 8 min + 6 min Q&amp;A</td><td data-h="Where">Main room</td></tr><tr><td data-h="Time">17:20–17:45</td><td data-h="What happens">Sponsor chat, then awards</td><td data-h="Where">Main room</td></tr></tbody></table>
     </section>
     <section id="build" class="rv">
-      <div class="sh"><span class="num">04</span><h2>Build &amp; submit</h2></div>
+      <h2><img src="assets/planets/d.webp" alt="" width="96" height="96" loading="lazy">Build &amp; submit</h2>
       <p>Just under four hours, 9:35 to 13:30, to turn the case and its data pack into one clear recommendation.</p>
-      <ul class="list dot">
+      <ul class="g-list dot">
         <li>Work in your own breakout room or on your own call. Teammates can be in different places.</li>
         <li>The internet is allowed. AI tools are allowed if you disclose them.</li>
         <li>Need help? Request a mentor through the form shared at the opening.</li>
         <li>At 11:30 the curveball arrives. Your final deck must deal with it, ideally by changing your plan where it should.</li>
       </ul>
-      <table class="tbl"><thead><tr><th>Submit</th><th>Rules</th></tr></thead><tbody><tr><td>Deck</td><td>Up to 10 slides</td></tr><tr><td>Executive summary</td><td>One page</td></tr><tr><td>AI Use Statement</td><td>One extra slide at the end; doesn't count toward the 10</td></tr></tbody></table>
-      <p class="note">Submit through the Google Form by 13:30 KST. Late submissions lose 10 points for every minute.</p>
+      <table class="g-tbl"><thead><tr><th>Submit</th><th>Rules</th></tr></thead><tbody><tr><td data-h="Submit">Deck</td><td data-h="Rules">Up to 10 slides</td></tr><tr><td data-h="Submit">Executive summary</td><td data-h="Rules">One page</td></tr><tr><td data-h="Submit">AI Use Statement</td><td data-h="Rules">One extra slide at the end; doesn't count toward the 10</td></tr></tbody></table>
+      <p class="g-note">Submit through the Google Form by 13:30 KST. Late submissions lose 10 points for every minute.</p>
     </section>
     <section id="judging" class="rv">
-      <div class="sh"><span class="num">05</span><h2>Pitching &amp; judging</h2></div>
+      <h2><img src="assets/planets/e.webp" alt="" width="96" height="96" loading="lazy">Pitching &amp; judging</h2>
       <p>You only compete against the teams in your own room. The top-scoring team in each of the five rooms goes to the final.</p>
-      <table class="tbl"><thead><tr><th></th><th>Preliminary</th><th>Final</th></tr></thead><tbody><tr><td>When</td><td>14:00–15:40</td><td>16:00–17:20</td></tr><tr><td>Who</td><td>Every team, in one of five rooms</td><td>The five room winners</td></tr><tr><td>Pitch</td><td>7 minutes</td><td>8 minutes</td></tr><tr><td>Q&amp;A</td><td>5 minutes</td><td>6 minutes</td></tr><tr><td>Judged by</td><td>One judge per room</td><td>The final judges</td></tr><tr><td>Audience</td><td>Your room</td><td>Everyone</td></tr></tbody></table>
-      <p style="margin-top:20px">A timekeeper stops your pitch at the limit. In the final, scores start from zero; preliminary scores only break ties.</p>
-      <table class="tbl"><thead><tr><th>What judges score</th><th>Points</th><th>What they look for</th></tr></thead><tbody><tr><td>Economic analysis</td><td class="pts">30</td><td>Sound economic reasoning, backed by the data</td></tr><tr><td>Recommendation</td><td class="pts">25</td><td>A clear, realistic answer to the client's real question, updated for the curveball</td></tr><tr><td>Creativity</td><td class="pts">15</td><td>An original idea or angle that still works</td></tr><tr><td>Delivery and Q&amp;A</td><td class="pts">15</td><td>A clear pitch and direct answers to questions</td></tr><tr><td>Judge's call</td><td class="pts">15</td><td>How convinced the judge would be as the client</td></tr></tbody></table>
-      <ul class="list yes">
+      <table class="g-tbl"><thead><tr><th></th><th>Preliminary</th><th>Final</th></tr></thead><tbody><tr><td data-h="">When</td><td data-h="Preliminary">14:00–15:40</td><td data-h="Final">16:00–17:20</td></tr><tr><td data-h="">Who</td><td data-h="Preliminary">Every team, in one of five rooms</td><td data-h="Final">The five room winners</td></tr><tr><td data-h="">Pitch</td><td data-h="Preliminary">7 minutes</td><td data-h="Final">8 minutes</td></tr><tr><td data-h="">Q&amp;A</td><td data-h="Preliminary">5 minutes</td><td data-h="Final">6 minutes</td></tr><tr><td data-h="">Judged by</td><td data-h="Preliminary">One judge per room</td><td data-h="Final">The final judges</td></tr><tr><td data-h="">Audience</td><td data-h="Preliminary">Your room</td><td data-h="Final">Everyone</td></tr></tbody></table>
+      <p>A timekeeper stops your pitch at the limit. In the final, scores start from zero; preliminary scores only break ties.</p>
+      <table class="g-tbl"><thead><tr><th>What judges score</th><th>Points</th><th>What they look for</th></tr></thead><tbody><tr><td data-h="What judges score">Economic analysis</td><td class="pts" data-h="Points">30</td><td data-h="What they look for">Sound economic reasoning, backed by the data</td></tr><tr><td data-h="What judges score">Recommendation</td><td class="pts" data-h="Points">25</td><td data-h="What they look for">A clear, realistic answer to the client's real question, updated for the curveball</td></tr><tr><td data-h="What judges score">Creativity</td><td class="pts" data-h="Points">15</td><td data-h="What they look for">An original idea or angle that still works</td></tr><tr><td data-h="What judges score">Delivery and Q&amp;A</td><td class="pts" data-h="Points">15</td><td data-h="What they look for">A clear pitch and direct answers to questions</td></tr><tr><td data-h="What judges score">Judge's call</td><td class="pts" data-h="Points">15</td><td data-h="What they look for">How convinced the judge would be as the client</td></tr></tbody></table>
+      <ul class="g-list yes">
         <li>Lead with your recommendation. Judges should know your answer in the first minute.</li>
         <li>Every number on a slide should come from the data pack or have a source.</li>
         <li>Any teammate may be asked to explain any slide, so everyone should know the whole deck.</li>
@@ -124,24 +108,24 @@
       </ul>
     </section>
     <section id="rules" class="rv">
-      <div class="sh"><span class="num">06</span><h2>Rules &amp; AI</h2></div>
+      <h2><img src="assets/planets/a.webp" alt="" width="96" height="96" loading="lazy">Rules &amp; AI</h2>
       <p>AI tools are allowed during build time if you disclose them and can defend your work yourself. They're not allowed during the pitch or Q&amp;A. Full rules: <a href="ai-policy.html">AI tool policy</a>.</p>
-      <ul class="list no">
+      <ul class="g-list no">
         <li>No one outside your team works on the case. Official mentors are the only exception.</li>
         <li>No AI, messages or outside help from the moment your pitch starts until your Q&amp;A ends.</li>
         <li>Don't share the case or curveball outside the competition before 17:45 KST on February 27.</li>
         <li>Don't present statistics or sources you haven't checked. AI tools sometimes invent them.</li>
       </ul>
-      <table class="tbl"><thead><tr><th>Violation</th><th>Penalty</th></tr></thead><tbody><tr><td>Deck submitted after 13:30</td><td class="pts">−10 points per minute</td></tr><tr><td>No AI Use Statement slide</td><td class="pts">−5 points</td></tr><tr><td>Statement leaves out major AI use</td><td class="pts">−15 points</td></tr><tr><td>A figure or source that doesn't exist or is misrepresented</td><td class="pts">−10 each, up to −20</td></tr><tr><td>Deck or summary written entirely by AI</td><td class="pts">Not eligible for awards</td></tr><tr><td>AI used during the pitch or Q&amp;A, or an AI voice or avatar</td><td class="pts">Not eligible for awards</td></tr><tr><td>Outside help (other than official mentors), or sharing the case early</td><td class="pts">Disqualified</td></tr></tbody></table>
+      <table class="g-tbl"><thead><tr><th>Violation</th><th>Penalty</th></tr></thead><tbody><tr><td data-h="Violation">Deck submitted after 13:30</td><td class="pts" data-h="Penalty">−10 points per minute</td></tr><tr><td data-h="Violation">No AI Use Statement slide</td><td class="pts" data-h="Penalty">−5 points</td></tr><tr><td data-h="Violation">Statement leaves out major AI use</td><td class="pts" data-h="Penalty">−15 points</td></tr><tr><td data-h="Violation">A figure or source that doesn't exist or is misrepresented</td><td class="pts" data-h="Penalty">−10 each, up to −20</td></tr><tr><td data-h="Violation">Deck or summary written entirely by AI</td><td class="pts" data-h="Penalty">Not eligible for awards</td></tr><tr><td data-h="Violation">AI used during the pitch or Q&amp;A, or an AI voice or avatar</td><td class="pts" data-h="Penalty">Not eligible for awards</td></tr><tr><td data-h="Violation">Outside help (other than official mentors), or sharing the case early</td><td class="pts" data-h="Penalty">Disqualified</td></tr></tbody></table>
     </section>
     <section id="awards" class="rv">
-      <div class="sh"><span class="num">07</span><h2>Awards</h2></div>
-      <table class="tbl"><thead><tr><th>Award</th><th>For</th><th>Goes to</th></tr></thead><tbody><tr><td>1st, 2nd, 3rd place</td><td>Top three teams in the final</td><td>Team</td></tr><tr><td>Best Economic Analysis</td><td>The sharpest use of evidence and theory</td><td>Team</td></tr><tr><td>Most Creative Solution</td><td>The idea nobody else thought of</td><td>Team</td></tr><tr><td>Best Speaker</td><td>The strongest presenter of the day</td><td>One student</td></tr></tbody></table>
-      <p class="note">Winners receive online gift cards. Every participant gets an e-certificate the same evening.</p>
+      <h2><img src="assets/planets/b.webp" alt="" width="96" height="96" loading="lazy">Awards</h2>
+      <table class="g-tbl"><thead><tr><th>Award</th><th>For</th><th>Goes to</th></tr></thead><tbody><tr><td data-h="Award">1st, 2nd, 3rd place</td><td data-h="For">Top three teams in the final</td><td data-h="Goes to">Team</td></tr><tr><td data-h="Award">Best Economic Analysis</td><td data-h="For">The sharpest use of evidence and theory</td><td data-h="Goes to">Team</td></tr><tr><td data-h="Award">Most Creative Solution</td><td data-h="For">The idea nobody else thought of</td><td data-h="Goes to">Team</td></tr><tr><td data-h="Award">Best Speaker</td><td data-h="For">The strongest presenter of the day</td><td data-h="Goes to">One student</td></tr></tbody></table>
+      <p class="g-note">Winners receive online gift cards. Every participant gets an e-certificate the same evening.</p>
     </section>
     <section id="tech" class="rv">
-      <div class="sh"><span class="num">08</span><h2>Tech checklist</h2></div>
-      <ul class="check">
+      <h2><img src="assets/planets/c.webp" alt="" width="96" height="96" loading="lazy">Tech checklist</h2>
+      <ul class="g-check">
         <li>Zoom desktop app installed, with camera and microphone working</li>
         <li>A Google account that can open a shared Drive folder and submit a Google Form</li>
         <li>Google Slides, PowerPoint or Keynote, plus a spreadsheet app</li>
@@ -149,34 +133,34 @@
         <li>Screen sharing tested in Zoom</li>
         <li>Every teammate able to join Zoom and open Google Drive</li>
       </ul>
-      <p class="note">Questions before the day: <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a>. On the day, ask the host in your breakout room.</p>
+      <p class="g-note">Questions before the day: <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a>. On the day, ask the host in your breakout room.</p>
     </section>
     <section class="rv" id="more">
-      <div class="sh"><span class="num">··</span><h2>More</h2></div>
-      <div class="kits">
+      <h2><img src="assets/planets/d.webp" alt="" width="96" height="96" loading="lazy">More</h2>
+      <div class="g-kits">
         <a href="judge.html">Judge kit <span>→</span></a>
         <a href="ai-policy.html">AI tool policy <span>→</span></a>
       </div>
     </section>
-  </main>
+  </div>
 </div>
 
-<footer>
-  <div class="wrap">
-    <img src="assets/bera-logo.svg" alt="BERA" width="2200" height="1465">
-    <p>BIIEC 2027 · Hosted online by KISJ's BERA, co-hosted with SJA's Venture Executive Society · All times KST (UTC+9)<br>Contact: <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a></p>
+</main>
+
+<footer class="ft">
+  <img class="big" src="assets/biiec-logo.svg" alt="BERA International Invitational Economics Competition" loading="lazy">
+  <div class="ft-r">
+  <div class="bye"><p>See you<br>February 27.</p><div aria-hidden="true"><span class="planet" data-room="A"><img src="assets/planets/a.webp" alt="" width="480" height="480"><canvas data-planet="a" width="1" height="1"></canvas></span><span class="planet" data-room="B"><img src="assets/planets/b.webp" alt="" width="480" height="480"><canvas data-planet="b" width="1" height="1"></canvas></span><span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1"></canvas></span><span class="planet" data-room="D"><img src="assets/planets/d.webp" alt="" width="480" height="480"><canvas data-planet="d" width="1" height="1"></canvas></span><span class="planet" data-room="E"><img src="assets/planets/e.webp" alt="" width="480" height="480"><canvas data-planet="e" width="1" height="1"></canvas></span></div></div>
+  <div class="ft-in">
+    <img src="assets/bera-logo.svg" alt="BERA" loading="lazy">
+    <p><b>BIIEC 2027</b><br>Hosted online by KISJ’s BERA,<br>co-hosted with SJA’s Venture Executive Society</p>
+    <p><a href="participant.html">Participant kit</a><br><a href="judge.html">Judge kit</a><br><a href="ai-policy.html">AI tool policy</a></p>
+    <p>All times KST (UTC+9)<br>Contact: <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a></p>
+  </div>
   </div>
 </footer>
-
-<script>
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
-  const links = [...document.querySelectorAll('.toc a')];
-  const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-30% 0px -60% 0px' });
-  document.querySelectorAll('main section').forEach(s => spy.observe(s));
-</script>
+<div class="g-rocket" aria-hidden="true"><svg viewBox="0 0 200 520" aria-hidden="true"><path d="M52 330 8 424v62l46-34zM148 330l44 94v62l-46-34z" fill="#F2B93B"/><path d="M148 330l44 94v62l-46-34z" fill="#C8902A"/><path d="M70 452h60l10 38H60z" fill="#2A3552"/><path d="M100 6C58 58 42 132 42 214v196c0 26 10 44 20 50h76c10-6 20-24 20-50V214C158 132 142 58 100 6z" fill="#fff"/><path d="M100 6c42 52 58 126 58 208v196c0 26-10 44-20 50h-26c14-60 18-150 16-246-2-90-12-160-28-208z" fill="#C4CDE2"/><path d="M100 6C76 36 60 74 51 118h98C140 74 124 36 100 6z" fill="#F2B93B"/><path d="M100 6c24 30 40 68 49 112h-27C119 76 112 38 100 6z" fill="#C8902A"/><circle cx="100" cy="176" r="30" fill="#0E1730"/><circle cx="100" cy="176" r="21" fill="#7FB6FF"/><path d="M84 190a21 21 0 0 1 21-34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g font-family="Montserrat,sans-serif" font-weight="900" font-size="42" text-anchor="middle" fill="#060B18"><text x="100" y="262">B</text><text x="100" y="301">I</text><text x="100" y="340">I</text><text x="100" y="379">E</text><text x="100" y="418">C</text></g><path d="M92 430h16v62l-8 12-8-12z" fill="#F2B93B"/></svg></div>
+<script src="assets/mz/guide.js"></script>
 <script src="assets/space.js" defer></script>
 </body>
 </html>
