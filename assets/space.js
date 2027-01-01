@@ -168,7 +168,7 @@ void main() {
         const name = el.dataset.planet, size = Math.min(700, Math.round(el.clientWidth * Math.min(devicePixelRatio, 2)));
         if (!maps[name] || !size) continue;
         if (el.width !== size) el.width = el.height = size;
-        if (canvas.width < size) canvas.width = canvas.height = size;
+        if (canvas.height < size) canvas.width = canvas.height = size;
         const [tilt, air] = LOOK[name];
         gl.viewport(0, canvas.height - size, size, size);
         gl.bindTexture(gl.TEXTURE_2D, maps[name]);

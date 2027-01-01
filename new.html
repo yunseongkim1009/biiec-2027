@@ -27,173 +27,166 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd">
-  <a class="hd-brand" href="#top">BIIEC <i>2027</i></a>
-  <div class="day-clock" aria-hidden="true"><i></i><b>09:00</b></div>
-  <nav id="nav" class="hd-nav" aria-label="Main"><a href="#format">Format</a><a href="#pass">Team pass</a><a href="#schedule">Schedule</a><a href="#judging">Judging</a><a href="#awards">Awards</a><a href="#guides">Guides</a><a href="#faq">FAQ</a></nav>
+  <a class="hd-brand" href="#top" aria-label="BIIEC 2027, top of page"><img src="assets/biiec-logo.svg" alt="" width="62" height="45"></a>
+  <nav id="nav" class="hd-nav" aria-label="Main"><a href="#format"><img src="assets/planets/a.webp" alt="" width="22" height="22">Format</a><a href="#schedule"><img src="assets/planets/d.webp" alt="" width="22" height="22">Schedule</a><a href="#judging"><img src="assets/planets/b.webp" alt="" width="22" height="22">Scoring</a><a href="#judges"><img src="assets/planets/c.webp" alt="" width="22" height="22">Judges</a><a href="#awards"><img src="assets/planets/e.webp" alt="" width="22" height="22">Awards</a><a href="#guides"><img src="assets/planets/moon.webp" alt="" width="22" height="22">Guides</a><a href="#faq"><img src="assets/planets/moon.webp" alt="" width="22" height="22">FAQ</a></nav>
   <a class="btn btn-gold" href="https://forms.gle/46VKJPVf8BfEftv26" target="_blank" rel="noopener">Register</a>
   <button class="hd-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main id="main">
 
-<!-- 1. First screen. Piece positions are in the HERO table in assets/mz/mz.js -->
-<section class="hero" id="top">
-  <div class="hero-stage">
-    <div class="hero-pieces" aria-hidden="true"></div>
+<!-- 1. The name unfolds. Planet positions are in the SKY table in assets/mz/mz.js -->
+<section class="hero long" id="top" style="--len:210vh">
+  <div class="pin">
+    <div class="shade"></div>
+    <div class="sky" aria-hidden="true"><span class="planet" data-room="A"><img src="assets/planets/a.webp" alt="" width="480" height="480"><canvas data-planet="a" width="1" height="1"></canvas></span><span class="planet" data-room="B"><img src="assets/planets/b.webp" alt="" width="480" height="480"><canvas data-planet="b" width="1" height="1"></canvas></span><span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1"></canvas></span><span class="planet" data-room="D"><img src="assets/planets/d.webp" alt="" width="480" height="480"><canvas data-planet="d" width="1" height="1"></canvas></span><span class="planet" data-room="E"><img src="assets/planets/e.webp" alt="" width="480" height="480"><canvas data-planet="e" width="1" height="1"></canvas></span></div>
     <div class="hero-copy">
-      <p class="date">Sat, Feb 27, 2027 · Zoom · Free</p>
-      <h1><span class="sr">BIIEC 2027, the BERA International Invitational Economics Competition. </span>Got <span class="pct"><span class="pct-n">4</span> hours?</span><br>Fix an economy.</h1>
-      <p class="lead">The BERA International Invitational Economics Competition gives you one real economic problem, up to two teammates and a room with a judge in it. For grades 7–12.</p>
-      <div class="act"><a class="btn btn-gold" href="https://forms.gle/46VKJPVf8BfEftv26" target="_blank" rel="noopener">Register your team</a><a class="btn btn-ghost" href="#pass">Make a team pass</a></div>
+      <h1 class="name" aria-label="BERA International Invitational Economics Competition"><span class="n1" aria-hidden="true"><i>B</i><em>ERA</em></span><span class="n2" aria-hidden="true"><i>I</i><em>NTERNATIONAL</em></span><span class="n3" aria-hidden="true"><i>I</i><em>NVITATIONAL</em></span><span class="n4" aria-hidden="true"><i>E</i><em>CONOMICS</em></span><span class="n5" aria-hidden="true"><i>C</i><em>OMPETITION</em></span></h1>
+      <div class="hero-info">
+        <p><strong>Saturday, February 27, 2027, on Zoom.</strong> One real economic problem, four hours to solve it, and economics professors to convince. Free for grades 7–12.</p>
+        <div class="act"><a class="btn btn-gold" href="https://forms.gle/46VKJPVf8BfEftv26" target="_blank" rel="noopener">Register your team</a><a class="btn btn-line" href="#format">See how it works</a></div>
+      </div>
     </div>
+    <div class="veil" aria-hidden="true"></div>
   </div>
 </section>
 
-<!-- 2. The case file opens -->
-<section class="unbox" id="format">
-  <div class="unbox-stage">
-    <div class="unbox-copy">
-      <h2>The case opens<br>at 9:20</h2>
-      <p>A ministry, a city or a company has one question for you. Turn the data into an answer, then pitch it. You get a one-paragraph theme a week early so you can read up.</p>
-      <dl class="spec"><div><dt>Build time</dt><dd>3h 55m</dd></div><div><dt>You hand in</dt><dd>10 slides + 1 page</dd></div><div><dt>Theme drops</dt><dd>Feb 20</dd></div></dl>
-      <a class="btn btn-ink" href="#schedule">See the whole day</a>
+<!-- 2. Four hours as a chart. The line's shape is the KEY table in mz.js -->
+<section class="four long" id="format" style="--len:420vh">
+  <div class="pin">
+    <div class="four-copy">
+      <h2>Got 4 hours?<br>Fix an economy.</h2>
+      <ol class="steps">
+        <li><b>9:20, the case opens</b><p>A ministry, a city or a company has one question for you. You’ll have had the theme for a week.</p></li>
+        <li><b>9:35, build time</b><p>Turn the data into an answer: up to 10 slides and a one-page summary.</p></li>
+        <li><b>11:30, the curveball</b><p>New information goes to every team. Your plan has to survive it, and the deadline doesn’t move.</p></li>
+        <li><b>13:30, decks due</b><p>Send it in, then get ready to pitch to your judge at 14:00.</p></li>
+      </ol>
     </div>
-    <div class="unbox-art">
-      <figure class="u u-sheet"><img src="assets/mz/st/sheet.webp" alt="A spreadsheet"><figcaption class="cap">A data pack<em>your evidence is in here</em></figcaption></figure>
-      <figure class="u u-brief"><img src="assets/mz/st/brief.webp" alt="A one-page brief"><figcaption class="cap">A client brief<em>one specific question</em></figcaption></figure>
-      <figure class="u u-file"><img src="assets/mz/st/file.webp" alt="A case file marked top secret"></figure>
-      <figure class="u u-bolt"><img src="assets/mz/st/bolt.webp" alt="A lightning bolt"><figcaption class="cap">11:30, a curveball<em>new info, same deadline</em></figcaption></figure>
-    </div>
+    <div class="now" aria-hidden="true">9:20</div>
+    <div class="chart" aria-hidden="true"><svg viewBox="0 0 1000 500" preserveAspectRatio="none"><clipPath id="draw"><rect x="0" y="-20" width="1000" height="540"/></clipPath><g clip-path="url(#draw)"><path class="ar"/><path class="ln"/></g></svg><div class="head-dot"></div><div class="ticks"><span class="t0">9:20 case</span><span class="t1">11:30 curveball</span><span class="t2">13:30 due</span></div></div>
+    <div class="hit" aria-hidden="true"></div>
   </div>
 </section>
 
 <!-- 3. Who can enter -->
-<section class="join" id="eligibility">
-  <div class="join-globe"><canvas class="globe" data-top="380" data-top-small="150" data-view='{"r":95,"lon":127,"lat":-22,"sun":80,"day":-58,"flare":0.6,"drift":-0.5}' aria-hidden="true"></canvas><p>Any school.<br>Any country.</p></div>
-  <div class="join-copy">
-    <h2>Who can<br>enter?</h2>
-    <ol class="chat" aria-label="A chat about who can enter">
-      <li>Do we need an invitation?</li>
-      <li class="me">No. Any school can sign up.</li>
-      <li>I’m in grade 8. Is that okay?</li>
-      <li class="me">Yes, it’s open to grades 7 to 12.</li>
-      <li>How much does it cost?</li>
-      <li class="me">Nothing. It’s completely free.</li>
-      <li>My teammate lives in another city.</li>
-      <li class="me">That’s fine, it’s all on Zoom. You just need to go to the same school.</li>
-    </ol>
-    <dl class="spec"><div><dt>Grades</dt><dd>7–12</dd></div><div><dt>Per team</dt><dd>1–3</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Fee</dt><dd>Free</dd></div></dl>
+<section class="who wrap" id="eligibility">
+  <canvas class="globe" data-top="330" data-top-small="120" data-view='{"r":95,"lon":127,"lat":-30,"sun":70,"day":-62,"flare":0.62,"drift":-0.35}' aria-hidden="true"></canvas>
+  <div>
+    <h2>Any school.<br>Any country.</h2>
+    <dl class="facts"><div><dt>Grades</dt><dd>7–12</dd></div><div><dt>Per team</dt><dd>1–3</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Cost</dt><dd>Free</dd></div></dl>
+    <p>You don’t need an invitation. Enter alone or with up to two people from your school, even if you live in different cities.</p>
     <p>You’ll need the Zoom desktop app with a camera and mic, a Google account, something to make slides and work with data, and internet that lasts until 17:45 KST.</p>
   </div>
 </section>
 
-<div class="tapes" aria-hidden="true"><div class="tape"><div><span></span></div><div><span></span></div></div></div>
-
-<!-- 4. Rooms: the planets can be thrown -->
-<section class="rooms" id="rooms">
-  <div class="rooms-copy">
-    <h2>Win your room.<br>Make the final.</h2>
-    <p>Teams are split across five rooms, each with its own judge. You only have to beat the teams in yours. Top score in each room goes to the final, and scores start again from zero.</p>
-    <div class="act"><button class="btn btn-gold" type="button" id="boom">Shuffle the rooms</button><a class="btn btn-ghost" href="#judges">Meet the judges</a></div>
+<!-- 4. Rooms to final -->
+<section class="orbit long" id="rooms" style="--len:330vh">
+  <div class="pin">
+    <div class="ring" aria-hidden="true"><span class="planet" data-room="A"><img src="assets/planets/a.webp" alt="" width="480" height="480"><canvas data-planet="a" width="1" height="1"></canvas><b>A</b></span><span class="planet" data-room="B"><img src="assets/planets/b.webp" alt="" width="480" height="480"><canvas data-planet="b" width="1" height="1"></canvas><b>B</b></span><span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1"></canvas><b>C</b></span><span class="planet" data-room="D"><img src="assets/planets/d.webp" alt="" width="480" height="480"><canvas data-planet="d" width="1" height="1"></canvas><b>D</b></span><span class="planet" data-room="E"><img src="assets/planets/e.webp" alt="" width="480" height="480"><canvas data-planet="e" width="1" height="1"></canvas><b>E</b></span><span class="planet" data-room="final"><img src="assets/planets/moon.webp" alt="" width="480" height="480"><canvas data-planet="moon" width="1" height="1"></canvas><b>final</b></span><canvas class="tm"></canvas></div>
+    <div class="orbit-copy">
+      <h2>Win your room.<br>Make the final.</h2>
+      <ol class="steps">
+        <li><b>Five rooms</b><p>Teams are split across five Zoom rooms, each with its own judge. You pitch for 7 minutes and take questions for 5.</p></li>
+        <li><b>One winner from each</b><p>You only have to beat the teams in your room. The top score goes through.</p></li>
+        <li><b>One final</b><p>Five teams pitch again with everyone watching, and scores start from zero.</p></li>
+      </ol>
+      <div class="act"><a class="btn btn-gold" href="#judges">Meet the judges</a></div>
+    </div>
   </div>
-  <div class="field"><div class="pl" role="img" aria-label="Room A"><img src="assets/planets/a.webp" alt="" draggable="false"><b aria-hidden="true">A</b></div><div class="pl" role="img" aria-label="Room B"><img src="assets/planets/b.webp" alt="" draggable="false"><b aria-hidden="true">B</b></div><div class="pl" role="img" aria-label="Room C"><img src="assets/planets/c.webp" alt="" draggable="false"><b aria-hidden="true">C</b></div><div class="pl" role="img" aria-label="Room D"><img src="assets/planets/d.webp" alt="" draggable="false"><b aria-hidden="true">D</b></div><div class="pl" role="img" aria-label="Room E"><img src="assets/planets/e.webp" alt="" draggable="false"><b aria-hidden="true">E</b></div><div class="pl f" role="img" aria-label="The final"><img src="assets/planets/moon.webp" alt="" draggable="false"><b aria-hidden="true">final</b></div><div><img src="assets/mz/st/coin.webp" alt="" draggable="false"></div><div><img src="assets/mz/st/mic.webp" alt="" draggable="false"></div><div><img src="assets/mz/st/clock.webp" alt="" draggable="false"></div></div>
 </section>
 
-<!-- 5. Team pass maker -->
-<section class="deco" id="pass">
-  <div class="deco-copy">
-    <h2>Make your<br>team pass</h2>
-    <p>Add your team name and a few stickers, then save it for your story. Drag to move, tap to turn, drag off the pass to remove.</p>
-    <label>Team name<input id="team" type="text" maxlength="18" placeholder="Your team" autocomplete="off" spellcheck="false"></label>
-    <div class="tray" role="group" aria-label="Choose a sticker"><button type="button" data-s="coin" aria-label="Add the coin sticker"><img src="assets/mz/st/coin.webp" alt="" draggable="false"></button>
-<button type="button" data-s="curve" aria-label="Add the supply and demand sticker"><img src="assets/mz/st/curve.webp" alt="" draggable="false"></button>
-<button type="button" data-s="bolt" aria-label="Add the curveball sticker"><img src="assets/mz/st/bolt.webp" alt="" draggable="false"></button>
-<button type="button" data-s="mic" aria-label="Add the microphone sticker"><img src="assets/mz/st/mic.webp" alt="" draggable="false"></button>
-<button type="button" data-s="clock" aria-label="Add the stopwatch sticker"><img src="assets/mz/st/clock.webp" alt="" draggable="false"></button>
-<button type="button" data-s="calc" aria-label="Add the calculator sticker"><img src="assets/mz/st/calc.webp" alt="" draggable="false"></button>
-<button type="button" data-s="hot" aria-label="Add the Q and A sticker"><img src="assets/mz/st/hot.webp" alt="" draggable="false"></button>
-<button type="button" data-s="deck" aria-label="Add the slides sticker"><img src="assets/mz/st/deck.webp" alt="" draggable="false"></button>
-<button type="button" data-s="gift" aria-label="Add the gift card sticker"><img src="assets/mz/st/gift.webp" alt="" draggable="false"></button>
-<button type="button" data-s="up" aria-label="Add the going up sticker"><img src="assets/mz/st/up.webp" alt="" draggable="false"></button>
-<button type="button" data-s="file" aria-label="Add the case file sticker"><img src="assets/mz/st/file.webp" alt="" draggable="false"></button>
-<button type="button" data-s="pass" aria-label="Add the ticket sticker"><img src="assets/mz/st/pass.webp" alt="" draggable="false"></button></div>
-    <div class="cols" role="group" aria-label="Choose a pass colour">
-      <button type="button" data-c="#F2B93B" aria-pressed="true" aria-label="Gold" style="--c:#F2B93B"></button><button type="button" data-c="#101D3D" aria-pressed="false" aria-label="Navy" style="--c:#101D3D"></button><button type="button" data-c="#FFFFFF" aria-pressed="false" aria-label="White" style="--c:#FFFFFF"></button><button type="button" data-c="#FF8A6B" aria-pressed="false" aria-label="Coral" style="--c:#FF8A6B"></button><button type="button" data-c="#52D3B4" aria-pressed="false" aria-label="Green" style="--c:#52D3B4"></button>
-    </div>
-    <div class="act"><button class="btn btn-ink" type="button" id="deco-save">Save for my story</button><button class="btn btn-line" type="button" id="deco-rand">Random</button><button class="btn btn-line" type="button" id="deco-clear">Clear</button></div>
+<!-- 5. Team pass -->
+<section class="make" id="pass">
+  <div>
+    <h2>Get your<br>team pass</h2>
+    <p>Add your names, pick a planet and save it for your story. It’s made on your device, so nothing gets sent to us, and it doesn’t register you.</p>
+    <label for="team">Team name</label><input id="team" type="text" maxlength="24" autocomplete="off" spellcheck="false">
+    <label for="school">School</label><input id="school" type="text" maxlength="36" autocomplete="off" spellcheck="false">
+    <fieldset><legend>Planet</legend><div class="pick"><label><input type="radio" name="world" value="a" checked aria-label="Gold planet"><img src="assets/planets/a.webp" alt="" width="62" height="62"></label><label><input type="radio" name="world" value="b" aria-label="Coral planet"><img src="assets/planets/b.webp" alt="" width="62" height="62"></label><label><input type="radio" name="world" value="c" aria-label="Green planet"><img src="assets/planets/c.webp" alt="" width="62" height="62"></label><label><input type="radio" name="world" value="d" aria-label="Blue planet"><img src="assets/planets/d.webp" alt="" width="62" height="62"></label><label><input type="radio" name="world" value="e" aria-label="Purple planet"><img src="assets/planets/e.webp" alt="" width="62" height="62"></label><label><input type="radio" name="world" value="moon" aria-label="Moon"><img src="assets/planets/moon.webp" alt="" width="62" height="62"></label></div></fieldset>
+    <button class="btn btn-gold" type="button" id="save">Save the picture</button>
     <p class="msg" role="status"></p>
   </div>
-  <div class="deco-stage"><div class="card" id="card"><canvas class="cv" role="img" aria-label="Your BIIEC team pass"></canvas><div class="stick"></div></div></div>
+  <div class="stagep"><div class="card" id="card"><canvas role="img" aria-label="Your BIIEC team pass"></canvas></div></div>
 </section>
 
 <!-- 6. The day -->
-<section class="day wrap" id="schedule">
-  <div class="head"><h2>The day,<br>hour by hour</h2><div><p class="cd" aria-hidden="true">Case drops in <b>--d</b><b>--h</b><b>--m</b><b>--s</b></p></div></div>
+<section id="schedule">
+<div class="band wrap" data-room="D"><span class="planet" data-room="D"><img src="assets/planets/d.webp" alt="" width="480" height="480"><canvas data-planet="d" width="1" height="1"></canvas></span><h2>Schedule</h2><dl><div><dt>start to finish</dt><dd>8h 45m</dd></div><div><dt>to build</dt><dd>3h 55m</dd></div></dl></div>
+<div class="day wrap">
+  <p class="cd" aria-hidden="true">Case drops in <b>--d</b><b>--h</b><b>--m</b><b>--s</b></p>
   <div class="tz">Show times in <button type="button" id="tz-kst" aria-pressed="true">KST</button><button type="button" id="tz-local" aria-pressed="false">My time</button><span id="tz-name">Korea time (UTC+9)</span></div>
-  <ol class="sched">
-<li data-peek="mic"><time datetime="2027-02-27T08:30:00+09:00">08:30</time><b>Tech check</b><p>Optional. Test your mic, camera and screen sharing.</p><span>Main room</span></li>
-<li data-peek="pass"><time datetime="2027-02-27T09:00:00+09:00">09:00</time><b>Opening</b><p>The rules, and how breakout rooms work.</p><span>Main room</span></li>
-<li class=key data-peek="file"><time datetime="2027-02-27T09:20:00+09:00">09:20</time><b>Case drops</b><p>The case folder opens for everyone, then you can ask questions about it live.</p><span>Main room</span></li>
-<li data-peek="calc"><time datetime="2027-02-27T09:35:00+09:00">09:35</time><b>Build time</b><p>Work in your breakout room or your own call. Stuck? Ask for a mentor through the form.</p><span>Breakout rooms</span></li>
-<li class=key data-peek="bolt"><time datetime="2027-02-27T11:30:00+09:00">11:30</time><b>Curveball</b><p>New information goes to every team. Your final deck has to deal with it.</p><span>All rooms</span></li>
-<li class=key data-peek="clock"><time datetime="2027-02-27T13:30:00+09:00">13:30</time><b>Decks due</b><p>Up to 10 slides and a one-page summary, through the Google Form.</p><span>Google Form</span></li>
-<li data-peek="hot"><time datetime="2027-02-27T14:00:00+09:00">14:00</time><b>Room pitches</b><p>7 minutes to pitch, then 5 minutes of questions from your judge.</p><span>Breakout rooms</span></li>
-<li data-peek="c"><time datetime="2027-02-27T15:50:00+09:00">15:50</time><b>Finalists</b><p>The five room winners are announced.</p><span>Main room</span></li>
-<li class=key data-peek="moon"><time datetime="2027-02-27T16:00:00+09:00">16:00</time><b>The final</b><p>8 minutes to pitch, 6 minutes of questions, and everyone watching.</p><span>Main room</span></li>
-<li data-peek="gift"><time datetime="2027-02-27T17:20:00+09:00">17:20</time><b>Awards</b><p>A short chat with our sponsors while the judges decide, then the winners.</p><span>Main room</span></li>
-<li data-peek="pass"><time datetime="2027-02-27T17:45:00+09:00">17:45</time><b>Finish</b><p>Every participant gets an e-certificate that evening.</p><span></span></li>
-  </ol>
+  <div class="sched"><i class="sun-line" aria-hidden="true"></i><i class="sun" aria-hidden="true"></i><ol>
+<li class="row"><time datetime="2027-02-27T08:30:00+09:00">08:30</time><b>Tech check</b><p>Optional. Test your mic, camera and screen sharing.</p><span>Main room</span></li>
+<li class="row"><time datetime="2027-02-27T09:00:00+09:00">09:00</time><b>Opening</b><p>The rules, and how breakout rooms work.</p><span>Main room</span></li>
+<li class="row key"><time datetime="2027-02-27T09:20:00+09:00">09:20</time><b>Case drops</b><p>The case folder opens for everyone, then you can ask questions about it live.</p><span>Main room</span></li>
+<li class="row"><time datetime="2027-02-27T09:35:00+09:00">09:35</time><b>Build time</b><p>Work in your breakout room or your own call. Stuck? Ask for a mentor through the form.</p><span>Breakout rooms</span></li>
+<li class="row key"><time datetime="2027-02-27T11:30:00+09:00">11:30</time><b>Curveball</b><p>New information goes to every team. Your final deck has to deal with it.</p><span>All rooms</span></li>
+<li class="row key"><time datetime="2027-02-27T13:30:00+09:00">13:30</time><b>Decks due</b><p>Up to 10 slides and a one-page summary, through the Google Form.</p><span>Google Form</span></li>
+<li class="row"><time datetime="2027-02-27T14:00:00+09:00">14:00</time><b>Room pitches</b><p>7 minutes to pitch, then 5 minutes of questions from your judge.</p><span>Breakout rooms</span></li>
+<li class="row"><time datetime="2027-02-27T15:50:00+09:00">15:50</time><b>Finalists</b><p>The five room winners are announced.</p><span>Main room</span></li>
+<li class="row key"><time datetime="2027-02-27T16:00:00+09:00">16:00</time><b>The final</b><p>8 minutes to pitch, 6 minutes of questions, and everyone watching.</p><span>Main room</span></li>
+<li class="row"><time datetime="2027-02-27T17:20:00+09:00">17:20</time><b>Awards</b><p>A short chat with our sponsors while the judges decide, then the winners.</p><span>Main room</span></li>
+<li class="row"><time datetime="2027-02-27T17:45:00+09:00">17:45</time><b>Finish</b><p>Every participant gets an e-certificate that evening.</p><span></span></li>
+  </ol></div>
+</div>
 </section>
 
 <!-- 7. Scoring and rules -->
-<section class="win wrap" id="judging">
-  <div><h2>How you’re<br>scored</h2><p>Judges score the thinking first. Strong evidence and a clear answer count for more than a polished deck.</p></div>
-  <ul class="bars"><li><b>30</b><div style="--w:100;--c:var(--gold)">Economic analysis</div></li>
-<li><b>25</b><div style="--w:86;--c:var(--coral)">Your recommendation</div></li>
-<li><b>15</b><div style="--w:56;--c:var(--teal)">Creativity</div></li>
-<li><b>15</b><div style="--w:56;--c:var(--sky)">Delivery and Q&amp;A</div></li>
-<li><b>15</b><div style="--w:56;--c:var(--lil)">Judge’s call</div></li></ul>
-</section>
-<div class="rules wrap">
+<section id="judging">
+<div class="band wrap" data-room="B"><span class="planet" data-room="B"><img src="assets/planets/b.webp" alt="" width="480" height="480"><canvas data-planet="b" width="1" height="1"></canvas></span><h2>Scoring</h2><dl><div><dt>points</dt><dd>100</dd></div><div><dt>for the thinking</dt><dd>55</dd></div></dl></div>
+<div class="score wrap">
+  <ul class="bars"><li data-room="A"><span>Economic analysis <b>30</b></span><i style="--n:30"></i></li>
+<li data-room="B"><span>Your recommendation <b>25</b></span><i style="--n:25"></i></li>
+<li data-room="C"><span>Creativity <b>15</b></span><i style="--n:15"></i></li>
+<li data-room="D"><span>Delivery and Q&amp;A <b>15</b></span><i style="--n:15"></i></li>
+<li data-room="E"><span>Judge’s call <b>15</b></span><i style="--n:15"></i></li></ul>
+<div class="rules">
   <div><b>−10</b><h3>Points per minute late</h3><p>The deadline is 13:30 sharp. Submit early, then practise your pitch.</p></div>
   <div><b>7 + 5</b><h3>Minutes in your room</h3><p>7 to pitch, 5 for questions.</p></div>
   <div><b>8 + 6</b><h3>Minutes in the final</h3><p>8 to pitch, 6 for questions.</p></div>
   <div><b>AI allowed</b><h3>If you say how you used it</h3><p>Only while you’re building, never in the pitch or Q&amp;A. <a href="ai-policy.html">Read the AI policy</a></p></div>
 </div>
+</div>
+</section>
 
 <!-- 8. Judges -->
-<section class="judges wrap" id="judges">
-  <div class="head"><h2>The judges</h2><p>Real economics professors, and more names coming.</p></div>
-  <h3>In your room</h3><div class="jl"><article class="j"><div style=--c:var(--sky)><img src="assets/judge-ian-lee.jpg" alt=""></div><b>Prof. Eun-Seok (Ian) Lee</b><span>Assistant Professor of Economics</span><span>George Mason University Korea</span></article><article class="j"><div style=--c:var(--coral)>NZ</div><b>Prof. Ning Zhang <span lang="ko" style="display:inline">(장녕)</span></b><span>Associate Professor of Economics</span><span>Yonsei University</span></article><article class="j"><div style=--c:var(--lil)>SP</div><b>Prof. Sung Y. Park <span lang="ko" style="display:inline">(박성용)</span></b><span>Professor of Economics</span><span>Chung-Ang University</span></article><article class="j"><div style=--c:var(--teal)>GP</div><b>Prof. Geunyong Park <span lang="ko" style="display:inline">(박근용)</span></b><span>Assistant Professor of Economics</span><span>Sungkyunkwan University</span></article><article class="j"><div class=soon>?</div><b>More judges</b><span>To be announced</span><span></span></article></div>
-  <h3>In the final</h3><div class="jl"><article class="j"><div style=--c:var(--gold)>DI</div><b>Prof. Doruk İriş</b><span>Professor of Economics</span><span>Sogang University</span></article><article class="j"><div style=--c:var(--teal)>CC</div><b>CCIR representative</b><span>Final judge</span><span>Cambridge Centre for International Research</span></article><article class="j"><div class=soon>?</div><b>More judges</b><span>To be announced</span><span></span></article></div>
+<section id="judges">
+<div class="band wrap" data-room="C"><span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1"></canvas></span><h2>Judges</h2><dl><div><dt>professors in the rooms</dt><dd>4</dd></div><div><dt>in the final so far</dt><dd>2</dd></div></dl></div>
+<div class="judges wrap"><div class="jl"><article class="jc" data-room="A"><img class="ph" src="assets/judge-ian-lee.jpg" alt=""><h4>Prof. Eun-Seok (Ian) Lee</h4><p>Assistant Professor of Economics<br>George Mason University Korea</p></article><article class="jc" data-room="B"><span class="planet" data-room="B"><img src="assets/planets/b.webp" alt="" width="480" height="480"><canvas data-planet="b" width="1" height="1"></canvas></span><h4>Prof. Ning Zhang <span lang="ko" class="ko">(장녕)</span></h4><p>Associate Professor of Economics<br>Yonsei University</p></article><article class="jc" data-room="C"><span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1"></canvas></span><h4>Prof. Sung Y. Park <span lang="ko" class="ko">(박성용)</span></h4><p>Professor of Economics<br>Chung-Ang University</p></article><article class="jc" data-room="D"><span class="planet" data-room="D"><img src="assets/planets/d.webp" alt="" width="480" height="480"><canvas data-planet="d" width="1" height="1"></canvas></span><h4>Prof. Geunyong Park <span lang="ko" class="ko">(박근용)</span></h4><p>Assistant Professor of Economics<br>Sungkyunkwan University</p></article><article class="jc" data-room="E"><span class="planet" data-room="E"><img src="assets/planets/e.webp" alt="" width="480" height="480"><canvas data-planet="e" width="1" height="1"></canvas></span><h4>More judges</h4><p>To be announced<br></p></article></div><article class="jf" data-room="final"><span class="planet" data-room="final"><img src="assets/planets/moon.webp" alt="" width="480" height="480"><canvas data-planet="moon" width="1" height="1"></canvas></span><h3>The final</h3><ul><li><h4>Prof. Doruk İriş</h4><p>Professor of Economics<br>Sogang University</p></li><li><h4>CCIR representative</h4><p>Final judge<br>Cambridge Centre for International Research</p></li><li><h4>More judges</h4><p>To be announced<br></p></li></ul></article></div>
 </section>
 
 <!-- 9. Awards -->
-<section class="prizes" id="awards">
-  <div class="head"><h2>Six awards</h2><p>Winners take home online gift cards, and every participant gets an e-certificate that evening.</p></div>
+<section id="awards">
+<div class="band wrap" data-room="E"><span class="planet" data-room="E"><img src="assets/planets/e.webp" alt="" width="480" height="480"><canvas data-planet="e" width="1" height="1"></canvas></span><h2>Awards</h2><p>Winners take home online gift cards, and every participant gets an e-certificate that evening.</p></div>
+<div class="prizes wrap">
   <ul class="pods"><li><img src="assets/badges/badge-1st-place.svg" alt="" width="300" height="300" loading="lazy"><div><b>1st place</b><span>Top team in the final.</span></div></li>
 <li><img src="assets/badges/badge-2nd-place.svg" alt="" width="300" height="300" loading="lazy"><div><b>2nd place</b><span>Second in the final.</span></div></li>
 <li><img src="assets/badges/badge-3rd-place.svg" alt="" width="300" height="300" loading="lazy"><div><b>3rd place</b><span>Third in the final.</span></div></li>
 <li><img src="assets/badges/badge-best-economic-analysis.svg" alt="" width="300" height="300" loading="lazy"><div><b>Best Economic Analysis</b><span>The sharpest use of evidence and theory.</span></div></li>
 <li><img src="assets/badges/badge-most-creative-solution.svg" alt="" width="300" height="300" loading="lazy"><div><b>Most Creative Solution</b><span>The idea nobody else thought of.</span></div></li>
 <li><img src="assets/badges/badge-best-speaker.svg" alt="" width="300" height="300" loading="lazy"><div><b>Best Speaker</b><span>The one award for a single person: the strongest presenter of the day.</span></div></li></ul>
+</div>
 </section>
 
 <!-- 10. Guides, sponsor, questions -->
-<section class="guides wrap" id="guides">
-  <div class="head"><h2>Guides</h2></div>
+<div class="more">
+<section id="guides">
+<div class="band wrap" data-room="final"><span class="planet" data-room="final"><img src="assets/planets/moon.webp" alt="" width="480" height="480"><canvas data-planet="moon" width="1" height="1"></canvas></span><h2>Guides</h2></div>
+<div class="guides wrap">
   <ul>
-    <li><a data-peek="a" href="participant.html"><b>Participant kit</b><span>How the day works, what to submit, how you’re judged and a tech checklist.</span></a></li>
-    <li><a data-peek="c" href="judge.html"><b>Judge kit</b><span>For judges: the schedule, the scoring and how to run a fair Q&amp;A.</span></a></li>
-    <li><a data-peek="e" href="ai-policy.html"><b>AI policy</b><span>What’s allowed, the AI Use Statement slide and the penalties.</span></a></li>
+    <li><a href="participant.html"><b>Participant kit</b><span>How the day works, what to submit, how you’re judged and a tech checklist.</span></a></li>
+    <li><a href="judge.html"><b>Judge kit</b><span>For judges: the schedule, the scoring and how to run a fair Q&amp;A.</span></a></li>
+    <li><a href="ai-policy.html"><b>AI policy</b><span>What’s allowed, the AI Use Statement slide and the penalties.</span></a></li>
   </ul>
+</div>
 </section>
 <section class="spon wrap" id="sponsors">
   <h2>Sponsor</h2>
   <a class="logo" href="https://trythinkfirst.com" target="_blank" rel="noopener"><img src="assets/sponsors/thinkfirst-noodle.png" alt="ThinkFirst: Noodle" loading="lazy"></a>
-  <div><h3>ThinkFirst: Noodle</h3><p>ThinkFirst is a Mac app with a friendly dog named Noodle. Whenever you open an AI tool like ChatGPT or Claude, Noodle steps in and asks you to write your own attempt first. After the AI answers, you see what you got right, what you missed and what only you thought of. The school edition gives teachers a simple dashboard that shows whether students tried first, without ever sharing what they typed.</p><div class="act"><a class="btn btn-ink" href="https://trythinkfirst.com" target="_blank" rel="noopener">Visit ThinkFirst</a><a class="btn btn-line" href="mailto:yskim29@kis.ac?subject=Sponsoring%20BIIEC%202027">Become a sponsor</a></div></div>
+  <div><h3>ThinkFirst: Noodle</h3><p>ThinkFirst is a Mac app with a friendly dog named Noodle. Whenever you open an AI tool like ChatGPT or Claude, Noodle steps in and asks you to write your own attempt first. After the AI answers, you see what you got right, what you missed and what only you thought of. The school edition gives teachers a simple dashboard that shows whether students tried first, without ever sharing what they typed.</p><div class="act"><a class="btn btn-gold" href="https://trythinkfirst.com" target="_blank" rel="noopener">Visit ThinkFirst</a><a class="btn btn-line" href="mailto:yskim29@kis.ac?subject=Sponsoring%20BIIEC%202027">Become a sponsor</a></div></div>
 </section>
 <section class="faq wrap" id="faq">
-  <aside><h2>Questions?</h2><p>Ask the organising team<br><a href="mailto:yskim29@kis.ac"><b>yskim29@kis.ac</b></a></p><button class="btn btn-ink" type="button" id="copy">Copy email</button></aside>
+  <aside><h2>Questions?</h2><p>Ask the organising team<br><a href="mailto:yskim29@kis.ac"><b>yskim29@kis.ac</b></a></p><button class="btn btn-gold" type="button" id="copy">Copy email</button></aside>
   <div><details><summary>When does registration close?</summary><p>Friday, February 19, at 23:59 KST, the night before the theme goes out. The theme is emailed only to registered teams, so register before then.</p></details>
 <details><summary>When do we find out our room and pitch time?</summary><p>We email every team its preliminary room and pitch slot on Friday, February 26, the day before the competition.</p></details>
 <details><summary>Do we need to know the case in advance?</summary><p>No. The case is revealed at 9:20 KST on the day. You get a one-paragraph theme on Saturday, February 20 so you can read around the topic.</p></details>
@@ -208,32 +201,21 @@
 <details><summary>Our school wasn't invited. Can we still enter?</summary><p>Yes. Any student in grades 7–12 can enter, wherever their school is. Fill in the registration form by February 19.</p></details>
 <details><summary>Is there a limit on teams?</summary><p>Yes, there are 35 places, given in the order teams register. After that, teams join a waitlist and we email them if a place opens up.</p></details></div>
 </section>
+</div>
 
 <!-- 11. Register -->
-<section class="reg" id="register">
+<section class="reg gold" id="register">
   <div class="reg-copy">
     <h2>35 places.<br>Take one.</h2>
     <p>Registration closes Friday, February 19 at 23:59 KST. It’s first come, first served, then there’s a waitlist.</p>
-    <a class="btn btn-ink" href="https://forms.gle/46VKJPVf8BfEftv26" target="_blank" rel="noopener">Open the registration form</a>
+    <a class="btn btn-navy" href="https://forms.gle/46VKJPVf8BfEftv26" target="_blank" rel="noopener">Open the registration form</a>
     <ol><li><b>Form your team</b><span>One to three students from the same school.</span></li><li><b>Register</b><span>Everyone’s name, grade and email, by Feb 19.</span></li><li><b>Get the theme</b><span>By email on Saturday, February 20.</span></li><li><b>Join on Zoom</b><span>By 9:00 KST on Saturday, February 27.</span></li></ol>
   </div>
-  <div class="reg-art" aria-hidden="true"><img src="assets/planets/a.webp" data-r="0" style="left:17%;top:15%;width:30%;rotate:0deg" alt="" loading="lazy">
-<img src="assets/planets/c.webp" data-r="0" style="left:49%;top:13%;width:22%;rotate:0deg" alt="" loading="lazy">
-<img src="assets/planets/e.webp" data-r="0" style="left:82%;top:17%;width:33%;rotate:0deg" alt="" loading="lazy">
-<img src="assets/mz/st/file.webp" data-r="-5" style="left:18%;top:46%;width:31%;rotate:0deg" alt="" loading="lazy">
-<img src="assets/mz/st/curve.webp" data-r="4" style="left:50%;top:40%;width:27%;rotate:0deg" alt="" loading="lazy">
-<img src="assets/mz/st/up.webp" data-r="5" style="left:81%;top:47%;width:26%;rotate:0deg" alt="" loading="lazy">
-<img src="assets/mz/st/coin.webp" data-r="-6" style="left:45%;top:65%;width:20%;rotate:0deg" alt="" loading="lazy">
-<img src="assets/mz/st/deck.webp" data-r="4" style="left:17%;top:76%;width:29%;rotate:0deg" alt="" loading="lazy">
-<img src="assets/mz/st/clock.webp" data-r="8" style="left:71%;top:73%;width:18%;rotate:0deg" alt="" loading="lazy">
-<img src="assets/mz/st/mic.webp" data-r="0" style="left:90%;top:76%;width:17%;rotate:0deg" alt="" loading="lazy">
-<img src="assets/mz/st/hot.webp" data-r="-4" style="left:45%;top:89%;width:26%;rotate:0deg" alt="" loading="lazy">
-<img src="assets/mz/st/gift.webp" data-r="-5" style="left:89%;top:95%;width:22%;rotate:0deg" alt="" loading="lazy">
-<img src="assets/mz/st/bolt.webp" data-r="-8" style="left:33%;top:61%;width:11%;rotate:0deg" alt="" loading="lazy"></div>
+  <div class="places" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </section>
 </main>
 <footer class="ft">
-  <div class="ft-logo" aria-hidden="true">BIIEC</div>
+  <img class="big" src="assets/biiec-logo.svg" alt="BERA International Invitational Economics Competition" loading="lazy">
   <div class="ft-in">
     <img src="assets/bera-logo.svg" alt="BERA" loading="lazy">
     <p><b>BIIEC 2027</b><br>Hosted online by KISJ’s BERA,<br>co-hosted with SJA’s Venture Executive Society</p>
@@ -241,7 +223,6 @@
     <p>All times KST (UTC+9)<br>Contact: <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a></p>
   </div>
 </footer>
-<div class="peek" aria-hidden="true"><img alt="" src="assets/mz/st/curve.webp"></div>
 <script src="assets/mz/gsap.min.js"></script>
 <script src="assets/mz/ScrollTrigger.min.js"></script>
 <script src="assets/mz/mz.js"></script>
