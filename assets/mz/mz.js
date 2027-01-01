@@ -38,12 +38,6 @@
   count();
   $('#copy').addEventListener('click', e => navigator.clipboard.writeText('yskim29@kis.ac').then(() => { e.target.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy email'; }, 1800); }, () => {}));
 
-  /* ---------- The four-hour line. Each pair is [share of the time from 9:20 to 13:30, height] ---------- */
-  const KEY = [[0, .1], [.06, .13], [.2, .3], [.28, .27], [.4, .5], [.46, .52], [.515, .64], [.535, .5], [.56, .2], [.6, .13], [.67, .22], [.74, .4], [.79, .43], [.88, .68], [.93, .74], [1, .93]];
-  const high = t => { const i = Math.max(1, KEY.findIndex(k => k[0] >= t)), a = KEY[i - 1], b = KEY[i]; return lerp(a[1], b[1], ease((t - a[0]) / (b[0] - a[0]))) + Math.sin(t * 90) * .008 + Math.sin(t * 211) * .005; };
-  const pts = Array.from({ length: 321 }, (_, i) => [i / 320, high(i / 320)]), line = pts.map(([x, y]) => (x * 1000).toFixed(1) + ' ' + ((1 - y) * 500).toFixed(1)).join('L');
-  $('.chart .ln').setAttribute('d', 'M' + line); $('.chart .ar').setAttribute('d', 'M0 500L' + line + 'L1000 500Z');
-
   /* ---------- Team pass ---------- */
   const card = $('#card'), ca = $('.ca'), cb = $('.cb'), team = $('#team'), school = $('#school'), msg = $('.msg'), GOLD = '#F2B93B';
   const world = () => $('.pick input:checked');
@@ -114,13 +108,33 @@
   ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onToggle: s => { hero = s.isActive || scrollY < 10; } });
   pinned('.hero', p => { S.o = p; hc.style.opacity = 1 - span(p, .25, .6); hc.style.transform = `translateX(${-p * 14}vw) scale(${1 - p * .1})`; hc.style.visibility = p > .6 ? 'hidden' : ''; veil.style.transform = `scale(${ease(span(p, .42, .86)) * 1.02})`; under('.four', p, .78); });
 
-  /* ---------- 2. Four hours: the line climbs, the curveball hits, you recover ---------- */
-  const four = $('.four .pin'), clip = $('#draw rect'), dot = $('.head-dot'), now = $('.now'), fs = $$('.four .steps li'), tk = $$('.ticks span'), chart = $('.chart'); let hit = false;
+  /* ---------- 2. Four hours: the case opens, slides get built, the curveball knocks out four, they're redone and sent ---------- */
+  const four = $('.four .pin'), now = $('.now'), fs = $$('.four .steps li'), deck = $('.deck'), slides = $$('.sl'), cs = $('.case'), cur = $$('.cur'), rock = $('.rock'), sent = $('.sent'); let hit = false;
+  const HIT = .53, STOPS = [[0, 560], [.1, 575], [.5, 690], [.57, 692], [.86, 804], [.94, 810], [1, 810]]; // [scroll, minutes after midnight]
+  const first = i => i < 8 ? .13 + i * .044 : .74 + (i - 8) * .03, redo = i => .61 + (i - 4) * .032, LOST = i => i > 3 && i < 8;
+  const mid = e => [e.offsetLeft + e.offsetWidth / 2, e.offsetTop + e.offsetHeight / 2];
+  const JOBS = [0, 1, 2].map(c => slides.flatMap((e, i) => LOST(i) ? [[first(i), i], [redo(i), i]] : [[first(i), i]]).sort((a, b) => a[0] - b[0]).filter((x, k) => k % 3 === c)); // which slide each teammate works on, and when
   pinned('.four', p => {
-    const t = span(p, .02, .86), w = chart.clientWidth, h = chart.clientHeight, min = Math.round(560 + 250 * t); clip.setAttribute('width', t * 1000);
-    dot.style.transform = `translate(${Math.min(w - 20, t * w)}px,${(1 - high(t)) * h}px)`; now.textContent = Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0');
-    on(fs, t < .06 ? 0 : t < .52 ? 1 : t < .985 ? 2 : 3); tk.forEach((e, i) => e.classList.toggle('on', t >= [small() ? .25 : .12, .68, .985][i]));
-    const h2 = t >= .52; if (h2 && !hit && p < .8) { gsap.fromTo('.hit', { opacity: .85 }, { opacity: 0, duration: .45 }); gsap.fromTo(four, { x: -14 }, { x: 0, duration: .6, ease: 'elastic.out(1.4,.18)', clearProps: 'transform' }); } hit = h2;
+    const k = Math.max(1, STOPS.findIndex(s => s[0] >= p)), A = STOPS[k - 1], Z = STOPS[k], min = Math.round(lerp(A[1], Z[1], span(p, A[0], Z[0]))), W = deck.clientWidth, H = deck.clientHeight;
+    now.textContent = Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0'); on(fs, p < .1 ? 0 : p < .5 ? 1 : p < .6 ? 2 : p < .88 ? 3 : 4);
+    const open = ease(span(p, .035, .12)), pile = ease(span(p, .88, .95));
+    cs.style.transform = `perspective(900px) translateY(${open * -30}%) rotateX(${open * 70}deg) scale(${1 - open * .3})`; cs.style.opacity = 1 - span(p, .06, .11);
+    slides.forEach((e, i) => {
+      const [x, y] = mid(e), q = Math.max(1 - open, pile), v = e.firstElementChild, lost = LOST(i), fell = lost && p >= HIT, back = fell && p >= redo(i) - .008, r = fell ? span(p, redo(i), redo(i) + .045) : span(p, first(i), first(i) + .05), tilt = ((i * 37) % 11 - 5) * 1.3;
+      e.classList.toggle('re', back); e.style.transform = `translate(${(W / 2 - x) * q}px,${(H / 2 - y) * q}px) rotate(${tilt * q * (pile && !i ? 0 : 1)}deg) scale(${1 + q * (small() ? 1.1 : .9)})`; e.style.zIndex = q > .5 ? 12 - i : '';
+      const f = fell && !back ? span(p, HIT, HIT + .065 + (i % 4) * .008) : 0; // thrown down and out
+      v.style.transform = f ? `translate(${(i - 5.5) * f * 46}%,${f * f * 420 - Math.sin(f * Math.PI) * 50}%) rotate(${(i % 2 ? 1 : -1) * f * (70 + i * 9)}deg)` : ''; v.style.opacity = f > .8 ? 1 - span(f, .8, 1) : (fell && !back) || r > 0 ? 1 : 0;
+      v.style.clipPath = f || r >= 1 ? 'none' : `inset(0 ${(1 - r) * 100}% 0 0)`;
+    });
+    const busy = span(p, .11, .14) * (1 - span(p, .5, .53)) + span(p, .58, .61) * (1 - span(p, .86, .88));
+    cur.forEach((e, c) => {
+      const J = JOBS[c]; let n = J.findIndex(x => x[0] > p); if (n < 0) n = J.length; const to = J[Math.min(n, J.length - 1)], from = J[Math.max(0, n - 1)], g = n < J.length && n > 0 ? ease(span(p, from[0] + .05, to[0])) : 1, a = mid(slides[from[1]]), b = mid(slides[to[1]]), w = slides[0].offsetWidth, d = span(p, from[0], from[0] + .05);
+      e.style.opacity = busy; e.style.transform = `translate(${Math.min(W - 76, lerp(a[0], b[0], g) + w * (.5 * d * (1 - g) - .25))}px,${lerp(a[1], b[1], g) + Math.sin(p * 160 + c * 2) * 7}px)`;
+    });
+    const f = span(p, .485, HIT), out = span(p, HIT, HIT + .06), R = rock.offsetWidth, far = (1 - f) * innerWidth * .75; rock.style.opacity = f > 0 && out < 1 ? 1 : 0;
+    rock.style.transform = `translate(${-R / 2 + far - out * W * .3}px,${-R / 2 - far * .62 + out * innerHeight * 1.1}px) scale(${1 + out * .35})`;
+    sent.style.opacity = span(p, .945, .965); sent.style.transform = `rotate(-4deg) scale(${1 + .6 * (1 - span(p, .945, .97))})`;
+    const h2 = p >= HIT; if (h2 && !hit && p < .8) { gsap.fromTo('.hit', { opacity: .85 }, { opacity: 0, duration: .45 }); gsap.fromTo(four, { x: -14 }, { x: 0, duration: .6, ease: 'elastic.out(1.4,.18)', clearProps: 'transform' }); } hit = h2;
   }, .3);
 
   /* ---------- 4. 35 teams circle five rooms; one from each goes to the final ---------- */
