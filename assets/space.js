@@ -172,7 +172,7 @@ void main() {
         const [tilt, air] = LOOK[name];
         gl.viewport(0, canvas.height - size, size, size);
         gl.bindTexture(gl.TEXTURE_2D, maps[name]);
-        gl.uniform1f(loc.tilt, tilt); gl.uniform1f(loc.turn, -.13 * time / 1000); gl.uniform1f(loc.px, 2 / size);
+        gl.uniform1f(loc.tilt, tilt); gl.uniform1f(loc.turn, -.13 * time / 1000 - (window.planetSpin || 0) - (el.spin || 0)); gl.uniform1f(loc.px, 2 / size);
         gl.uniform3f(loc.air, ...[1, 3, 5].map(i => (parseInt(air.slice(i, i + 2), 16) / 255) ** 2.2));
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         const c = el.getContext('2d'); c.clearRect(0, 0, size, size); c.drawImage(canvas, 0, 0, size, size, 0, 0, size, size);
