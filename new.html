@@ -77,6 +77,10 @@
     <p>You don’t need an invitation. Enter alone or with up to two people from your school, even if you live in different cities.</p>
     <p>You’ll need the Zoom desktop app with a camera and mic, a Google account, something to make slides and work with data, and internet that lasts until 17:45 KST.</p>
   </div>
+  <div class="zones">
+    <h3>When we start</h3>
+    <ul><li data-tz="Asia/Seoul"><span>Korea</span><b>09:00</b><small>Sat</small></li><li data-tz="Asia/Singapore"><span>Singapore</span><b>08:00</b><small>Sat</small></li><li data-tz="Asia/Dubai"><span>Dubai</span><b>04:00</b><small>Sat</small></li><li data-tz="Europe/London"><span>London</span><b>00:00</b><small>Sat</small></li><li data-tz="America/New_York"><span>New York</span><b>19:00</b><small>Fri</small></li><li data-tz="" class="you" hidden><span>Where you are</span><b>09:00</b><small>Sat</small></li></ul>
+  </div>
 </section>
 
 <!-- 4. Rooms to final -->
@@ -96,7 +100,8 @@
 </section>
 
 <!-- 5. Team pass -->
-<section class="make" id="pass">
+<div class="tear long" id="pass" style="--len:215vh">
+<section class="make">
   <div>
     <h2>Get your<br>team pass</h2>
     <p>Add your names, pick a planet and save it for your story. It’s made on your device, so nothing gets sent to us, and it doesn’t register you.</p>
@@ -106,12 +111,13 @@
     <button class="btn btn-gold" type="button" id="save">Save the picture</button>
     <p class="msg" role="status"></p>
   </div>
-  <div class="stagep"><div class="card" id="card"><canvas role="img" aria-label="Your BIIEC team pass"></canvas></div></div>
+  <div class="stagep"><div class="card" id="card"><canvas class="ca" role="img" aria-label="Your BIIEC team pass"></canvas><canvas class="cb" aria-hidden="true"></canvas></div></div>
 </section>
+</div>
 
 <!-- 6. The day -->
 <section id="schedule">
-<div class="band wrap" data-room="D"><span class="planet" data-room="D"><img src="assets/planets/d.webp" alt="" width="480" height="480"><canvas data-planet="d" width="1" height="1"></canvas></span><h2>Schedule</h2><dl><div><dt>start to finish</dt><dd>8h 45m</dd></div><div><dt>to build</dt><dd>3h 55m</dd></div></dl></div>
+<div class="band wrap" data-room="D"><span class="planet" data-room="D"><img src="assets/planets/d.webp" alt="" width="480" height="480"><canvas data-planet="d" width="1" height="1"></canvas></span><img class="mn" src="assets/planets/moon.webp" alt="" width="120" height="120"><h2>Schedule</h2><dl><div><dt>start to finish</dt><dd>8h 45m</dd></div><div><dt>to build</dt><dd>3h 55m</dd></div></dl></div>
 <div class="day wrap">
   <p class="cd" aria-hidden="true">Case drops in <b>--d</b><b>--h</b><b>--m</b><b>--s</b></p>
   <div class="tz">Show times in <button type="button" id="tz-kst" aria-pressed="true">KST</button><button type="button" id="tz-local" aria-pressed="false">My time</button><span id="tz-name">Korea time (UTC+9)</span></div>
@@ -133,7 +139,7 @@
 
 <!-- 7. Scoring and rules -->
 <section id="judging">
-<div class="band wrap" data-room="B"><span class="planet" data-room="B"><img src="assets/planets/b.webp" alt="" width="480" height="480"><canvas data-planet="b" width="1" height="1"></canvas></span><h2>Scoring</h2><dl><div><dt>points</dt><dd>100</dd></div><div><dt>for the thinking</dt><dd>55</dd></div></dl></div>
+<div class="band wrap" data-room="B"><span class="planet" data-room="B"><img src="assets/planets/b.webp" alt="" width="480" height="480"><canvas data-planet="b" width="1" height="1"></canvas></span><img class="mn" src="assets/planets/a.webp" alt="" width="120" height="120"><h2>Scoring</h2><dl><div><dt>points</dt><dd>100</dd></div><div><dt>for the thinking</dt><dd>55</dd></div></dl></div>
 <div class="score wrap">
   <ul class="bars"><li data-room="A"><span>Economic analysis <b>30</b></span><i style="--n:30"></i></li>
 <li data-room="B"><span>Your recommendation <b>25</b></span><i style="--n:25"></i></li>
@@ -151,27 +157,27 @@
 
 <!-- 8. Judges -->
 <section id="judges">
-<div class="band wrap" data-room="C"><span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1"></canvas></span><h2>Judges</h2><dl><div><dt>professors in the rooms</dt><dd>4</dd></div><div><dt>in the final so far</dt><dd>2</dd></div></dl></div>
+<div class="band wrap" data-room="C"><span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1"></canvas></span><img class="mn" src="assets/planets/b.webp" alt="" width="120" height="120"><h2>Judges</h2><dl><div><dt>professors in the rooms</dt><dd>4</dd></div><div><dt>in the final so far</dt><dd>2</dd></div></dl></div>
 <div class="judges wrap"><div class="jl"><article class="jc" data-room="A"><img class="ph" src="assets/judge-ian-lee.jpg" alt=""><h4>Prof. Eun-Seok (Ian) Lee</h4><p>Assistant Professor of Economics<br>George Mason University Korea</p></article><article class="jc" data-room="B"><span class="planet" data-room="B"><img src="assets/planets/b.webp" alt="" width="480" height="480"><canvas data-planet="b" width="1" height="1"></canvas></span><h4>Prof. Ning Zhang <span lang="ko" class="ko">(장녕)</span></h4><p>Associate Professor of Economics<br>Yonsei University</p></article><article class="jc" data-room="C"><span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1"></canvas></span><h4>Prof. Sung Y. Park <span lang="ko" class="ko">(박성용)</span></h4><p>Professor of Economics<br>Chung-Ang University</p></article><article class="jc" data-room="D"><span class="planet" data-room="D"><img src="assets/planets/d.webp" alt="" width="480" height="480"><canvas data-planet="d" width="1" height="1"></canvas></span><h4>Prof. Geunyong Park <span lang="ko" class="ko">(박근용)</span></h4><p>Assistant Professor of Economics<br>Sungkyunkwan University</p></article><article class="jc" data-room="E"><span class="planet" data-room="E"><img src="assets/planets/e.webp" alt="" width="480" height="480"><canvas data-planet="e" width="1" height="1"></canvas></span><h4>More judges</h4><p>To be announced<br></p></article></div><article class="jf" data-room="final"><span class="planet" data-room="final"><img src="assets/planets/moon.webp" alt="" width="480" height="480"><canvas data-planet="moon" width="1" height="1"></canvas></span><h3>The final</h3><ul><li><h4>Prof. Doruk İriş</h4><p>Professor of Economics<br>Sogang University</p></li><li><h4>CCIR representative</h4><p>Final judge<br>Cambridge Centre for International Research</p></li><li><h4>More judges</h4><p>To be announced<br></p></li></ul></article></div>
 </section>
 
 <!-- 9. Awards -->
 <section id="awards">
-<div class="band wrap" data-room="E"><span class="planet" data-room="E"><img src="assets/planets/e.webp" alt="" width="480" height="480"><canvas data-planet="e" width="1" height="1"></canvas></span><h2>Awards</h2><p>Winners take home online gift cards, and every participant gets an e-certificate that evening.</p></div>
-<div class="prizes wrap">
-  <ul class="pods"><li><img src="assets/badges/badge-1st-place.svg" alt="" width="300" height="300" loading="lazy"><div><b>1st place</b><span>Top team in the final.</span></div></li>
-<li><img src="assets/badges/badge-2nd-place.svg" alt="" width="300" height="300" loading="lazy"><div><b>2nd place</b><span>Second in the final.</span></div></li>
-<li><img src="assets/badges/badge-3rd-place.svg" alt="" width="300" height="300" loading="lazy"><div><b>3rd place</b><span>Third in the final.</span></div></li>
-<li><img src="assets/badges/badge-best-economic-analysis.svg" alt="" width="300" height="300" loading="lazy"><div><b>Best Economic Analysis</b><span>The sharpest use of evidence and theory.</span></div></li>
-<li><img src="assets/badges/badge-most-creative-solution.svg" alt="" width="300" height="300" loading="lazy"><div><b>Most Creative Solution</b><span>The idea nobody else thought of.</span></div></li>
-<li><img src="assets/badges/badge-best-speaker.svg" alt="" width="300" height="300" loading="lazy"><div><b>Best Speaker</b><span>The one award for a single person: the strongest presenter of the day.</span></div></li></ul>
+<div class="show long" style="--len:300vh">
+  <div class="pin">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="show-copy"><h2>Awards</h2><p>Winners take home online gift cards, and every participant gets an e-certificate that evening.</p></div>
+    <ul class="podium"><li class="p1" data-room="A"><span class="planet" data-room="A"><img src="assets/planets/a.webp" alt="" width="480" height="480"><canvas data-planet="a" width="1" height="1"></canvas></span><img class="medal" src="assets/badges/badge-1st-place.svg" alt="1st place: Top team in the final." width="300" height="300"></li><li class="p2" data-room="final"><span class="planet" data-room="final"><img src="assets/planets/moon.webp" alt="" width="480" height="480"><canvas data-planet="moon" width="1" height="1"></canvas></span><img class="medal" src="assets/badges/badge-2nd-place.svg" alt="2nd place: Second in the final." width="300" height="300"></li><li class="p3" data-room="B"><span class="planet" data-room="B"><img src="assets/planets/b.webp" alt="" width="480" height="480"><canvas data-planet="b" width="1" height="1"></canvas></span><img class="medal" src="assets/badges/badge-3rd-place.svg" alt="3rd place: Third in the final." width="300" height="300"></li></ul>
+    <canvas class="conf" aria-hidden="true"></canvas>
+  </div>
 </div>
+<ul class="stars wrap"><li data-room="C"><span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1"></canvas></span><img class="medal" src="assets/badges/badge-best-economic-analysis.svg" alt="" width="300" height="300"><h3>Best Economic Analysis</h3><p>The sharpest use of evidence and theory.</p></li><li data-room="D"><span class="planet" data-room="D"><img src="assets/planets/d.webp" alt="" width="480" height="480"><canvas data-planet="d" width="1" height="1"></canvas></span><img class="medal" src="assets/badges/badge-most-creative-solution.svg" alt="" width="300" height="300"><h3>Most Creative Solution</h3><p>The idea nobody else thought of.</p></li><li data-room="E"><span class="planet" data-room="E"><img src="assets/planets/e.webp" alt="" width="480" height="480"><canvas data-planet="e" width="1" height="1"></canvas></span><img class="medal" src="assets/badges/badge-best-speaker.svg" alt="" width="300" height="300"><h3>Best Speaker</h3><p>The one award for a single person: the strongest presenter of the day.</p></li></ul>
 </section>
 
 <!-- 10. Guides, sponsor, questions -->
 <div class="more">
 <section id="guides">
-<div class="band wrap" data-room="final"><span class="planet" data-room="final"><img src="assets/planets/moon.webp" alt="" width="480" height="480"><canvas data-planet="moon" width="1" height="1"></canvas></span><h2>Guides</h2></div>
+<div class="band wrap" data-room="final"><span class="planet" data-room="final"><img src="assets/planets/moon.webp" alt="" width="480" height="480"><canvas data-planet="moon" width="1" height="1"></canvas></span><img class="mn" src="assets/planets/d.webp" alt="" width="120" height="120"><h2>Guides</h2></div>
 <div class="guides wrap">
   <ul>
     <li><a href="participant.html"><b>Participant kit</b><span>How the day works, what to submit, how you’re judged and a tech checklist.</span></a></li>
@@ -203,6 +209,11 @@
 </section>
 </div>
 
+<!-- Lift-off: the exhaust fills the screen and becomes the register section -->
+<div class="launch long" aria-hidden="true" style="--len:300vh">
+  <div class="pin"><b class="num">3</b><canvas class="smoke"></canvas><div class="rocket"><i class="flame"></i><svg viewBox="0 0 200 520" aria-hidden="true"><path d="M52 330 8 424v62l46-34zM148 330l44 94v62l-46-34z" fill="#F2B93B"/><path d="M148 330l44 94v62l-46-34z" fill="#C8902A"/><path d="M70 452h60l10 38H60z" fill="#2A3552"/><path d="M100 6C58 58 42 132 42 214v196c0 26 10 44 20 50h76c10-6 20-24 20-50V214C158 132 142 58 100 6z" fill="#fff"/><path d="M100 6c42 52 58 126 58 208v196c0 26-10 44-20 50h-26c14-60 18-150 16-246-2-90-12-160-28-208z" fill="#C4CDE2"/><path d="M100 6C76 36 60 74 51 118h98C140 74 124 36 100 6z" fill="#F2B93B"/><path d="M100 6c24 30 40 68 49 112h-27C119 76 112 38 100 6z" fill="#C8902A"/><circle cx="100" cy="176" r="30" fill="#0E1730"/><circle cx="100" cy="176" r="21" fill="#7FB6FF"/><path d="M84 190a21 21 0 0 1 21-34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g font-family="Montserrat,sans-serif" font-weight="900" font-size="42" text-anchor="middle" fill="#060B18"><text x="100" y="262">B</text><text x="100" y="301">I</text><text x="100" y="340">I</text><text x="100" y="379">E</text><text x="100" y="418">C</text></g><path d="M92 430h16v62l-8 12-8-12z" fill="#F2B93B"/></svg></div></div>
+</div>
+
 <!-- 11. Register -->
 <section class="reg gold" id="register">
   <div class="reg-copy">
@@ -211,16 +222,19 @@
     <a class="btn btn-navy" href="https://forms.gle/46VKJPVf8BfEftv26" target="_blank" rel="noopener">Open the registration form</a>
     <ol><li><b>Form your team</b><span>One to three students from the same school.</span></li><li><b>Register</b><span>Everyone’s name, grade and email, by Feb 19.</span></li><li><b>Get the theme</b><span>By email on Saturday, February 20.</span></li><li><b>Join on Zoom</b><span>By 9:00 KST on Saturday, February 27.</span></li></ol>
   </div>
-  <div class="places" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="places" aria-hidden="true"><i><img src="assets/planets/a.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/b.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/c.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/e.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/d.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/a.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/b.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/e.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/d.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/a.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/b.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/c.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/e.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/d.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/b.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/c.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/e.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/d.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/a.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/b.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/c.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/d.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/a.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/b.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/c.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/e.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/d.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/a.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/c.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/e.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/d.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/a.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/b.webp" alt="" width="96" height="96" loading="lazy"></i><i><img src="assets/planets/c.webp" alt="" width="96" height="96" loading="lazy"></i><i class="u">You?</i></div>
 </section>
 </main>
 <footer class="ft">
   <img class="big" src="assets/biiec-logo.svg" alt="BERA International Invitational Economics Competition" loading="lazy">
+  <div class="ft-r">
+  <div class="bye"><p>See you<br>February 27.</p><div aria-hidden="true"><span class="planet" data-room="A"><img src="assets/planets/a.webp" alt="" width="480" height="480"><canvas data-planet="a" width="1" height="1"></canvas></span><span class="planet" data-room="B"><img src="assets/planets/b.webp" alt="" width="480" height="480"><canvas data-planet="b" width="1" height="1"></canvas></span><span class="planet" data-room="C"><img src="assets/planets/c.webp" alt="" width="480" height="480"><canvas data-planet="c" width="1" height="1"></canvas></span><span class="planet" data-room="D"><img src="assets/planets/d.webp" alt="" width="480" height="480"><canvas data-planet="d" width="1" height="1"></canvas></span><span class="planet" data-room="E"><img src="assets/planets/e.webp" alt="" width="480" height="480"><canvas data-planet="e" width="1" height="1"></canvas></span></div></div>
   <div class="ft-in">
     <img src="assets/bera-logo.svg" alt="BERA" loading="lazy">
     <p><b>BIIEC 2027</b><br>Hosted online by KISJ’s BERA,<br>co-hosted with SJA’s Venture Executive Society</p>
     <p><a href="participant.html">Participant kit</a><br><a href="judge.html">Judge kit</a><br><a href="ai-policy.html">AI tool policy</a></p>
     <p>All times KST (UTC+9)<br>Contact: <a href="mailto:yskim29@kis.ac">yskim29@kis.ac</a></p>
+  </div>
   </div>
 </footer>
 <script src="assets/mz/gsap.min.js"></script>

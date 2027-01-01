@@ -26,6 +26,9 @@
     $('#tz-name').textContent = local ? localTz.replace(/_/g, ' ') : 'Korea time (UTC+9)';
   };
   $('#tz-kst').addEventListener('click', () => setTz(false)); $('#tz-local').addEventListener('click', () => setTz(true));
+  const t0 = new Date('2027-02-27T09:00:00+09:00'), you = $('.zones .you');
+  if (!$$('.zones li').some(l => l.dataset.tz === localTz)) { you.dataset.tz = localTz; you.hidden = false; }
+  $$('.zones li:not([hidden])').forEach(l => { const f = o => new Intl.DateTimeFormat('en-GB', { timeZone: l.dataset.tz, ...o }).format(t0); $('b', l).textContent = f({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); $('small', l).textContent = f({ weekday: 'short' }); });
   const drop = Date.UTC(2027, 1, 27, 0, 20), cd = $('.cd');
   const count = () => {
     const s = Math.floor((drop - Date.now()) / 1000);
@@ -42,7 +45,7 @@
   $('.chart .ln').setAttribute('d', 'M' + line); $('.chart .ar').setAttribute('d', 'M0 500L' + line + 'L1000 500Z');
 
   /* ---------- Team pass ---------- */
-  const card = $('#card'), cv = $('#card canvas'), team = $('#team'), school = $('#school'), msg = $('.msg'), GOLD = '#F2B93B';
+  const card = $('#card'), ca = $('.ca'), cb = $('.cb'), team = $('#team'), school = $('#school'), msg = $('.msg'), GOLD = '#F2B93B';
   const world = () => $('.pick input:checked');
   function paint(c, w) { // drawn the same way on the page and in the saved picture
     const u = w / 100, h = w * 1.7, im = world().nextElementSibling;
@@ -58,7 +61,12 @@
     t('Date', 7, 135, 4, '#C4CDE2', 'left', 600); t('Feb 27', 7, 144, 8.6, GOLD); t('Where', 50, 135, 4, '#C4CDE2', 'left', 600); t('Zoom', 50, 144, 8.6);
     t('Case opens', 7, 154, 4, '#C4CDE2', 'left', 600); t('9:20 KST', 7, 163, 8.6); t('Entry', 50, 154, 4, '#C4CDE2', 'left', 600); t('Free', 50, 163, 8.6); c.restore();
   }
-  const draw = () => { const w = Math.round(card.clientWidth * Math.min(2, devicePixelRatio || 1)); if (!w) return; cv.width = w; cv.height = Math.round(w * 1.7); paint(cv.getContext('2d'), w); };
+  /* The torn edge. Each half is the whole pass, clipped to its side of the same jagged line. */
+  const JAG = Array.from({ length: 41 }, (_, i) => [i * 2.5, 124 + (i % 2 ? 1 : -1) * (.5 + (i * 7 % 5) * .22) + Math.sin(i * 1.3) * .7]), pct = a => a.map(([x, y]) => x + '% ' + (y / 1.7).toFixed(2) + '%').join(',');
+  ca.style.clipPath = `polygon(0 0,100% 0,${pct(JAG.slice().reverse())})`; cb.style.clipPath = `polygon(${pct(JAG)},100% 100%,0 100%)`;
+  let torn = false;
+  const edge = (c, u) => { c.strokeStyle = '#fff'; c.lineWidth = 2.2 * u; c.lineJoin = 'round'; c.beginPath(); JAG.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](lerp(4.6, 95.4, x / 100) * u, y * u)); c.stroke(); };
+  const draw = () => { const w = Math.round(card.clientWidth * Math.min(2, devicePixelRatio || 1)); if (!w) return; [ca, cb].forEach(e => { e.width = w; e.height = Math.round(w * 1.7); const c = e.getContext('2d'); paint(c, w); if (torn) edge(c, w / 100); }); };
   [team, school].forEach(i => i.addEventListener('input', draw)); addEventListener('resize', draw);
   $$('.pick input').forEach(i => { i.addEventListener('change', () => { draw(); if (motion) gsap.fromTo(card, { rotationY: -70 }, { rotationY: 0, duration: .9, ease: 'power3.out' }); }); i.nextElementSibling.addEventListener('load', draw); });
   draw(); if (document.fonts) Promise.all([600, 700, 900].map(w => document.fonts.load(w + ' 20px Montserrat'))).then(draw);
@@ -81,6 +89,7 @@
 
   gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
   const pinned = (sel, fn, scrub = .4) => { const s = { p: 0 }; gsap.to(s, { p: 1, ease: 'none', onUpdate: () => fn(s.p), scrollTrigger: { trigger: sel, start: 'top top', end: 'bottom bottom', scrub, onRefresh: () => fn(s.p) } }); };
+  const under = (s, p, a) => { const e = $(s), k = span(p, a, a + .13); e.style.opacity = k; e.style.visibility = k ? 'visible' : 'hidden'; };
   const on = (els, i) => els.forEach((e, k) => e.classList.toggle('on', k === i));
 
   /* ---------- 1. B I I E C unfolds into the full name, then you fly past the planets ---------- */
@@ -103,14 +112,14 @@
   Promise.race([document.fonts ? document.fonts.load('900 40px Montserrat') : 0, new Promise(r => setTimeout(r, 1500))]).then(intro);
   const hc = $('.hero-copy'), veil = $('.hero .veil');
   ScrollTrigger.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onToggle: s => { hero = s.isActive || scrollY < 10; } });
-  pinned('.hero', p => { S.o = p; hc.style.opacity = 1 - span(p, .25, .6); hc.style.transform = `translateX(${-p * 14}vw) scale(${1 - p * .1})`; hc.style.visibility = p > .6 ? 'hidden' : ''; veil.style.transform = `scale(${ease(span(p, .5, 1)) * 1.02})`; });
+  pinned('.hero', p => { S.o = p; hc.style.opacity = 1 - span(p, .25, .6); hc.style.transform = `translateX(${-p * 14}vw) scale(${1 - p * .1})`; hc.style.visibility = p > .6 ? 'hidden' : ''; veil.style.transform = `scale(${ease(span(p, .42, .86)) * 1.02})`; under('.four', p, .78); });
 
   /* ---------- 2. Four hours: the line climbs, the curveball hits, you recover ---------- */
   const four = $('.four .pin'), clip = $('#draw rect'), dot = $('.head-dot'), now = $('.now'), fs = $$('.four .steps li'), tk = $$('.ticks span'), chart = $('.chart'); let hit = false;
   pinned('.four', p => {
     const t = span(p, .02, .86), w = chart.clientWidth, h = chart.clientHeight, min = Math.round(560 + 250 * t); clip.setAttribute('width', t * 1000);
     dot.style.transform = `translate(${Math.min(w - 20, t * w)}px,${(1 - high(t)) * h}px)`; now.textContent = Math.floor(min / 60) + ':' + String(min % 60).padStart(2, '0');
-    on(fs, t < .06 ? 0 : t < .52 ? 1 : t < .985 ? 2 : 3); tk.forEach((e, i) => e.classList.toggle('on', t >= [0, .68, .985][i]));
+    on(fs, t < .06 ? 0 : t < .52 ? 1 : t < .985 ? 2 : 3); tk.forEach((e, i) => e.classList.toggle('on', t >= [small() ? .25 : .12, .68, .985][i]));
     const h2 = t >= .52; if (h2 && !hit && p < .8) { gsap.fromTo('.hit', { opacity: .85 }, { opacity: 0, duration: .45 }); gsap.fromTo(four, { x: -14 }, { x: 0, duration: .6, ease: 'elastic.out(1.4,.18)', clearProps: 'transform' }); } hit = h2;
   }, .3);
 
@@ -135,16 +144,96 @@
     });
   });
 
+  /* ---------- The pass rips along its dotted line as you scroll on, or when you tap it ---------- */
+  const T = { s: 0, t: 0 }, rip = () => {
+    const k = Math.max(T.s, T.t), a = ease(span(k, 0, .5)), f = span(k, .5, 1), g2 = f * f; if ((k > .01) !== torn) { torn = k > .01; draw(); }
+    ca.style.transformOrigin = '100% 73%'; cb.style.transformOrigin = '97% 73%';
+    ca.style.transform = `translate(${-f * 7}%,${-f * 9}%) rotate(${a * 3 - f * 9}deg)`; // tears from the left, then the stub drops
+    cb.style.transform = `translate(${f * 16}%,${g2 * 78}%) rotate(${-a * 13 + g2 * 52}deg)`; cb.style.opacity = 1 - span(k, .9, 1);
+  };
+  if (!small()) pinned('.tear', p => { T.s = span(p, .42, .95); rip(); });
+  else gsap.to(T, { s: 1, ease: 'none', onUpdate: rip, scrollTrigger: { trigger: card, start: 'top 22%', end: 'bottom 12%', scrub: .3 } });
+  card.addEventListener('click', () => { if (T.s > .05) return; gsap.killTweensOf(T, 't'); gsap.timeline({ onUpdate: rip }).to(T, { t: 1, duration: .95, ease: 'power1.in' }).to(T, { t: 0, duration: .7, ease: 'power3.inOut' }, '+=.5'); });
+
+  /* ---------- Section strips: the planet rolls in and a small moon circles it ---------- */
+  const bands = $$('.band').map(el => { const b = { el, pl: $('.planet', el), mn: $('.mn', el), p: 0, on: false }; gsap.to(b, { p: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: .5, onToggle: s => { b.on = s.isActive; } } }); return b; });
+  gsap.ticker.add(time => bands.forEach((b, i) => {
+    if (!b.on) return; const q = span(b.p, .05, .5), e = 1 - Math.pow(1 - q, 3), w = b.pl.offsetWidth, x = (1 - e) * w * 1.15 - span(b.p, .5, 1) * w * .22, y = (1 - e) * w * .5 + Math.sin(time * .8 + i) * 6;
+    b.pl.style.transform = `translate(${x}px,${y}px)`; const a = time * .75 + i * 2, far = Math.sin(a) < 0, s = b.mn.offsetWidth / 2;
+    b.mn.style.transform = `translate(${b.pl.offsetLeft + w / 2 + x + Math.cos(a) * w * .66 - s}px,${b.pl.offsetTop + w / 2 + y + Math.sin(a) * w * .17 - Math.cos(a) * w * .2 - s}px) scale(${1 + Math.sin(a) * .28})`; b.mn.style.zIndex = far ? 0 : 2;
+  }));
+  gsap.from('.jc .planet, .jc .ph', { y: -260, duration: 1, stagger: .1, ease: 'bounce.out', scrollTrigger: { trigger: '.jl', start: 'top 78%' } });
+  gsap.from('.jf .planet', { xPercent: -130, rotation: -120, duration: 1.3, ease: 'power3.out', scrollTrigger: { trigger: '.jf', start: 'top 85%' } });
+  gsap.from('.bye .planet', { x: i => 320 + i * 110, duration: 1.3, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.bye', start: 'top 96%' } });
+
+  /* ---------- Lift-off: 3, 2, 1, then the exhaust turns the screen gold ---------- */
+  (() => {
+    const pin = $('.launch .pin'), num = $('.num'), rk = $('.rocket'), fl = $('.flame'), sm = $('.smoke'), c = sm.getContext('2d'); let L = 0, seen = false, puffs = [], W = 0, H = 0, D = 1;
+    const size = () => { D = Math.min(1.5, devicePixelRatio || 1); W = sm.clientWidth; H = sm.clientHeight; sm.width = W * D; sm.height = H * D; }; size(); addEventListener('resize', size);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(pin);
+    /* Smoke is a function of scroll, so it runs backwards when you scroll up. */
+    puffs = Array.from({ length: 120 }, (_, i) => { const r = n => { const v = Math.sin(i * 127.1 + n * 311.7) * 43758.5; return v - Math.floor(v); }; return { at: .28 + r(1) * .42, x: (r(2) - .5) * 2, y: r(3), s: .5 + r(4), c: ['#F2B93B', '#F8D98F', '#FFF1CF', '#F2B93B', '#E0A02C'][i % 5] }; }).sort((a, b) => a.at - b.at);
+    pinned('.launch', p => {
+      L = p; const t = p < .1 ? '3' : p < .2 ? '2' : p < .3 ? '1' : 'Go'; if (num.textContent !== t) { num.textContent = t; gsap.fromTo(num, { scale: 1.35 }, { scale: 1, duration: .45, ease: 'power3.out' }); }
+      num.style.opacity = 1 - span(p, .5, .62); under('.reg', p, .72);
+    }, .3);
+    gsap.ticker.add(time => {
+      if (!seen) return; const burn = span(L, .24, .36), up = span(L, .34, .8), jit = burn * (1 - up) * 5;
+      rk.style.transform = `translate(${Math.sin(time * 71) * jit}px,${Math.cos(time * 83) * jit * .6 - Math.pow(up, 2.2) * H * 1.75}px)`;
+      fl.style.transform = `scale(${1 + Math.sin(time * 47) * .05 * burn},${burn * (.55 + up * 1.1 + Math.sin(time * 61) * .1)})`;
+      c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H); const M = Math.max(W, H);
+      for (const f of puffs) { const a = span(L, f.at, f.at + .3); if (!a) continue; const g = 1 - Math.pow(1 - a, 2); c.globalAlpha = Math.min(1, a * 5); c.fillStyle = f.c; c.beginPath(); c.arc(W * (small() ? .5 : lerp(.72, .5, a)) + f.x * W * .62 * g, H * (1.02 - f.y * .22) - span(L, .5, 1) * f.y * H * .95 * g, M * .15 * f.s * g, 0, 7); c.fill(); }
+      c.globalAlpha = 1; const full = ease(span(L, .66, .84)); if (full) { c.fillStyle = '#F2B93B'; c.globalAlpha = full; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+    });
+  })();
+
   /* ---------- Schedule: the sun moves down the day ---------- */
   const sc = $('.sched'), rows = $$('.sched .row'), sun = $('.sun'), sl = $('.sun-line');
   ScrollTrigger.create({ trigger: sc, start: 'top 62%', end: 'bottom 62%', onUpdate: st, onRefresh: st });
   function st(s) { const L = sc.clientHeight - 52; sl.style.setProperty('--p', s.progress); sun.style.transform = `translateY(${s.progress * L}px)`; rows.forEach(r => r.classList.toggle('lit', r.offsetTop <= 30 + s.progress * L)); }
 
+  /* ---------- Awards: 3rd, 2nd, 1st rise on their planets, then confetti ---------- */
+  (() => {
+    const cf = $('.conf'), c = cf.getContext('2d'), P = ['#F2B93B', '#FFFFFF', '#FF8A6B', '#52D3B4', '#7FB6FF', '#0B111D'], li = ['.p3', '.p2', '.p1'].map(s => $(s)), h = $('.show h2'), at = [.04, .24, .46]; let bits = [], won = false, W = 0, H = 0, D = 1;
+    const fire = (x, y, n, pow) => { for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 2.3, v = pow * (.35 + Math.random() * .75); bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, s: 6 + Math.random() * 9, w: Math.random() * 9 - 4.5, c: P[i % 6], o: i % 3 === 0, l: 4.5 }); } };
+    const size = () => { D = Math.min(2, devicePixelRatio || 1); W = cf.clientWidth; H = cf.clientHeight; cf.width = W * D; cf.height = H * D; };
+    size(); addEventListener('resize', size);
+    gsap.ticker.add((t, ms) => {
+      if (!bits.length) return; const d = Math.min(ms / 1000, .04); c.setTransform(D, 0, 0, D, 0, 0); c.clearRect(0, 0, W, H);
+      bits = bits.filter(b => (b.l -= d) > 0 && b.y < H + 30);
+      bits.forEach(b => { b.vy += 760 * d; b.vx *= 1 - 1.1 * d; if (b.vy > 210) b.vy = 210; b.x += (b.vx + Math.sin(b.l * 4 + b.r) * 32) * d; b.y += b.vy * d; b.r += b.w * d; c.save(); c.translate(b.x, b.y); c.rotate(b.r); c.fillStyle = b.c; if (b.o) { c.beginPath(); c.arc(0, 0, b.s * .55, 0, 7); c.fill(); } else { c.scale(1, Math.cos(b.l * 7 + b.r)); c.fillRect(-b.s * .7, -b.s * .4, b.s * 1.4, b.s * .8); } c.restore(); });
+    });
+    const back = t => { const q = t - 1; return 1 + 2.3 * q * q * q + 1.3 * q * q; };
+    pinned('.show', p => {
+      li.forEach((e, i) => { const k = span(p, at[i], at[i] + .2), up = back(k), spin = ease(span(p, at[i] + .05, at[i] + .27)), md = e.lastElementChild; e.style.transform = `translateY(${(1 - up) * 95}vh)`; md.style.transform = `perspective(900px) rotateY(${(1 - spin) * 720}deg) scale(${lerp(.3, 1, spin)}) rotate(${[5, -5, 0][i]}deg)`; });
+      h.style.transform = `scale(${1 + span(p, .6, .78) * .05})`;
+      const y = p > .68; if (y && !won) { const n = small() ? 70 : 130; fire(W * .5, H * .42, n, small() ? 620 : 900); fire(0, H * .7, n * .6, 900); fire(W, H * .7, n * .6, 900); } won = y;
+    }, .3);
+    $('.show .pin').addEventListener('click', e => { const r = cf.getBoundingClientRect(); fire(e.clientX - r.left, e.clientY - r.top, 45, 620); });
+    gsap.from('.stars li', { y: 140, rotation: i => [-9, 0, 9][i], autoAlpha: 0, duration: .9, stagger: .12, ease: 'back.out(1.3)', clearProps: 'transform', scrollTrigger: { trigger: '.stars', start: 'top 82%' } });
+  })();
+
   /* ---------- Pass, bars, places ---------- */
   gsap.from(card, { rotationY: 75, y: 90, duration: 1.2, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 85%' } });
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) { const sp = $('.stagep'); sp.addEventListener('pointermove', e => { const r = sp.getBoundingClientRect(); gsap.to(card, { rotationY: ((e.clientX - r.left) / r.width - .5) * 24, rotationX: ((e.clientY - r.top) / r.height - .5) * -16, duration: .5 }); }); sp.addEventListener('pointerleave', () => gsap.to(card, { rotationX: 0, rotationY: 0, duration: .8 })); }
   gsap.from('.bars i', { scaleX: 0, duration: 1, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '.bars', start: 'top 80%' } });
-  gsap.from('.places i', { scale: 0, duration: .5, stagger: { each: .025, from: 'start' }, ease: 'power3.out', scrollTrigger: { trigger: '.places', start: 'top 85%' } });
+
+  /* ---------- 35 places: a wave flips each one over to show a planet; pointing at or tapping them flips them too ---------- */
+  (() => {
+    const box = $('.places'), D = $$('.places i').map((el, i) => ({ el, im: $('img', el), c: i % 7, r: Math.floor(i / 7), a: 0, h: 0 })); let seen = false, t0 = 0, mx = -1e4, my = 0;
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) t0 = gsap.ticker.time; seen = e.isIntersecting; }, { threshold: .15 }).observe(box);
+    const at = e => { const r = box.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 7 - .5; my = (e.clientY - r.top) / r.height * 5 - .5; };
+    box.addEventListener('pointermove', at); box.addEventListener('pointerdown', at); box.addEventListener('pointerleave', () => { mx = -1e4; });
+    gsap.ticker.add((time, ms) => {
+      if (!seen) return; const t = time - t0, d = Math.min(ms / 1000, .05);
+      D.forEach(o => {
+        const near = Math.hypot(o.c - mx, o.r - my), pop = 1 - Math.pow(1 - span(t, (o.c + o.r) * .05, (o.c + o.r) * .05 + .5), 3); o.h += ((near < 1.7 ? 1 : 0) - o.h) * Math.min(1, d * 9);
+        if (!o.im) { o.el.style.transform = `scale(${pop * (1 + Math.max(0, Math.sin(time * 3)) * .12)})`; return; }
+        const w = ((t - 1 - (o.c + o.r) * .13) % 6 + 6) % 6, wave = t < 1 + (o.c + o.r) * .13 ? 0 : span(w, 0, .6) - span(w, 3, 3.6), goal = Math.max(wave, near < 1.7 ? 1 : 0); o.a += (goal - o.a) * Math.min(1, d * 10);
+        const k = Math.cos(o.a * Math.PI); o.im.style.opacity = k < 0 ? 1 : 0; o.el.style.transform = `translateY(${-Math.sin(o.a * Math.PI) * 9}px) scale(${Math.max(.04, Math.abs(k)) * pop * (1 + o.h * .14)},${pop * (1 + o.h * .14)})`;
+      });
+    });
+  })();
 
   addEventListener('load', () => ScrollTrigger.refresh());
   $$('.faq details').forEach(d => d.addEventListener('toggle', () => ScrollTrigger.refresh()));
