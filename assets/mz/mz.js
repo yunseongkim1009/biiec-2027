@@ -22,7 +22,7 @@
   const dc = $('.day-clock'), dn = $('.day-clock b'); let tick = 0;
   const clock = () => {
     tick = 0; const max = root.scrollHeight - innerHeight, p = Math.max(0, Math.min(1, max > 0 ? scrollY / max : 1)), end = p > .995, m = 540 + Math.round(525 * p / 5) * 5;
-    dc.style.setProperty('--p', end ? 1 : p); dn.textContent = end ? 'done!' : String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    dc.style.setProperty('--p', end ? 1 : p); dn.textContent = end ? 'Done' : String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
     dc.className = 'day-clock' + (end ? ' done' : m >= 690 && m < 810 ? ' hot' : '');
   };
   const ask = () => { if (!tick) tick = requestAnimationFrame(clock); };
@@ -33,15 +33,14 @@
      Deeper pieces fly further and grow more as you scroll. */
   const P = n => n.length === 1 || n === 'moon' ? 'assets/planets/' + n + '.webp' : ST + n + '.webp';
   const HERO = {
-    pc: [['a', -43, -27, 18, -8, 1.5], ['e', 42, 30, 23, 6, 1.8], ['c', 38, -33, 11, 8, 1.2], ['file', -37.5, 24, 17, -9, 0], ['curve', -20, -36, 10.5, -7, 1.1], ['clock', 27, 36, 9.5, 10, 1.4],
-      ['mic', 43, -3, 9, 6, 2.2], ['coin', 17, -35, 7, 10, 2], ['piggy', -22, 40, 9.5, -6, 1.6], ['hot', -42, 0, 10, -10, 2.3], ['deck', 3, 45, 10.5, 5, 1.2], ['bolt', -33.5, -15, 5.5, -12, 2.4], ['star', 36, -11, 5, 14, 2.5], ['solo', -1, -40.5, 7, -8, 2]],
-    mo: [['a', -38, -39, 44, -8, 1.4], ['e', 40, 37, 50, 6, 1.8], ['c', 41, -33, 22, 8, 1.2], ['file', -28, 36, 36, -9, 0], ['curve', 8, -35, 22, 8, 1.1], ['clock', 9, 42, 19, 10, 1.4],
-      ['coin', -12, -25, 13, 10, 2], ['hot', -37, -24, 21, -10, 2.3], ['mic', 42, 14, 13, 6, 2.2], ['bolt', 24, -24.5, 9, 12, 2.4], ['piggy', -2, 29, 16, -6, 1.6]]
+    pc: [['a', -43, -27, 18, -8, 1.5], ['e', 42, 30, 23, 6, 1.8], ['c', 38, -31, 11, 8, 1.2], ['file', -37.5, 25, 17, -9, 0], ['curve', -20, -36, 10.5, -7, 1.1], ['clock', 27, 38, 9, 10, 1.4],
+      ['mic', 44, -3, 8.5, 6, 2.2], ['coin', 17, -35, 6.5, 10, 2], ['hot', -43, 0, 8.5, -8, 2.3], ['deck', -17, 42, 10, 5, 1.2]],
+    mo: [['a', -38, -39, 44, -8, 1.4], ['e', 40, 37, 50, 6, 1.8], ['c', 41, -33, 22, 8, 1.2], ['file', -28, 36, 36, -9, 0], ['curve', 8, -35, 22, 8, 1.1], ['clock', 9, 42, 19, 10, 1.4], ['coin', -12, -25, 13, 10, 2]]
   };
   const stage = $('.hero-stage'), box = $('.hero-pieces'); let pieces = [], mode = small();
   const build = () => {
     box.innerHTML = '';
-    const tight = mode && innerHeight < 740 ? ['coin', 'bolt', 'hot', 'piggy', 'mic'] : []; // no room for these on short phones
+    const tight = mode && innerHeight < 740 ? ['coin'] : []; // no room for these on short phones
     pieces = HERO[mode ? 'mo' : 'pc'].filter(p => !tight.includes(p[0])).map(([n, x, y, w, r, d]) => {
       const el = document.createElement('div'), img = new Image(); el.className = 'pc'; el.style.width = w + 'vw'; img.src = P(n); img.alt = ''; el.append(img); box.append(el);
       return { el, img, n, x, y, r, d };
@@ -83,21 +82,21 @@
     const v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]; $$('b', cd).forEach((b, i) => { b.textContent = v[i] + 'dhms'[i]; }); setTimeout(count, 1000);
   };
   count();
-  $('#copy').addEventListener('click', e => navigator.clipboard.writeText('yskim29@kis.ac').then(() => { e.target.textContent = 'Copied!'; setTimeout(() => { e.target.textContent = 'Copy email'; }, 1800); }, () => {}));
+  $('#copy').addEventListener('click', e => navigator.clipboard.writeText('yskim29@kis.ac').then(() => { e.target.textContent = 'Copied'; setTimeout(() => { e.target.textContent = 'Copy email'; }, 1800); }, () => {}));
 
   /* ---------- Team pass maker ---------- */
   const INK = { '#F2B93B': '#0B111D', '#101D3D': '#FFFFFF', '#FFFFFF': '#0B111D', '#FF8A6B': '#0B111D', '#52D3B4': '#0B111D' };
   let color = '#F2B93B'; const items = [], card = $('#card'), cv = $('.cv'), lay = $('.stick'), msg = $('.msg'), name = $('#team');
   function paint(c, w, h) { // the pass itself, drawn the same way on the page and in the saved picture
     const u = w / 100, ink = INK[color], dark = color === '#101D3D', hi = dark ? '#F2B93B' : ink;
-    const t = (s, x, y, z, f = ink, al = 'left', fam = '"Bagel Fat One"', wt = 400) => { c.font = `${wt} ${z * u}px ${fam}, sans-serif`; c.fillStyle = f; c.textAlign = al; c.fillText(s, x * u, y * u); };
+    const t = (s, x, y, z, f = ink, al = 'left', fam = 'Montserrat', wt = 900) => { c.font = `${wt} ${z * u}px ${fam}, sans-serif`; c.fillStyle = f; c.textAlign = al; c.fillText(s, x * u, y * u); };
     const m = (s, x, y, z, al, o = 1) => { c.globalAlpha = o; t(s, x, y, z, ink, al, 'Montserrat', 800); c.globalAlpha = 1; };
     c.fillStyle = color; c.fillRect(0, 0, w, h);
-    t('BIIEC', 7, 15, 13.5, hi); m('TEAM PASS', 93, 9.5, 3.6, 'right'); m('NO. 0227', 93, 14.4, 3.6, 'right', .75);
-    const nm = (name.value.trim() || 'your team').slice(0, 18); let z = 19; c.font = `400 ${z * u}px "Bagel Fat One", sans-serif`; const nw = c.measureText(nm).width / u; if (nw > 86) z *= 86 / nw;
+    t('BIIEC', 7, 14.4, 12, hi); m('TEAM PASS', 93, 9.5, 3.6, 'right'); m('NO. 0227', 93, 14.4, 3.6, 'right', .75);
+    const nm = (name.value.trim() || 'Your team').slice(0, 18); let z = 15; c.font = `900 ${z * u}px Montserrat, sans-serif`; const nw = c.measureText(nm).width / u; if (nw > 86) z *= 86 / nw;
     m('TEAM', 7, 126 - 21, 3.6, 'left', .75); t(nm, 7, 119.5, z);
     c.strokeStyle = ink; c.lineWidth = .7 * u; c.setLineDash([2.6 * u, 2 * u]); c.beginPath(); c.moveTo(8 * u, h * .74); c.lineTo(92 * u, h * .74); c.stroke(); c.setLineDash([]);
-    m('DATE', 7, 134, 3.6, 'left', .75); t('FEB 27', 7, 143.5, 9.6, hi); m('WHERE', 45, 134, 3.6, 'left', .75); t('Zoom', 45, 143.5, 9.6); m('FARE', 75, 134, 3.6, 'left', .75); t('Free', 75, 143.5, 9.6);
+    m('DATE', 7, 134, 3.6, 'left', .75); t('FEB 27', 7, 142.5, 8, hi); m('WHERE', 45, 134, 3.6, 'left', .75); t('Zoom', 45, 142.5, 8); m('FARE', 75, 134, 3.6, 'left', .75); t('Free', 75, 142.5, 8);
     c.fillStyle = ink; let x = 7; for (let i = 0; x < 92; i++) { const b = [1.1, .5, .8, 1.6, .5, .9][(i * 7 + i * i) % 6]; c.fillRect(x * u, 150 * u, b * u, 12 * u); x += b + .8; }
   }
   function redraw() { const w = Math.round(card.clientWidth * Math.min(2, devicePixelRatio || 1)), h = Math.round(w * 1.7); cv.width = w; cv.height = h; card.style.setProperty('--n', card.clientWidth * .05 + 'px'); card.style.setProperty('--c', color); paint(cv.getContext('2d'), w, h); }
@@ -107,7 +106,7 @@
     const pop = el => { if (motion && el.animate) el.animate([{ scale: 1.5 }, { scale: .86, offset: .45 }, { scale: 1.08, offset: .7 }, { scale: 1 }], { duration: 380, easing: 'ease-out' }); };
     const off = o => { items.splice(items.indexOf(o), 1); o.el.remove(); };
     const add = (k, x, y, w, r) => {
-      if (items.length >= MAX) { msg.textContent = 'It’s full! Peel one off first.'; return; }
+      if (items.length >= MAX) { msg.textContent = 'The pass is full. Drag one off first.'; return; }
       const o = { k, x, y, w, r, z: ++top, el: new Image() }; o.el.src = src[k].src; o.el.alt = ''; o.el.draggable = false; lay.append(o.el); items.push(o); put(o); msg.textContent = '';
       let st = null;
       o.el.addEventListener('pointerdown', e => { e.preventDefault(); st = { x: e.clientX, y: e.clientY, ox: o.x, oy: o.y, mv: false }; o.el.setPointerCapture(e.pointerId); o.z = ++top; items.push(items.splice(items.indexOf(o), 1)[0]); put(o); });
@@ -136,15 +135,15 @@
       items.forEach(o => { const iw = w * o.w / 100, ih = iw * o.el.naturalHeight / o.el.naturalWidth; g.save(); g.translate(w * o.x / 100, h * o.y / 100); g.rotate(o.r * Math.PI / 180); g.drawImage(o.el, -iw / 2, -ih / 2, iw, ih); g.restore(); });
       g.globalCompositeOperation = 'destination-out'; for (const x of [0, w]) { g.beginPath(); g.arc(x, h * .74, 40, 0, 7); g.fill(); }
       c.fillStyle = '#CBA4FF'; c.fillRect(0, 0, W, H); c.save(); c.translate(W / 2, 850); c.rotate(5 * Math.PI / 180); c.drawImage(q, -w / 2, -h / 2); c.restore();
-      c.fillStyle = '#0B111D'; c.textAlign = 'center'; c.font = '84px "Bagel Fat One", sans-serif'; c.fillText('we’re in. are you?', W / 2, 1712); c.font = '800 38px Montserrat, sans-serif'; c.fillText('biiec-2027.vercel.app', W / 2, 1782);
+      c.fillStyle = '#0B111D'; c.textAlign = 'center'; c.font = '900 72px Montserrat, sans-serif'; c.fillText('We’re in. Are you?', W / 2, 1712); c.font = '800 38px Montserrat, sans-serif'; c.fillText('biiec-2027.vercel.app', W / 2, 1782);
       out.toBlob(bl => {
         const f = window.File ? new File([bl], 'biiec-team-pass.png', { type: 'image/png' }) : null;
-        const dl = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'biiec-team-pass.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg.textContent = 'Saved! Now put it on your story.'; };
+        const dl = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'biiec-team-pass.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg.textContent = 'Saved.'; };
         if (f && matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(e => { if (e.name !== 'AbortError') dl(); }); else dl();
       }, 'image/png');
     });
-    add('coin', 50, 34, 50, -6); add('bolt', 80, 20, 25, 14); add('curve', 23, 51, 32, -12);
-    redraw(); if (document.fonts) Promise.all([document.fonts.load('40px "Bagel Fat One"'), document.fonts.load('800 20px Montserrat')]).then(redraw);
+    add('curve', 50, 37, 62, -6); add('coin', 82, 24, 24, 10);
+    redraw(); if (document.fonts) Promise.all([document.fonts.load('900 40px Montserrat'), document.fonts.load('800 20px Montserrat')]).then(redraw);
   })();
 
   if (!motion) return;
@@ -165,7 +164,7 @@
       gsap.timeline({ onComplete: () => im.remove() }).to(im, { y: '+=' + (Math.sin(a) * d * .7 - 90), duration: .4, ease: 'power2.out' }).to(im, { y: '+=' + (innerHeight + 200), duration: .8, ease: 'power2.in' });
     }
   };
-  $$('.hero-stage, .reg, .prizes').forEach(z => z.addEventListener('click', e => { if (!e.target.closest('a,button')) burst(e.clientX, e.clientY, 7); }));
+  $$('.hero-stage, .reg, .prizes').forEach(z => z.addEventListener('click', e => { if (!e.target.closest('a,button')) burst(e.clientX, e.clientY, 4); }));
 
   /* ---------- 1. Burst, then fly past you as you scroll ---------- */
   const S = { b: 0, o: 0 }, mouse = { x: 0, y: 0, tx: 0, ty: 0 }, pin = gsap.parseEase('power2.in'), pio = gsap.parseEase('power2.inOut'); let on = true, bs = 1;
@@ -185,7 +184,7 @@
     bs = fit(); if (scrollY > 80) { S.b = 1; gsap.set(copy, { autoAlpha: 1, scale: 1 }); return; }
     const n = $('.pct-n'), c = { v: 24 };
     gsap.timeline().add(shake(pieces.find(p => p.n === 'file').img, .8, 7), 0).to(S, { b: 1, duration: 1.15, ease: 'expo.out' }, .8).to(copy, { autoAlpha: 1, scale: 1, duration: .6, ease: 'back.out(1.6)' }, .85)
-      .to(c, { v: 4, duration: .9, ease: 'power2.out', onUpdate() { n.textContent = Math.round(c.v); } }, .88).fromTo('.pct', { scaleX: 1.16, scaleY: .82, rotation: 5 }, { scaleX: 1, scaleY: 1, rotation: -4, duration: 1, ease: 'elastic.out(1.2,.32)' }, 1.7);
+      .to(c, { v: 4, duration: .9, ease: 'power2.out', onUpdate() { n.textContent = Math.round(c.v); } }, .88).fromTo('.pct', { scaleX: 1.16, scaleY: .82, rotation: 5 }, { scaleX: 1, scaleY: 1, rotation: -2, duration: .9, ease: 'elastic.out(1,.5)' }, 1.7);
   };
   Promise.race([Promise.all(pieces.map(p => p.img.decode().catch(() => {})).concat(document.fonts ? document.fonts.ready : [])), new Promise(r => setTimeout(r, 1500))]).then(intro);
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: .4, onToggle: s => { on = s.isActive || s.progress < 1; } } })
