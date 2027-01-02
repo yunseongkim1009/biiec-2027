@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://biiec-2027.vercel.app/</loc></url>
   <url><loc>https://biiec-2027.vercel.app/participant</loc></url>
+  <url><loc>https://biiec-2027.vercel.app/sample-case</loc></url>
   <url><loc>https://biiec-2027.vercel.app/judge</loc></url>
   <url><loc>https://biiec-2027.vercel.app/ai-policy</loc></url>
 </urlset>
