@@ -130,13 +130,13 @@ section[id]{scroll-margin-top:64px}
 .jf{position:relative;overflow:hidden;border-radius:22px;padding:36px clamp(20px,3vw,48px) 40px clamp(240px,25vw,400px);min-height:clamp(210px,19vw,290px);background:radial-gradient(60% 150% at 8% 40%,#66718A,#2A3145 78%)}
 .jf .planet{position:absolute;left:-3vw;top:-4vw;width:clamp(190px,19vw,300px)}.jf .planet::before{display:none}.jf h3{position:absolute;left:clamp(20px,2.4vw,40px);bottom:26px;font-weight:900;font-size:clamp(26px,2.4vw,38px);letter-spacing:-.04em;line-height:1}.jf ul{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 /* Awards: planets are the podium */
-.show .pin{color:var(--ink);background:radial-gradient(75% 85% at 50% 62%,#F3E6FF,#CBA4FF 48%,#7E4FC4);min-height:640px}
-.rays{position:absolute;left:50%;top:66%;width:240vmax;height:240vmax;margin:-120vmax;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.34) 0 9deg,rgba(255,255,255,0) 9deg 20deg);-webkit-mask:radial-gradient(closest-side,#000,#0000 62%);mask:radial-gradient(closest-side,#000,#0000 62%)}
+.show .pin{color:#fff;background:radial-gradient(70% 80% at 50% 66%,#2F4788,#15234A 52%,#070D1E);min-height:640px}
+.rays{position:absolute;left:50%;top:66%;width:240vmax;height:240vmax;margin:-120vmax;border-radius:50%;background:repeating-conic-gradient(rgba(104,150,255,.3) 0 9deg,rgba(104,150,255,0) 9deg 20deg);-webkit-mask:radial-gradient(closest-side,#000,#0000 62%);mask:radial-gradient(closest-side,#000,#0000 62%)}
 .motion .rays{animation:rays 70s linear infinite}@keyframes rays{to{transform:rotate(360deg)}}
-.show-copy{position:absolute;inset:clamp(76px,10.5vh,110px) 20px auto;text-align:center;z-index:1}.show h2{font-size:min(15.5vw,27vh);line-height:.86;letter-spacing:-.055em}.show p{max-width:34em;margin:16px auto 0;font-weight:700;text-wrap:balance}
+.show-copy{position:absolute;inset:clamp(76px,10.5vh,110px) 20px auto;text-align:center;z-index:1}.show h2{color:var(--gold);font-size:min(15.5vw,27vh);line-height:.86;letter-spacing:-.055em}.show p{max-width:34em;margin:16px auto 0;font-weight:700;text-wrap:balance}
 .podium{position:absolute;inset:0;z-index:2;pointer-events:none}
 .podium li{position:absolute;left:var(--x);bottom:0;width:0;height:var(--up);z-index:1}.podium .planet{position:absolute;left:calc(var(--d)/-2);top:0;width:var(--d)}
-.podium .medal{max-width:none;position:absolute;left:calc(var(--m)/-2);bottom:calc(100% - var(--m)*.16);width:var(--m);height:var(--m);border-radius:10px;box-shadow:0 22px 50px rgba(30,8,66,.45)}
+.podium .medal{max-width:none;position:absolute;left:calc(var(--m)/-2);bottom:calc(100% - var(--m)*.16);width:var(--m);height:var(--m);border-radius:10px;box-shadow:0 22px 50px rgba(3,7,18,.55)}
 .p1{--x:50%;--d:min(50vw,74vh);--up:31vh;--m:min(21vw,31vh);z-index:3!important}.p2{--x:19%;--d:min(34vw,52vh);--up:25vh;--m:min(15vw,23vh)}.p3{--x:81%;--d:min(34vw,52vh);--up:17vh;--m:min(15vw,23vh)}
 .conf{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 .stars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,26px);padding-block:clamp(40px,5vw,84px) var(--gap)}
